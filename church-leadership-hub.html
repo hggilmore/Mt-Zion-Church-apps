@@ -1,5 +1,6 @@
 <!--
 CHANGELOG
+v2.2.0 - Connect card on the first tab when a phone is not connected: paste the setup link once to reconnect, with three plain steps (open in Safari or Chrome, paste link, Add to Home Screen) and a warning when opened inside another app.
 v2.1.1 - Backup reminder banner now shows only on a device signed in as administrator.
 v2.1.0 - Birthdays and anniversaries show the next 7 days with a This month button; Due for a visit list (60, 90 or 120 days; Seniors, Shut-ins and Sick first); Yearly Report for the church conference; backup reminder banner for the administrator after 30 days.
 v2.0.1 - Log Visit: Type, Reason and Member start blank (Choose a ...); Member and Type are required to save.
@@ -229,6 +230,7 @@ html[data-theme=dark] .item.inactive{background:#1c2142}
 <main>
 
 <section id="tab-log">
+ <div class="card hide" id="connCard"></div>
  <div class="card hide" id="bkCard"></div>
  <div class="card hide" id="urgentCard"></div>
  <div class="card">
@@ -1651,9 +1653,36 @@ $('importFile').addEventListener('change',function(e){
   rd.readAsText(f);e.target.value='';
 });
 
-function renderAll(){renderToday();renderUrgent();renderCare();renderOcc();renderDue();renderBackupBanner();updateBadge();fillSelects();fillExtra();renderFollow();renderHistory();renderMembers();renderPrayer();renderAdmin();renderMinistries();renderNotes();renderLinks();checkLock()}
+function renderAll(){renderToday();renderUrgent();renderCare();renderConnect();renderOcc();renderDue();renderBackupBanner();updateBadge();fillSelects();fillExtra();renderFollow();renderHistory();renderMembers();renderPrayer();renderAdmin();renderMinistries();renderNotes();renderLinks();checkLock()}
 function b64u(t){return btoa(unescape(encodeURIComponent(t))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 function unb64u(t){t=t.replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';return decodeURIComponent(escape(atob(t)))}
+function applySetupText(t){
+  var i=String(t||'').indexOf('#setup=');if(i<0)return false;
+  var code=String(t).slice(i+7).split(/[\s&]/)[0];
+  try{var o=JSON.parse(unb64u(code));if(!(o&&o.k&&o.b))return false;
+    cfg.key=o.k;cfg.bin=o.b;localStorage.setItem(LSC,JSON.stringify({key:o.k,bin:o.b}));
+    $('sKey').value=o.k;$('sBin').value=o.b;return true}catch(e){return false}
+}
+function inAppBrowser(){var u=navigator.userAgent||'';return /GSA\/|FBAN|FBAV|Instagram|Line\/|; wv\)|GmailApp|Messenger/i.test(u)}
+function renderConnect(){
+  var el=$('connCard');if(!el)return;
+  if(cloudReady()){el.classList.add('hide');el.innerHTML='';return}
+  var keep=($('connBox')&&$('connBox').value)||'';
+  el.classList.remove('hide');
+  el.innerHTML='<h2>Connect this phone</h2>'+
+   (inAppBrowser()?'<p class="note" style="background:#fff3cd;padding:10px;border-radius:10px"><b>This page is open inside another app.</b> It will forget the connection. Tap the menu (three dots or the share icon) and choose <b>Open in Safari</b> or <b>Open in Chrome</b>, then come back here.</p>':'')+
+   '<ol class="muted" style="padding-left:20px;line-height:1.5"><li>Open this page in <b>Safari</b> (iPhone) or <b>Chrome</b> (Android), not inside Gmail, a text message or the Google app.</li><li>Paste the setup link you were sent below, then tap <b>Connect</b>.</li><li>Add this page to your Home Screen from the share or menu button.</li></ol>'+
+   '<textarea id="connBox" placeholder="Paste the setup link here" style="min-height:70px"></textarea><button class="btn" onclick="connectFromBox()">Connect</button>';
+  $('connBox').value=keep;
+}
+function connectFromBox(){
+  var t=$('connBox').value.trim();
+  if(!t){say('Nothing pasted','Press and hold in the box, choose Paste, then tap Connect.');return}
+  if(!applySetupText(t)){say('That link did not work','Paste the whole setup link, the long one that contains #setup= near the end. If you only have the plain page address, ask the person who sent it to send the setup link again.');return}
+  $('connBox').value='';renderConnect();
+  say('Connected','This phone is now connected to the shared list. Your names will load in a moment. Next, add this page to your Home Screen.');
+  pullCloud(false);renderAll();
+}
 function makeSetupLink(){
   if(!(cfg.key&&cfg.bin)){say('Not connected yet','Save the Master Key and Bin ID in Saving your data first, then come back for the link.');return}
   var base=location.href.split('#')[0];
