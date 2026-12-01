@@ -1,5 +1,6 @@
 <!--
 CHANGELOG
+v2.2.1 - Time removed from the Log Visit form, history lines, reports and CSV; the date is kept. A time is still saved quietly so same day records stay in order.
 v2.2.0 - Connect card on the first tab when a phone is not connected: paste the setup link once to reconnect, with three plain steps (open in Safari or Chrome, paste link, Add to Home Screen) and a warning when opened inside another app.
 v2.1.1 - Backup reminder banner now shows only on a device signed in as administrator.
 v2.1.0 - Birthdays and anniversaries show the next 7 days with a This month button; Due for a visit list (60, 90 or 120 days; Seniors, Shut-ins and Sick first); Yearly Report for the church conference; backup reminder banner for the administrator after 30 days.
@@ -247,7 +248,6 @@ html[data-theme=dark] .item.inactive{background:#1c2142}
   <button class="btn ghost sm" style="margin-top:8px" onclick="openMemberModal()">+ Add a new name</button>
   <div class="row">
    <div><label>Date</label><input type="date" id="vDate"></div>
-   <div><label>Time</label><input type="time" id="vTime"></div>
   </div>
   <div class="row">
    <div><label>Deacon</label><input id="vDeacon" list="deaconList" placeholder="Who made the contact"><datalist id="deaconList"></datalist></div>
@@ -813,7 +813,7 @@ function fillSelects(){
 function deacons(){var s={};db.visits.forEach(function(v){if(v.deacon)s[v.deacon]=1});return Object.keys(s).sort()}
 function resetVisitForm(){
   $('visitId').value='';$('logTitle').textContent='Log a Visit or Call';
-  $('vType').value='';$('vMember').value='';$('vDate').value=today();$('vTime').value=nowTime();
+  $('vType').value='';$('vMember').value='';$('vDate').value=today();window._editTime='';
   $('vLoc').value='';$('vNotes').value='';$('vReason').value='';$('vFollow').checked=false;$('vFollowDate').value='';$('vUrgent').checked=false;
   $('followDateWrap').classList.add('hide');
   try{$('vDeacon').value=me||localStorage.getItem('deaconVisits_last')||''}catch(e){}
@@ -832,7 +832,7 @@ function saveVisit(){
   if(!$('vType').value){say('Type needed','Choose the type of contact, such as Phone Call or Home Visit.');return}
   if(!$('vDate').value){say('Date needed','Please enter the date.');return}
   var id=$('visitId').value;
-  var rec={id:id||uid(),type:$('vType').value,memberId:$('vMember').value,date:$('vDate').value,time:$('vTime').value,
+  var rec={id:id||uid(),type:$('vType').value,memberId:$('vMember').value,date:$('vDate').value,time:(id&&window._editTime)||nowTime(),
     deacon:$('vDeacon').value.trim(),reason:$('vReason').value,ts:Date.now(),enteredBy:me,location:($('vType').value==='Phone Call'||$('vType').value==='Card Sent')?'':$('vLoc').value.trim(),notes:$('vNotes').value.trim(),
     follow:$('vFollow').checked,followDate:$('vFollowDate').value,urgent:$('vUrgent').checked,done:false};
   if(id){var i=db.visits.findIndex(function(v){return v.id===id});rec.done=db.visits[i].done;rec.enteredBy=owner(db.visits[i]);db.visits[i]=rec}
@@ -846,7 +846,7 @@ function editVisit(id){
   var v=db.visits.find(function(x){return x.id===id});if(!v)return;
   document.querySelector('[data-tab=log]').click();
   $('visitId').value=v.id;$('logTitle').textContent='Edit Record';
-  $('vType').value=v.type;$('vMember').value=v.memberId;$('vDate').value=v.date;$('vTime').value=v.time;
+  $('vType').value=v.type;$('vMember').value=v.memberId;$('vDate').value=v.date;window._editTime=v.time||'';
   $('vDeacon').value=v.deacon;$('vReason').value=v.reason||'';$('vLoc').value=v.location||'';$('vNotes').value=v.notes||'';
   $('vUrgent').checked=!!v.urgent;$('vFollow').checked=!!v.follow;$('vFollowDate').value=v.followDate||'';
   $('followDateWrap').classList.toggle('hide',!v.follow);updateLoc();window.scrollTo(0,0);
@@ -867,7 +867,7 @@ function noteHtml(v,hide,all){
 function toggleNote(b){var d=b.nextElementSibling;var h=d.classList.toggle('hide');b.textContent=(h?'Show notes':'Hide notes')+(b.textContent.match(/\(\d+\)/)||[''])[0].replace(/^/,b.textContent.match(/\(\d+\)/)?' ':'')}
 function visitHtml(v,actions,hideNotes){
   return '<div class="item v-'+tcls(v.type)+'"><span class="tag t-'+tcls(v.type)+'">'+esc(v.type)+'</span>'+(v.urgent&&!v.done?'<span class="tag" style="background:#b3261e">Urgent</span>':'')+'<b>'+esc(memName(v.memberId))+'</b>'+
-   '<div class="muted">'+fmtDate(v.date)+(v.time?' at '+fmtTime(v.time):'')+(v.deacon?' by '+esc(v.deacon):'')+(v.reason?' | '+esc(v.reason):'')+(v.location?' | '+esc(v.location):'')+(v.enteredBy&&!same(v.enteredBy,v.deacon)?' | entered by '+esc(v.enteredBy):'')+'</div>'+
+   '<div class="muted">'+fmtDate(v.date)+(v.deacon?' by '+esc(v.deacon):'')+(v.reason?' | '+esc(v.reason):'')+(v.location?' | '+esc(v.location):'')+(v.enteredBy&&!same(v.enteredBy,v.deacon)?' | entered by '+esc(v.enteredBy):'')+'</div>'+
    noteHtml(v,hideNotes,hideNotes===true)+
    (v.follow&&!v.done?'<div class="muted" style="color:var(--copper);font-weight:600">Follow up'+(v.followDate?' by '+fmtDate(v.followDate)+(v.followDate<today()?' (overdue)':(v.followDate===today()?' (due today)':'')):'')+'</div>':'')+
    (actions?'<div style="margin-top:6px">'+actions+'</div>':'')+'</div>';
@@ -913,8 +913,8 @@ function runReport(monthLabel){
    Object.keys(byDeacon).sort().map(function(k){return '<tr><td>'+esc(k)+'</td><td>'+byDeacon[k]+'</td></tr>'}).join('')+'</table></div>';
   h+='<h2 style="margin-top:14px">By reason</h2><div class="scroll"><table><tr><th>Reason</th><th>Contacts</th></tr>'+
    Object.keys(byReason).sort().map(function(k){return '<tr><td>'+esc(k)+'</td><td>'+byReason[k]+'</td></tr>'}).join('')+'</table></div>';
-  h+='<h2 style="margin-top:14px">All contacts</h2><div class="scroll"><table><tr><th>Date</th><th>Time</th><th>Type</th><th>Reason</th><th>Member</th><th>Deacon</th><th>Location</th><th>Notes</th></tr>'+
-   l.map(function(v){return '<tr><td>'+fmtDate(v.date)+'</td><td>'+fmtTime(v.time)+'</td><td>'+esc(v.type)+'</td><td>'+esc(v.reason)+'</td><td>'+esc(memName(v.memberId))+'</td><td>'+esc(v.deacon)+'</td><td>'+esc(v.location)+'</td><td>'+esc(v.notes)+'</td></tr>'}).join('')+
+  h+='<h2 style="margin-top:14px">All contacts</h2><div class="scroll"><table><tr><th>Date</th><th>Type</th><th>Reason</th><th>Member</th><th>Deacon</th><th>Location</th><th>Notes</th></tr>'+
+   l.map(function(v){return '<tr><td>'+fmtDate(v.date)+'</td><td>'+esc(v.type)+'</td><td>'+esc(v.reason)+'</td><td>'+esc(memName(v.memberId))+'</td><td>'+esc(v.deacon)+'</td><td>'+esc(v.location)+'</td><td>'+esc(v.notes)+'</td></tr>'}).join('')+
    (l.length?'':'<tr><td colspan="8" class="muted">No records in this range.</td></tr>')+'</table></div>';
   if(monthLabel){
     var pl=db.prayers.filter(function(p){return (p.status||'Active')!=='Answered'});
@@ -950,8 +950,8 @@ function printReport(id,title,fileOnly){
 function csvCell(s){return '"'+String(s==null?'':s).replace(/"/g,'""')+'"'}
 function exportCSV(){
   if(!lastReport.length){say('Nothing to download','Run a report that has records first.');return}
-  var rows=[['Date','Time','Type','Reason','Member','Deacon','Location','Notes','Follow up']];
-  lastReport.forEach(function(v){rows.push([v.date,v.time,v.type,v.reason,memName(v.memberId),v.deacon,v.location,v.notes,v.follow?(v.done?'Done':'Yes'):'No'])});
+  var rows=[['Date','Type','Reason','Member','Deacon','Location','Notes','Follow up']];
+  lastReport.forEach(function(v){rows.push([v.date,v.type,v.reason,memName(v.memberId),v.deacon,v.location,v.notes,v.follow?(v.done?'Done':'Yes'):'No'])});
   var csv=rows.map(function(r){return r.map(csvCell).join(',')}).join('\r\n');
   var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='deacon-visits-'+today()+'.csv';a.click();
 }
