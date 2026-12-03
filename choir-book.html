@@ -1,4 +1,5 @@
 <!-- CHANGELOG
+v2.9.0 - Import lyrics from PowerPoint: on the Songs tab, tap Import lyrics and pick one or many .pptx files. Each file is matched to a song by its file name, the slide text becomes the lyrics (the title slide can be left out), and files with no matching song can be added as new songs. Lyrics stay on the device.
 v2.8.0 - YouTube link for each song: paste it in the song details (with a Search YouTube button to find one); a YouTube button then shows under the song on the Songs tab and on the Plan tab.
 v2.7.0 - New color scheme, Navy and Copper: Midnight Navy header, headings and selected buttons, Copper main buttons and header line, warm neutral backgrounds, Lavender highlights kept.
 v2.6.1 - Lord Keep Me Day by Day moved from Hymns to Choir Selections (it stays in Current Repertoire).
@@ -133,6 +134,7 @@ nav button.on .ic{background:var(--lav)}
 .seg .sP.on{background:var(--blue);border-color:var(--blue);color:#fff}
 .seg .sA.on{background:var(--copper);border-color:var(--copper);color:#fff}
 .seg .sE.on{background:var(--gray);border-color:var(--gray);color:#fff}
+.lylist{max-height:160px;overflow:auto;font-size:14px;padding:8px;border:1px solid var(--line);border-radius:8px;margin:4px 0}
 .lyrow{display:flex;gap:6px;margin-top:3px}
 .lybtn.yt{background:var(--copper);border-color:var(--copper);color:#fff}
 .lybtn{display:block;padding:2px 10px;border-radius:999px;border:1px solid var(--edge);background:#fff;color:var(--mute);font-size:12px;font-weight:600}
@@ -285,7 +287,7 @@ const NEED={tog:'check',mark:'att',allp:'att',clearday:'att',cpush:'check',
   addmembers:'roster',savemembers:'roster',savemem:'roster',delmem:'admin',
   backup:'admin',restorepick:'admin',cnew:'admin',cpull:'admin',csvmembers:'admin',csvatt:'admin',csvsongs:'admin',
   erasedev:'admin',invite:'admin',setpin:'admin',savepin:'admin',rmpin:'admin',pinsoff:'admin',msgcopy:'msg',msgflag:'msg'};
-const NEEDCHG={grp:'att',note:'att',theme:'plan',restore:'admin',msg:'msg',msgset:'msg'};
+const NEEDCHG={grp:'att',note:'att',theme:'plan',restore:'admin',lyfiles:'songs',msg:'msg',msgset:'msg'};
 const KEEPSHOWN={tog:1,mark:1};
 function importList(text){
   let cur=null,add=0,moved=0,same=0,removed=0;
@@ -603,7 +605,7 @@ function vSongs(){
   const GM={a:['a'],e:['e'],b:['a','e'],w:['w'],m:['m'],aw:['a','w']};
   const gOk=s=>ui.gpf==='all'||(GM[s.g||'b']||['a']).indexOf(ui.gpf)>=0;
   const cnt=k=>S.songs.filter(s=>stOf(s)===k&&gOk(s)).length;
-  let h='<div class="pills stpills">'+STS.map(x=>'<button class="pill'+(ui.stf===x[0]?' on':'')+'" data-act="stf" data-v="'+x[0]+'">'+x[1]+' ('+cnt(x[0])+')</button>').join('')+'</div><div class="pills gppills">'+[['all','Everyone'],['a','Adult Choir'],['e','Ensemble'],['w',"Women's Choir"],['m',"Men's Choir"]].map(x=>'<button class="pill sm'+(ui.gpf===x[0]?' on':'')+'" data-act="gpf" data-v="'+x[0]+'">'+x[1]+'</button>').join('')+'</div><div class="tools"><input id="q" type="search" placeholder="Search songs" value="'+esc(ui.q)+'" aria-label="Search songs"><div class="toolrow"><button class="pill'+(ui.onlyMonth?' on':'')+'" data-act="onlymonth" aria-pressed="'+(ui.onlyMonth?'true':'false')+'">Sung this month</button><button class="linkbtn" data-act="importsongs">Import song list</button></div></div>';
+  let h='<div class="pills stpills">'+STS.map(x=>'<button class="pill'+(ui.stf===x[0]?' on':'')+'" data-act="stf" data-v="'+x[0]+'">'+x[1]+' ('+cnt(x[0])+')</button>').join('')+'</div><div class="pills gppills">'+[['all','Everyone'],['a','Adult Choir'],['e','Ensemble'],['w',"Women's Choir"],['m',"Men's Choir"]].map(x=>'<button class="pill sm'+(ui.gpf===x[0]?' on':'')+'" data-act="gpf" data-v="'+x[0]+'">'+x[1]+'</button>').join('')+'</div><div class="tools"><input id="q" type="search" placeholder="Search songs" value="'+esc(ui.q)+'" aria-label="Search songs"><div class="toolrow"><button class="pill'+(ui.onlyMonth?' on':'')+'" data-act="onlymonth" aria-pressed="'+(ui.onlyMonth?'true':'false')+'">Sung this month</button><button class="linkbtn" data-act="importsongs">Import song list</button>'+(can('songs')?'<button class="linkbtn" data-act="lypick">Import lyrics</button><input type="file" id="lyFile" class="hide" accept=".pptx" multiple data-chg="lyfiles">':'')+'</div></div>';
   CATS.forEach(c=>{
     const key=c[0],label=c[1];
     let list=S.songs.filter(s=>s.cat===key&&gOk(s)).sort(byTitle);
@@ -648,6 +650,72 @@ function planText(k){
   if(!list.length)return t+'No songs planned yet.';
   list.forEach((s,i)=>{const n=r.sn&&r.sn[s.id],d=planLine(s,r);t+=(i+1)+'. '+s.title+(d?' ('+d+')':'')+(n?'. '+n:'')+'\n';});
   return t.trim();
+}
+let LYOPT={skip:true,over:false},LYMISS=[];
+function u16(b,o){return b[o]|(b[o+1]<<8);}
+function u32(b,o){return (b[o]|(b[o+1]<<8)|(b[o+2]<<16)|(b[o+3]<<24))>>>0;}
+async function zipRead(buf){
+  const b=new Uint8Array(buf);let e=-1;
+  for(let i=b.length-22;i>=Math.max(0,b.length-70000);i--){if(u32(b,i)===0x06054b50){e=i;break;}}
+  if(e<0)throw new Error('not a PowerPoint file');
+  const n=u16(b,e+10);let o=u32(b,e+16);const out={};const dec=new TextDecoder();
+  for(let i=0;i<n;i++){
+    if(u32(b,o)!==0x02014b50)break;
+    const meth=u16(b,o+10),csz=u32(b,o+20),nl=u16(b,o+28),xl=u16(b,o+30),cl=u16(b,o+32),lo=u32(b,o+42);
+    const name=dec.decode(b.subarray(o+46,o+46+nl));
+    out[name]={meth:meth,csz:csz,lo:lo};o+=46+nl+xl+cl;
+  }
+  const get=async nm=>{const f=out[nm];if(!f)return null;const ln=u16(b,f.lo+26),lx=u16(b,f.lo+28),s=f.lo+30+ln+lx,d=b.subarray(s,s+f.csz);
+    if(f.meth===0)return dec.decode(d);
+    const bs=new Response(d).body.pipeThrough(new DecompressionStream('deflate-raw'));return new Response(bs).text();};
+  return {names:Object.keys(out),get:get};
+}
+const xmlDec=t=>t.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&#(\d+);/g,(m,c)=>String.fromCharCode(+c)).replace(/&amp;/g,'&');
+function slideText(x){
+  const lines=[];
+  (x.match(/<a:p[ >][\s\S]*?<\/a:p>/g)||[]).forEach(p=>{
+    let t='';const re=/<a:t[^>]*>([\s\S]*?)<\/a:t>|<a:br\s*\/>/g;let m;
+    while((m=re.exec(p))){t+=m[1]!==undefined?xmlDec(m[1]):'\n';}
+    t=t.replace(/\s+$/,'');if(t.trim())lines.push(t);
+  });
+  return lines.join('\n');
+}
+async function pptxLyrics(file,skip){
+  const z=await zipRead(await file.arrayBuffer());
+  let order=[];
+  try{
+    const pr=await z.get('ppt/presentation.xml'),rl=await z.get('ppt/_rels/presentation.xml.rels');
+    const map={};(rl.match(/<Relationship [^>]*>/g)||[]).forEach(r=>{const i=/Id="([^"]+)"/.exec(r),t=/Target="([^"]+)"/.exec(r);if(i&&t)map[i[1]]=t[1];});
+    (pr.match(/<p:sldId [^>]*>/g)||[]).forEach(s=>{const m=/r:id="([^"]+)"/.exec(s);if(m&&map[m[1]])order.push('ppt/'+map[m[1]].replace(/^\/?(ppt\/)?/,''));});
+  }catch(e){order=[];}
+  if(!order.length)order=z.names.filter(n=>/^ppt\/slides\/slide\d+\.xml$/.test(n)).sort((a,b)=>parseInt(a.match(/(\d+)\.xml/)[1])-parseInt(b.match(/(\d+)\.xml/)[1]));
+  const parts=[];
+  for(let i=0;i<order.length;i++){if(skip&&i===0)continue;const x=await z.get(order[i]);if(!x)continue;const t=slideText(x);if(t)parts.push(t);}
+  return parts.join('\n\n');
+}
+async function lyImport(files){
+  if(!files||!files.length)return;
+  if(typeof DecompressionStream!=='function'){openModal('<h3>Cannot read PowerPoint here</h3><p class="muted">This browser is too old to open PowerPoint files. Update your phone or try Safari or Chrome.</p><div class="btns"><button class="btn" data-act="mclose">Close</button></div>');return;}
+  toast('Reading '+files.length+' file'+(files.length===1?'':'s')+'...');
+  let ok=0,skipped=0;const miss=[],bad=[];LYMISS=[];
+  for(const f of Array.from(files)){
+    const name=f.name.replace(/\.pptx$/i,'');
+    try{
+      const text=await pptxLyrics(f,LYOPT.skip);
+      const clean=name.replace(/\s*\(.*?\)\s*/g,' ').replace(/^\s*\d+[\s.\-_]+/,'').trim();
+      const keys=[normT(name),normT(clean)];
+      const m=S.songs.filter(s=>keys.indexOf(normT(s.title))>=0);
+      if(!text){bad.push(name+' (no text found)');continue;}
+      if(!m.length){miss.push(name);LYMISS.push({title:clean||name,text:text});continue;}
+      let got=false;m.forEach(s=>{if(LY[s.id]&&!LYOPT.over)return;LY[s.id]=text;got=true;});
+      if(got)ok++;else skipped++;
+    }catch(e){bad.push(name+' ('+e.message+')');}
+  }
+  saveLy();render();
+  openModal('<h3>Lyrics imported</h3><p><b>'+ok+'</b> song'+(ok===1?'':'s')+' updated'+(skipped?', '+skipped+' skipped because lyrics were already saved':'')+'.</p>'+
+    (miss.length?'<p class="muted">No matching song for '+miss.length+' file'+(miss.length===1?'':'s')+':</p><div class="lylist">'+miss.map(esc).join('<br>')+'</div>':'')+
+    (bad.length?'<p class="muted">Could not read:</p><div class="lylist">'+bad.map(esc).join('<br>')+'</div>':'')+
+    '<div class="btns"><button class="btn alt" data-act="mclose">Close</button>'+(miss.length?'<button class="btn" data-act="lyadd">Add the '+miss.length+' as new songs</button>':'')+'</div>');
 }
 function stSelect(v){return '<select id="m_st">'+STS.map(x=>'<option value="'+x[0]+'"'+(x[0]===v?' selected':'')+'>'+x[1]+'</option>').join('')+'</select>';}
 function gpSelect(v,dis){return '<select id="m_gp"'+(dis||'')+'>'+GPS.map(x=>'<option value="'+x[0]+'"'+(x[0]===(v||'b')?' selected':'')+'>'+x[1]+'</option>').join('')+'</select>';}
@@ -1306,6 +1374,9 @@ document.addEventListener('click',e=>{
     case 'plcopy':{const t=planText(ui.planDate);if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>toast('Song list copied.'),()=>toast('Copy is not available here.'));else toast('Copy is not available here.');break;}
     case 'plsms':{const a=document.createElement('a');a.href='sms:'+digits(cfgSet('media',''))+'?&body='+encodeURIComponent(planText(ui.planDate));document.body.appendChild(a);a.click();a.remove();break;}
     case 'lyrics':lyricsModal(D.id);break;
+    case 'lypick':openModal('<h3>Import lyrics from PowerPoint</h3><p class="muted">Pick one or many .pptx files. Each file name should match the song title, for example Total Praise.pptx. The words on the slides become the lyrics. Lyrics are kept on this device.</p><label class="chk"><input type="checkbox" id="ly_skip" checked> The first slide is the title and writer, leave it out</label><label class="chk"><input type="checkbox" id="ly_over"> Replace lyrics that are already saved</label><div class="btns"><button class="btn alt" data-act="mclose">Cancel</button><button class="btn" data-act="lygo">Choose files</button></div>');break;
+    case 'lygo':{LYOPT={skip:document.getElementById('ly_skip').checked,over:document.getElementById('ly_over').checked};document.getElementById('lyFile').click();break;}
+    case 'lyadd':{let n=0;LYMISS.forEach(x=>{const id=uid();putSong({id:id,title:x.title,cat:'choir',st:'out',g:'b'});LY[id]=x.text;n++;});LYMISS=[];saveLy();persist();closeModal();render();toast('Added '+n+' songs to Back Catalog with their lyrics.');break;}
     case 'ytopen':{const s=S.songs.find(x=>x.id===D.id),u=s&&safeUrl(s.yt);if(u)window.open(u,'_blank','noopener');break;}
     case 'lysave':{const v=document.getElementById('m_ly').value;if(v.trim())LY[D.id]=v;else delete LY[D.id];saveLy();closeModal();render();toast('Lyrics saved on this device.');break;}
     case 'lycopy':{const ta=document.getElementById('m_ly');if(!ta||!ta.value.trim()){toast('No lyrics to copy yet.');break;}const done=()=>toast('Lyrics copied.');if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ta.value).then(done,()=>{ta.select();toast('Press and hold, then tap Copy.');});}else{ta.select();try{document.execCommand('copy');done();}catch(e){toast('Press and hold, then tap Copy.');}}break;}
@@ -1402,6 +1473,7 @@ document.addEventListener('change',e=>{
     case 'rep':ui.rep[t.dataset.f]=t.type==='checkbox'?t.checked:t.value;render();break;
     case 'cfg':if(t.type==='checkbox')C[t.dataset.f]=t.checked;else{C[t.dataset.f]=t.value.trim();if(t.dataset.f==='binId')C.base=0;}saveCloudCfg();updRefresh();break;
     case 'restore':restoreFile(t);break;
+    case 'lyfiles':lyImport(t.files);t.value='';break;
     case 'msg':{const f=t.dataset.f;if(f==='flag')ui.msg.flag=t.checked;else if(f==='tpl'){ui.msg.tpl=t.value;if(t.value!=='custom')ui.msg.text=msgBase(t.value);}else ui.msg[f]=t.value;render();break;}
     case 'msgset':{const f=t.dataset.f;setSet(f,t.value.trim());persist();if(f==='sign'&&ui.msg.tpl!=='custom')ui.msg.text=msgBase(ui.msg.tpl);render();break;}
   }
