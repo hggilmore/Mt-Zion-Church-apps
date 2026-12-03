@@ -1,0 +1,1442 @@
+<!-- CHANGELOG
+v2.8.0 - YouTube link for each song: paste it in the song details (with a Search YouTube button to find one); a YouTube button then shows under the song on the Songs tab and on the Plan tab.
+v2.7.0 - New color scheme, Navy and Copper: Midnight Navy header, headings and selected buttons, Copper main buttons and header line, warm neutral backgrounds, Lavender highlights kept.
+v2.6.1 - Lord Keep Me Day by Day moved from Hymns to Choir Selections (it stays in Current Repertoire).
+v2.6.0 - Printable rehearsal sign-in sheet grouped by section; birthdays and anniversaries (set on each member) with a This week reminder on the Attendance and Plan tabs and a full list report; Copy song list and Text to media team buttons on the Plan tab (media team number is set under Messages); Lyrics needed report; printable choir roster with phone numbers and emails by section (Director and Assistant only).
+v2.5.0 - Members can belong to several groups at once (tick any of Adult Choir, Ensemble, Women's Choir, Men's Choir). New group choice Adult/Women for Sundays, rehearsals and songs; Both groups (Adult Choir and Ensemble) is unchanged. New Lyrics button on every song: shows the lyrics with a Copy button, and the director can paste or edit them (kept on this device).
+v2.4.0 - Singer sections (Soprano, Alto, Tenor, Baritone, Bass): set a section for each member or for a batch of new members; the Members list and the attendance list are grouped by section with counts; reports and messages can be limited to one section; the members spreadsheet has a Section column.
+v2.3.0 - Added Women's Choir and Men's Choir as groups: choose them for members, for a Sunday or rehearsal, for songs (Sung by, with filter buttons on the Songs tab), in attendance reports and in messages.
+v2.2.0 - Songs now have three movable statuses: Current Repertoire, On the Docket, and Back Catalog. Song lists rebuilt from the Adult Choir master list, Ensemble list and Spirituals (titles only). Each song can be marked Adult Choir, Ensemble or both. Move a song with one tap in its details. The Songs tab and the service planner filter by status.
+v2.1.0 - One-link setup: Copy invitation link in the cloud settings connects any phone to the shared bin by itself; the full song list (354 songs) is built in and loads on first open; manifest file no longer needed.
+v2.0.0 - Service planner, song details (key, tempo, soloist, links, PowerPoint name), PIN sign-in with Director, Assistant and view-only roles, merge-safe cloud sync that works offline, messages and missed-weeks flag, attendance trend / most sung / bring-back reports with spreadsheet export, privacy and install pages, offline files and new icon.
+v1.5.0 - Design pass: hymnal-style serif titles, month masthead with month picker, Sunday columns stay visible while scrolling songs, collapsible song categories, compact one-line attendance rows with a tally bar, icon tab bar, tidier reports and Settings.
+v1.4.0 - Shared use: loads the latest cloud copy when the app opens and when you return to it, Refresh button, warns before overwriting someone else's newer changes, sharing steps in Settings.
+v1.3.0 - Import and Add songs now handle a pasted sectioned list: section lines are never saved as songs, Left Out items are removed, and songs are sorted into the right category.
+v1.2.0 - Added Remove all songs button in Settings (with confirmation) so the song list can be cleared and reloaded with Import song list.
+v1.1.0 - Added Import song list on the Songs tab: paste a sectioned list and songs are added or moved into Hymns, Spirituals and Choir Selections.
+v1.0.0 - Initial build: member roster (Adult Choir, Ensemble, both), Sunday and Thursday attendance, song check-off by Sunday for Hymns, Spirituals and Choir Selections starting October 2026, reports with print, backup and restore, optional JSONBin sync.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Choir Book">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#10152B">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAF1ElEQVR4nO2dO47VQBBFPYiEZQ1kSORshojNkCORIbZGYMl6Gk/5+VOfW+1zQgQz3dWHW+3/y+unzxPAe3yoHgDoghxgghxgghxgghxgghxgghxgghxgghxgghxgghxgghxgghxgghxgghxgghxgghxgghxgghxg8rF6ADX8+/H36D95/fklYiTKvNzhBuMTKuxheF2GlSNICIshRRlNjmQn1oxkySBylDuxZgBLessh6MSavpZ0leOiFicWLP83ltNPjnOL5L42IsMIpZMcR9cjbSVkB3aRHnLsr3553RsN9SkN5NhZbqladxzzGmk59pRYvL6tp6Arx9OyytZ0TdO5KMrRtJRPaTcvOTm2K6hWvhM0mqDW/RyNCnea7VlInfNVSY47aPEG/SlLJId+mSLQj5D65NiowqhavEG2AsXJIVuXTDZmWpsflXJgxoKmH2VtxZrz3bR4g1RZapJDqgRSWBUoyY8COTBjGx0/stuKrBm//vx+98+/f/2WPJIZhUKlJofChI/y689vy5tQFPKj/iSYshkLJYqUVyZPjneVL5//IUT8SAuPJDkGMGMmP0IK/ciQQ+EygS9VG5FHEqpatufoGBtvSFOkqlbhcgzTUCxyFClpLrFyDG/GQoIi+X7UH8qORPlGxJdAOe4TG4+ERkhyeETJcU8zFuIUyfSDthKIwhHvFULkuHlsvMFdkbTwSEqO25qx4KtITj395RjvfKgjoV3GvfIZyUFsPOIVIQlVdZaD2NhJ0F7Vt/7hyUFsbHBRkejaespBbCjguAqxyUFsRBNaYU6CgYmbHPQUHbzWIjA5xugpVY8m7CeuzrSV53z/+k1fkQh85Fjn2Bix8YiyIutqu3QWkuMYsn5EgByHUY4QXxzkuOdxir4i19clJDnG23BY6CgSUXPaigM6iviCHG6Mp8hVOe654dhAyo+Lq+OfHPfZcFhURYh75WkrUQzQZZAjltaKIEcGTRVBjjzaKXJJjjtcb3Mn1A/fK3AkRwFdIgQ5ytBXBDmKUfYDOcAEOcAEOcAEOcAEOcAEOcAEOcAEOcAEOcAEOcAEOcAEOcAEOcDkkhxBD3fDaXxvvyI5wAQ5wORj9QCcefpaT+Wba9QYQY5D73l9/MuIso2/HP9+/M25B/3666GXnzCGJXIvxi95FsH9xeGtP5mzwcXV6bchHXUhBem050CLZPI+43URzNhG9DNeCdsOzDjB9XXpt+eANBrIQWxU4SNH3BU4zNhD0OsOGiQHVJH9LftDKMSGwhi2afAte17booPXWtBWwCRWDm4Miya0wp5y0FkUcFyF8LZCeMQRXVtnOQiPWnzrn7EhPS24wj04CmN4l4RI5sX449D1xfhNw+POsTFlfsarnR+9zOAzXpBKlBzdw4PYmPK/Zd/CD8yY6XSD8bxmoZdJZbUoIXbP4RseM3HrJ25GcmxM0/Ty+ulz3E+fCZqVY4SIazFVmDEVtpXrT00uK3raEn0nZqquT2XI8frzS+j0Htf4Pk/ZJ5yJzmgrMyXBOACFdcs7CRaxOR2e2v9R9WdI8cOivDKpcljKl1dBEKsmmY04OznwYw8KZkwlbQU/thExY6rac+CHhY4ZU+ah7JoNFW54iCtYjcqjlY053y1CBM2Yyg9l8WNSNWOqbSsL2x4M3GLEJ15/Emx6VoVRI0TcjEkkORb06+VCl2lKJMfCHSKkixmTWnLMPJVAqoL7aTcvRTlm2pVyg6Zz0ZVj2tdHNMu60HoK0nLM7NxqSJW445jXNJBjOrIVLS93o6E+pYccM0ePVtKqLzuwi3SSY+bcAa37eogMI5R+csxcPOdxYpHyf2M5XeWYaXFarKMWM73lWBC0pK8TC4PIsVBuyQBOLIwmx0KyJSM5sTCsHI8EiTKkEI/cQo41J3QZXoU1N5UD9qB1PwdIgRxgghxgghxgghxgghxgghxgghxgghxgghxgghxgghxgghxgghxgghxgghxgghxgghxg8h+O1pipP9F9PAAAAABJRU5ErkJggg==">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAF1ElEQVR4nO2dO47VQBBFPYiEZQ1kSORshojNkCORIbZGYMl6Gk/5+VOfW+1zQgQz3dWHW+3/y+unzxPAe3yoHgDoghxgghxgghxgghxgghxgghxgghxgghxgghxgghxgghxgghxgghxgghxgghxgghxgghxgghxg8rF6ADX8+/H36D95/fklYiTKvNzhBuMTKuxheF2GlSNICIshRRlNjmQn1oxkySBylDuxZgBLessh6MSavpZ0leOiFicWLP83ltNPjnOL5L42IsMIpZMcR9cjbSVkB3aRHnLsr3553RsN9SkN5NhZbqladxzzGmk59pRYvL6tp6Arx9OyytZ0TdO5KMrRtJRPaTcvOTm2K6hWvhM0mqDW/RyNCnea7VlInfNVSY47aPEG/SlLJId+mSLQj5D65NiowqhavEG2AsXJIVuXTDZmWpsflXJgxoKmH2VtxZrz3bR4g1RZapJDqgRSWBUoyY8COTBjGx0/stuKrBm//vx+98+/f/2WPJIZhUKlJofChI/y689vy5tQFPKj/iSYshkLJYqUVyZPjneVL5//IUT8SAuPJDkGMGMmP0IK/ciQQ+EygS9VG5FHEqpatufoGBtvSFOkqlbhcgzTUCxyFClpLrFyDG/GQoIi+X7UH8qORPlGxJdAOe4TG4+ERkhyeETJcU8zFuIUyfSDthKIwhHvFULkuHlsvMFdkbTwSEqO25qx4KtITj395RjvfKgjoV3GvfIZyUFsPOIVIQlVdZaD2NhJ0F7Vt/7hyUFsbHBRkejaespBbCjguAqxyUFsRBNaYU6CgYmbHPQUHbzWIjA5xugpVY8m7CeuzrSV53z/+k1fkQh85Fjn2Bix8YiyIutqu3QWkuMYsn5EgByHUY4QXxzkuOdxir4i19clJDnG23BY6CgSUXPaigM6iviCHG6Mp8hVOe654dhAyo+Lq+OfHPfZcFhURYh75WkrUQzQZZAjltaKIEcGTRVBjjzaKXJJjjtcb3Mn1A/fK3AkRwFdIgQ5ytBXBDmKUfYDOcAEOcAEOcAEOcAEOcAEOcAEOcAEOcAEOcAEOcAEOcAEOcAEOcDkkhxBD3fDaXxvvyI5wAQ5wORj9QCcefpaT+Wba9QYQY5D73l9/MuIso2/HP9+/M25B/3666GXnzCGJXIvxi95FsH9xeGtP5mzwcXV6bchHXUhBem050CLZPI+43URzNhG9DNeCdsOzDjB9XXpt+eANBrIQWxU4SNH3BU4zNhD0OsOGiQHVJH9LftDKMSGwhi2afAte17booPXWtBWwCRWDm4Miya0wp5y0FkUcFyF8LZCeMQRXVtnOQiPWnzrn7EhPS24wj04CmN4l4RI5sX449D1xfhNw+POsTFlfsarnR+9zOAzXpBKlBzdw4PYmPK/Zd/CD8yY6XSD8bxmoZdJZbUoIXbP4RseM3HrJ25GcmxM0/Ty+ulz3E+fCZqVY4SIazFVmDEVtpXrT00uK3raEn0nZqquT2XI8frzS+j0Htf4Pk/ZJ5yJzmgrMyXBOACFdcs7CRaxOR2e2v9R9WdI8cOivDKpcljKl1dBEKsmmY04OznwYw8KZkwlbQU/thExY6rac+CHhY4ZU+ah7JoNFW54iCtYjcqjlY053y1CBM2Yyg9l8WNSNWOqbSsL2x4M3GLEJ15/Emx6VoVRI0TcjEkkORb06+VCl2lKJMfCHSKkixmTWnLMPJVAqoL7aTcvRTlm2pVyg6Zz0ZVj2tdHNMu60HoK0nLM7NxqSJW445jXNJBjOrIVLS93o6E+pYccM0ePVtKqLzuwi3SSY+bcAa37eogMI5R+csxcPOdxYpHyf2M5XeWYaXFarKMWM73lWBC0pK8TC4PIsVBuyQBOLIwmx0KyJSM5sTCsHI8EiTKkEI/cQo41J3QZXoU1N5UD9qB1PwdIgRxgghxgghxgghxgghxgghxgghxgghxgghxgghxgghxgghxgghxgghxgghxgghxgghxg8h+O1pipP9F9PAAAAABJRU5ErkJggg==">
+<title>Mt. Zion Choir Book</title>
+<style>
+:root{--blue:#0086FF;--purple:#10152B;--copper:#A95D4D;--lav:#E9BFF5;--navy:#10152B;--gray:#3F3F3F;--bg:#F6F3F0;--paper:#FFFFFF;--line:#E5DDD8;--tint:#F3EAE6;--mute:#6A6670;--edge:#D5C3BB;
+--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{color-scheme:light;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--sans);background:var(--bg);color:var(--navy);font-size:16px;line-height:1.4;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+header{border-bottom:3px solid var(--copper);background:var(--purple);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.mark{width:38px;height:38px;flex:none}
+header h1{font-family:var(--serif);font-size:21px;line-height:1.15;margin:0;font-weight:700}
+#sync{font-size:12px;color:var(--lav);margin-top:2px;min-height:15px}
+.hdrbtn{background:transparent;color:#fff;border:1.5px solid var(--lav);border-radius:9px;padding:6px 12px;font-size:13px;font-weight:600;flex:none}
+.hdrbtn.hide{display:none}
+main{max-width:760px;margin:0 auto;padding:0 12px 12px}
+#monthbar{position:sticky;top:0;z-index:15;background:var(--bg);margin:0 -12px;padding:0 12px}
+#monthbar:empty{display:none}
+.mbar{display:flex;align-items:center;gap:6px;padding:8px 0 6px}
+.mtitle{flex:1;min-width:0;background:none;border:0;font-family:var(--serif);font-size:25px;font-weight:700;color:var(--purple);text-align:center;padding:6px;border-radius:12px;line-height:1.1}
+.mtitle span{font-weight:400;color:var(--gray)}
+.iconbtn{width:44px;height:44px;border-radius:50%;border:0;background:var(--tint);color:var(--purple);display:grid;place-items:center;flex:none;padding:0}
+.iconbtn svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.iconbtn:disabled{opacity:.35}
+.todaybtn{flex:none;border:1.5px solid var(--edge);background:#fff;color:var(--purple);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:600}
+.colhead{display:grid;gap:4px;align-items:end;padding:2px 9px 7px;border-bottom:1px solid var(--line)}
+.collab{font-size:11px;color:var(--gray);text-align:center;line-height:1.15;padding:3px 0;border-radius:9px}
+.collab b{display:block;font-size:12.5px;color:var(--navy);font-weight:600}
+.collab.next{background:var(--lav);color:var(--purple)}
+.collab.next b{color:var(--purple)}
+h3{font-family:var(--serif);margin:0 0 6px;color:var(--purple);font-size:20px;line-height:1.2}
+h4{font-family:var(--serif);margin:16px 0 6px;color:var(--purple);font-size:17px}
+p{margin:6px 0}
+.muted{color:var(--gray);font-size:14px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+label{display:block;font-size:13px;font-weight:600;margin:12px 0 5px;color:var(--gray)}
+label:has(>input[type=checkbox]){display:flex;align-items:center;gap:10px;font-size:15px;font-weight:500;color:var(--navy);margin:14px 0 4px}
+input,select,textarea{width:100%;font-size:16px;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--navy);font-family:inherit}
+input[type=checkbox]{width:22px;height:22px;margin:0;flex:none;accent-color:var(--blue)}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.btns{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.btns .btn{flex:1 1 130px}
+.btn{background:var(--copper);color:#fff;border:1.5px solid var(--copper);border-radius:10px;padding:11px 14px;font-size:15px;font-weight:600;line-height:1.2}
+.btn.alt{background:#fff;color:var(--purple);border-color:var(--edge)}
+.btn.warn{background:#7A2E2E;border-color:#7A2E2E}
+.btn.dng{background:#fff;color:var(--copper);border-color:var(--copper)}
+.btn.sm{padding:7px 12px;font-size:13px;border-radius:9px}
+.btn.on{background:var(--purple);border-color:var(--purple);color:#fff}
+.btn:disabled{opacity:.4}
+.tools{padding:10px 0 2px}
+.toolrow{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.pill{padding:7px 14px;border-radius:999px;border:1.5px solid var(--edge);background:#fff;color:var(--purple);font-size:13px;font-weight:600}
+.pill.on{background:var(--purple);border-color:var(--purple);color:#fff}
+.linkbtn{background:none;border:0;color:var(--blue);font-size:14px;font-weight:600;padding:8px 4px}
+nav{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);border-top:1px solid var(--line);display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:20;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+nav button{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0;font-size:11.5px;font-weight:600;color:var(--gray)}
+nav .ic{width:56px;height:30px;border-radius:15px;display:grid;place-items:center}
+nav svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{color:var(--purple)}
+nav button.on .ic{background:var(--lav)}
+.cat{margin:14px 0 18px;background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.cathead{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 14px;background:var(--tint);cursor:pointer;user-select:none;-webkit-user-select:none}
+.catname{font-family:var(--serif);font-size:20px;font-weight:700;color:var(--purple)}
+.catcount{font-size:13px;color:var(--gray);flex:1}
+.chev{width:9px;height:9px;border-right:2.5px solid var(--purple);border-bottom:2.5px solid var(--purple);transform:rotate(45deg) translate(-2px,-2px);flex:none;transition:transform .15s}
+.cat.closed .chev{transform:rotate(-45deg) translate(-2px,-2px)}
+.cat.closed .rows{display:none}
+.searching .cat.closed .rows{display:block}
+.cat.nomatch{display:none}
+.sttag{display:none;font-size:11px;font-weight:600;color:var(--copper);margin-left:6px}
+.searching .sttag{display:inline}
+.stpills,.gppills{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.pill.sm{padding:5px 11px;font-size:12px}
+.mvpills{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.srow{display:grid;align-items:center;gap:4px;padding:5px 8px;border-top:1px solid var(--line);background:#fff}
+.stitle{font-family:var(--serif);font-size:17px;font-weight:500;line-height:1.2;padding:6px 2px;cursor:pointer;color:var(--navy)}
+.stitle small{display:block;font-family:var(--sans);font-weight:400;font-size:12px;color:var(--mute);margin-top:2px}
+.box{width:38px;height:38px;border:1.6px solid var(--edge);border-radius:10px;background:#fff;position:relative;justify-self:center;padding:0}
+.box.on{background:var(--blue);border-color:var(--blue)}
+.box.on::after{content:"";position:absolute;left:12px;top:5px;width:8px;height:16px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.empty{padding:14px;color:var(--gray);font-size:14px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 12px;margin:0 -12px;position:relative;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-width:66px;padding:8px 10px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);color:var(--gray);font-size:12px;text-align:center;position:relative;line-height:1.2}
+.chip b{display:block;font-size:15px;color:var(--navy);font-weight:600}
+.chip.sel{background:var(--purple);border-color:var(--purple);color:var(--lav)}
+.chip.sel b{color:#fff}
+.chip.today:not(.sel){border-color:var(--blue)}
+.dot{position:absolute;top:6px;right:7px;width:7px;height:7px;border-radius:50%;background:var(--blue)}
+.chip.sel .dot{background:var(--lav)}
+.dayhead{font-family:var(--serif);font-size:23px;margin:0;color:var(--purple)}
+.tally{display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--tint);margin:14px 0 6px}
+.tally i{display:block;height:100%}
+.tp{background:var(--blue)}.ta{background:var(--copper)}.te{background:#8A8190}
+.tallytxt{font-size:13px;color:var(--gray)}
+.arow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.aname{font-weight:600;font-size:16px;line-height:1.2;min-width:0}
+.aname small{display:block;font-weight:400;font-size:12px;color:var(--mute)}
+.seg{display:flex;gap:5px;flex:none}
+.seg button{width:62px;padding:10px 0;border-radius:9px;border:1.5px solid var(--line);background:#fff;font-size:12.5px;font-weight:600;color:var(--gray)}
+.seg .sP.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.seg .sA.on{background:var(--copper);border-color:var(--copper);color:#fff}
+.seg .sE.on{background:var(--gray);border-color:var(--gray);color:#fff}
+.lyrow{display:flex;gap:6px;margin-top:3px}
+.lybtn.yt{background:var(--copper);border-color:var(--copper);color:#fff}
+.lybtn{display:block;padding:2px 10px;border-radius:999px;border:1px solid var(--edge);background:#fff;color:var(--mute);font-size:12px;font-weight:600}
+.lybtn.has{background:var(--lav);border-color:var(--lav);color:var(--purple)}
+.chkrow{display:flex;flex-direction:column;gap:6px;margin:4px 0 8px}
+.chk{display:flex;align-items:center;gap:8px;font-weight:600}
+.sechead{display:flex;justify-content:space-between;margin:14px 2px 2px;padding-top:6px;border-top:2px solid var(--lav)}
+.mrow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:13px 2px;border-top:1px solid var(--line);cursor:pointer;font-weight:600}
+.card>.mrow:first-child{border-top:0}
+.tag{font-size:12px;font-weight:600;background:var(--lav);color:var(--purple);border-radius:20px;padding:3px 10px;margin-left:6px;white-space:nowrap}
+.tag.off{background:#eee;color:var(--gray)}
+table{width:100%;border-collapse:collapse}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;font-size:14px;vertical-align:top}
+th{background:var(--tint);color:var(--purple);font-size:13px}
+td small.cap{display:block;font-size:12px;color:var(--mute)}
+.ctr td:not(:first-child),.ctr th:not(:first-child){text-align:center}
+.ctr td:first-child,.ctr th:first-child{width:38%}
+.tablewrap{overflow-x:auto}
+.report h2{font-family:var(--serif);margin:0;color:var(--purple);font-size:24px}
+.report h3{margin:2px 0}
+.mpick{display:flex;align-items:center;justify-content:space-between;font-family:var(--serif);font-size:22px;color:var(--purple)}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.pm{padding:14px 0;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-size:16px;font-weight:600;color:var(--navy)}
+.pm.sel{background:var(--purple);border-color:var(--purple);color:#fff}
+.pm:disabled{opacity:.35}
+#modal{position:fixed;inset:0;background:rgba(16,21,43,.5);display:none;align-items:flex-end;justify-content:center;z-index:50}
+#modal.show{display:flex}
+.sheet{background:#fff;width:100%;max-width:520px;border-radius:18px 18px 0 0;padding:18px 16px;max-height:90vh;overflow:auto;padding-bottom:calc(18px + env(safe-area-inset-bottom));animation:rise .18s ease-out}
+@keyframes rise{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+@media(min-width:600px){#modal{align-items:center}.sheet{border-radius:18px}}
+#toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--purple);color:#fff;padding:10px 16px;border-radius:20px;font-size:14px;display:none;z-index:60;max-width:90%;text-align:center}
+.hide{display:none}
+ol{padding-left:20px;margin:6px 0}
+li{margin:3px 0}
+#lock{position:fixed;inset:0;z-index:100;background:var(--purple);display:none;align-items:center;justify-content:center;padding:20px}
+#lock.show{display:flex}
+.lockcard{background:#fff;border-radius:18px;padding:24px 18px;width:100%;max-width:340px;text-align:center}
+.lockcard h2{font-family:var(--serif);color:var(--purple);margin:0 0 2px;font-size:28px}
+.lockcard input{text-align:center;font-size:24px;letter-spacing:.3em;margin-top:14px}
+.lockcard .err{color:var(--copper);font-size:14px;min-height:22px;margin-top:8px}
+.lockd{opacity:.55}
+.box:disabled,.seg button:disabled{cursor:default}
+.mrow small,.aname small{display:block;font-weight:400;font-size:12.5px;color:var(--mute);margin-top:1px}
+.chev.go{transform:rotate(-45deg);margin-right:4px}
+.backrow{margin:6px 0 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.flag{border-left:5px solid var(--copper)}
+.plitem{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:8px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+.plno{font-family:var(--serif);font-size:21px;color:var(--copper);font-weight:700;text-align:center;padding-top:1px}
+.pltitle{font-family:var(--serif);font-size:18px;line-height:1.2;font-weight:600}
+.plmeta{font-size:13px;color:var(--gray);margin-top:2px}
+.plnote{font-size:13px;color:var(--copper);margin-top:3px}
+.plinks{display:flex;gap:6px;margin-top:6px}
+.plbtns{display:grid;grid-template-columns:repeat(2,40px);gap:4px}
+.sq{width:40px;height:40px;border-radius:10px;border:1.5px solid var(--edge);background:#fff;color:var(--purple);display:grid;place-items:center;padding:0}
+.sq svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.sq:disabled{opacity:.3}
+.plprint th:first-child,.plprint td:first-child{width:34px}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 0}
+.pickbox{max-height:48vh;overflow:auto;margin-top:10px;border:1px solid var(--line);border-radius:12px}
+.pickrow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px 12px;border-top:1px solid var(--line);cursor:pointer;font-family:var(--serif);font-size:17px}
+.pickrow:first-child{border-top:0}
+.pickrow small{display:block;font-family:var(--sans);font-size:12px;color:var(--mute);margin-top:2px}
+.addmark{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--blue);flex:none}
+.msgrow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--line)}
+.msgbtns{display:flex;gap:6px;align-items:center;flex:none}
+a.btn{text-decoration:none;display:inline-block;text-align:center}
+.chartwrap{max-width:520px;margin:10px 0}
+.trend{width:100%;height:auto;display:block}
+.trend .hit{cursor:pointer;outline:none}
+.trend .hit:focus-visible{stroke:#10152B;stroke-width:2}
+.tip{position:fixed;z-index:70;background:var(--navy);color:#fff;font-size:13px;padding:6px 10px;border-radius:8px;pointer-events:none;display:none;max-width:260px}
+.barcell{width:40%}
+.bartrack{height:10px;background:var(--tint);border-radius:5px;overflow:hidden}
+.barfill{height:100%;background:var(--blue);border-radius:0 5px 5px 0}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@page{margin:16mm}
+@media print{
+header,nav,.noprint,#modal,#monthbar,#toast,#lock,.tip{display:none!important}
+body{background:#fff;padding:0}
+main{padding:0;max-width:none}
+.card.report{border:0;padding:0;margin:0}
+tr{page-break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header><div class="brand"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="#0086FF" stroke-width="2"/><ellipse cx="12.2" cy="21.5" rx="3" ry="2.3" fill="#E9BFF5"/><path d="M15 21.3V9.5l6.5 2.4v4.2" fill="none" stroke="#E9BFF5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h1>Mt. Zion Choir Book</h1><div id="sync"></div></div></div><button id="refreshBtn" class="hdrbtn hide" data-act="refresh">Refresh</button></header>
+<main><div id="monthbar"></div><div id="view"></div></main>
+<nav aria-label="Main">
+<button data-act="tab" data-tab="songs"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></span><span>Songs</span></button>
+<button data-act="tab" data-tab="att"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9z"/><path d="M9 14l2 2 4-4"/></svg></span><span>Attendance</span></button>
+<button data-act="tab" data-tab="plan"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h2M4 12h2M4 18h2M9 6h11M9 12h11M9 18h11"/></svg></span><span>Plan</span></button>
+<button data-act="tab" data-tab="rep"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M9.5 12h6M9.5 16h6"/></svg></span><span>Reports</span></button>
+<button data-act="tab" data-tab="more"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/></svg></span><span>More</span></button>
+</nav>
+
+<div id="modal"></div>
+<div id="lock" role="dialog" aria-modal="true" aria-labelledby="lockt"><div class="lockcard"><h2 id="lockt">Choir Book</h2><p class="muted">Mt. Zion Baptist Church Choir</p><input id="lockpin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off" placeholder="PIN" aria-label="PIN"><div class="err" id="lockerr" role="alert"></div><button class="btn" style="width:100%;margin-top:6px" data-act="unlock">Open</button></div></div>
+
+<div id="toast"></div>
+<script>
+(function(){
+'use strict';
+const KEY='mzChoirData_v1',CKEY='mzChoirCloud_v1';
+const MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const MS=MN.map(s=>s.slice(0,3));
+const WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const WDL=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const colsStyle=n=>'grid-template-columns:minmax(0,1fr) repeat('+n+',44px)';
+const ORD=['1st','2nd','3rd','4th','5th','6th'];
+const CATS=[['hymn','Hymns'],['spiritual','Spirituals'],['choir','Choir Selections']];
+const MIN={y:2026,m:10};
+const MG={both:'Adult Choir and Ensemble',adult:'Adult Choir only',ensemble:'Ensemble only',womens:"Women's Choir",mens:"Men's Choir"};
+const MGS={both:'Both',adult:'Adult only',ensemble:'Ensemble only',womens:"Women's Choir",mens:"Men's Choir"};
+const VPS=[['s','Soprano'],['a','Alto'],['t','Tenor'],['bt','Baritone'],['b','Bass']];
+const vpName=k=>(VPS.find(x=>x[0]===k)||[0,'No section set'])[1];
+const vpRank=k=>{const i=VPS.findIndex(x=>x[0]===k);return i<0?9:i;};
+const bySec=(a,b)=>vpRank(a.vp)-vpRank(b.vp)||byName(a,b);
+function vpSelect(id,sel,dis){return '<select id="'+id+'"'+(dis||'')+'><option value="">No section set</option>'+VPS.map(x=>'<option value="'+x[0]+'"'+(x[0]===sel?' selected':'')+'>'+x[1]+'</option>').join('')+'</select>';}
+const GN={adult:'Adult Choir',ensemble:'Ensemble',womens:"Women's Choir",mens:"Men's Choir"};
+function mgs(m){if(Array.isArray(m.gs))return m.gs;const x=m.group||'both';return x==='both'?['adult','ensemble']:[x];}
+const gsLabel=m=>mgs(m).map(k=>GN[k]).join(', ')||'No group';
+const inG=(m,g)=>{if(g==='all')return true;const a=mgs(m);if(g==='aw')return a.indexOf('adult')>=0||a.indexOf('womens')>=0;if(g==='both')return a.indexOf('adult')>=0||a.indexOf('ensemble')>=0;return a.indexOf(g)>=0;};
+const gcompat=a=>a.length===2&&a.indexOf('adult')>=0&&a.indexOf('ensemble')>=0?'both':(a[0]||'both');
+function groupChecks(sel,dis){return '<div id="m_gs" class="chkrow">'+Object.keys(GN).map(k=>'<label class="chk"><input type="checkbox" data-g="'+k+'"'+(sel.indexOf(k)>=0?' checked':'')+(dis||'')+'> '+GN[k]+'</label>').join('')+'</div>';}
+const readGs=()=>[].slice.call(document.querySelectorAll('#m_gs input:checked')).map(x=>x.dataset.g);
+const GOPT=[['all','Everyone'],['adult','Adult Choir'],['ensemble','Ensemble'],['aw','Adult/Women'],['womens',"Women's Choir"],['mens',"Men's Choir"]];
+const GNAME={aw:'Adult/Women',all:'everyone',adult:'Adult Choir',ensemble:'Ensemble',womens:"Women's Choir",mens:"Men's Choir"};
+const DGS={adult:'Adult Choir',ensemble:'Ensemble',both:'Both groups',aw:'Adult/Women',womens:"Women's Choir",mens:"Men's Choir",none:'Did not sing'};
+const pad=n=>String(n).padStart(2,'0');
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const dkey=(y,m,d)=>y+'-'+pad(m)+'-'+pad(d);
+const pk=k=>{const a=k.split('-').map(Number);return new Date(a[0],a[1]-1,a[2]);};
+const todayKey=()=>{const n=new Date();return dkey(n.getFullYear(),n.getMonth()+1,n.getDate());};
+const byTitle=(a,b)=>a.title.localeCompare(b.title,undefined,{sensitivity:'base'});
+const byName=(a,b)=>a.name.localeCompare(b.name,undefined,{sensitivity:'base'});
+function fmt(k,o){o=o||{};const d=pk(k);let s=MS[d.getMonth()]+' '+d.getDate();if(o.wd)s=WD[d.getDay()]+', '+s;if(o.year)s+=', '+d.getFullYear();return s;}
+function fmtLong(k){const d=pk(k);return MN[d.getMonth()]+' '+d.getDate()+', '+d.getFullYear();}
+function daysOf(y,m,dow){const out=[];const n=new Date(y,m,0).getDate();for(let d=1;d<=n;d++){if(new Date(y,m-1,d).getDay()===dow)out.push(dkey(y,m,d));}return out;}
+function importMsg(r){return 'Added '+r.add+', moved '+r.moved+', already correct '+r.same+(r.removed?', removed '+r.removed+' extra items':'')+'.';}
+const ROLES={director:'Director',assistant:'Assistant',member:'Member (view only)'};
+const PERMS={director:['check','att','plan','songs','roster','msg','admin'],assistant:['check','att','plan','songs','roster','msg'],member:[]};
+const NEED={tog:'check',mark:'att',allp:'att',clearday:'att',cpush:'check',
+  pmove:'plan',prem:'plan',padd:'plan',pnote:'plan',pnotesave:'plan',pickadd:'plan',
+  addsongs:'songs',savesongs:'songs',savesong:'songs',movesong:'songs',lysave:'songs',
+  importsongs:'admin',runimport:'admin',clearsongs:'admin',delsong:'admin',
+  addmembers:'roster',savemembers:'roster',savemem:'roster',delmem:'admin',
+  backup:'admin',restorepick:'admin',cnew:'admin',cpull:'admin',csvmembers:'admin',csvatt:'admin',csvsongs:'admin',
+  erasedev:'admin',invite:'admin',setpin:'admin',savepin:'admin',rmpin:'admin',pinsoff:'admin',msgcopy:'msg',msgflag:'msg'};
+const NEEDCHG={grp:'att',note:'att',theme:'plan',restore:'admin',msg:'msg',msgset:'msg'};
+const KEEPSHOWN={tog:1,mark:1};
+function importList(text){
+  let cur=null,add=0,moved=0,same=0,removed=0;
+  S.songs.filter(s=>s.title.charAt(0)==='=').forEach(s=>{delSongRec(s.id);removed++;});
+  text.split('\n').forEach(raw=>{
+    const x=raw.trim();if(!x)return;
+    if(x.charAt(0)==='='){const u=x.replace(/=/g,'').trim().toUpperCase();cur=u.indexOf('HYMN')===0?'hymn':u.indexOf('SPIRITUAL')===0?'spiritual':u.indexOf('CHOIR')===0?'choir':u.indexOf('LEFT')===0?'out':null;return;}
+    if(!cur)return;
+    const i=S.songs.findIndex(s=>s.title.toLowerCase()===x.toLowerCase());
+    if(cur==='out'){if(i>=0){delSongRec(S.songs[i].id);removed++;}return;}
+    if(i>=0){if(S.songs[i].cat!==cur){putSong(Object.assign({},S.songs[i],{cat:cur}));moved++;}else same++;}
+    else{putSong({id:uid(),title:x,cat:cur});add++;}
+  });
+  return {add:add,moved:moved,same:same,removed:removed};
+}
+const sdet=s=>{const a=[];if(s.key)a.push('Key of '+s.key);if(s.tempo)a.push(s.tempo);if(s.solo)a.push('Soloist: '+s.solo);return a.join(', ');};
+const safeUrl=u=>/^https?:\/\//i.test(String(u||'').trim())?String(u).trim():'';
+const firstName=n=>String(n||'').trim().split(/\s+/)[0]||'';
+const digits=p=>{const t=String(p||'').trim();return (t.charAt(0)==='+'?'+':'')+t.replace(/\D/g,'');};
+function nowTime(){return new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});}
+
+/* ---------- data ---------- */
+let lastT=0;
+function tick(){lastT=Math.max(Date.now(),lastT+1);return lastT;}
+function blank(){return {v:2,members:[],songs:[],days:{},dm:{},ds:{},cfg:{pins:{t:0},set:{t:0}},updated:0};}
+function upDay(r,base){
+  r.att=r.att||{};r.songs=r.songs||[];r.order=r.order||[];r.sn=r.sn||{};r.theme=r.theme||'';r.note=r.note||'';
+  if(!r.group)r.group=r.type==='sun'?'adult':'none';
+  if(!r.T){r.T={g:base};if(r.note)r.T.n=base;Object.keys(r.att).forEach(i=>{r.T['a:'+i]=base;});r.songs.forEach(i=>{r.T['s:'+i]=base;});}
+  r.songs.sort();
+  return r;
+}
+function upgrade(d){
+  d=d||{};const base=d.updated||1,o=blank();
+  o.members=(d.members||[]).map(m=>Object.assign({},m,{t:m.t||base}));
+  o.songs=(d.songs||[]).map(s=>Object.assign({},s,{t:s.t||base}));
+  o.dm=d.dm||{};o.ds=d.ds||{};
+  const c=d.cfg||{};
+  o.cfg={pins:Object.assign({t:0},c.pins||{}),set:Object.assign({t:0},c.set||{})};
+  Object.keys(d.days||{}).forEach(k=>{o.days[k]=upDay(JSON.parse(JSON.stringify(d.days[k])),base);});
+  o.updated=d.updated||0;
+  return o;
+}
+function loadData(){try{const r=localStorage.getItem(KEY);if(r)return upgrade(JSON.parse(r));}catch(e){}return blank();}
+const CDEF={binId:'',key:'',auto:false,ktype:'master',reqs:0,dirty:false,size:0,last:0,base:0};
+function loadCloud(){try{const r=localStorage.getItem(CKEY);if(r)return Object.assign({},CDEF,JSON.parse(r));}catch(e){}return Object.assign({},CDEF);}
+let S=loadData(),C=loadCloud(),pushTimer=null,pendingConfirm=null,lastPull=0;
+const SEED=["hAt the Cross", "hBecause He Lives", "hBlessed Assurance", "hGlory to His Name", "hGreat Is Thy Faithfulness", "hHigher Ground", "hHold to God's Unchanging Hand", "hHoly, Holy, Holy", "hHow Great Thou Art", "hI Am Thine O Lord", "hI Have Decided to Follow Jesus", "hI Surrender All", "hI'll Fly Away", "hJesus Loves Me", "hJoy to the World", "hJoyful, Joyful We Adore Thee", "hLeaning on the Everlasting Arms", "hLift Every Voice and Sing", "hLift the Savior Up", "cLord Keep Me Day by Day", "hLove Lifted Me", "hMarching to Zion", "hMust Jesus Bear the Cross Alone", "hNothing but the Blood", "hOh How I Love Jesus", "hPass Me Not", "hRevive Us Again", "hThere Is a Fountain", "hThere Is Power in the Blood", "hTo God Be the Glory", "hWe Have Come This Far by Faith", "hWe'll Understand It Better by and by", "sAmen (Jester Hairston)", "sFather I Stretch My Hands to Thee", "sGo Tell It on the Mountain", "sI Know It Was the Blood", "sI Sing Because I'm Happy", "sI Will Trust in the Lord", "sJust a Closer Walk with Thee", "sRide On, King Jesus", "cA Great Work", "cAgain I Say Rejoice", "cAll Around", "cAll Hail King Jesus", "cAll I Need", "cAll Night", "cAll the Way", "cAlpha and Omega", "cAlways", "cAmen", "cAnyday Now", "cAs Long as There's You", "cAwesome", "cAwesome God", "cAwesome God, He Is the Prince of Peace", "cBack to Eden", "cBe a Fence", "cBe Fruitful", "cBe Glorified", "cBeautiful", "cBest Praise", "cBetter", "cBetter Than That", "cBless the Lord Medley", "cBless the Lord, O My Soul", "cBlessed My Soul", "cBlessing Coming Through", "cBlood Medley", "cBow Down Christmas Medley", "cBreak Every Chain", "cBreathe", "cBreathe Into Me", "cBy Myself", "cCall on Jesus", "cCan Bear", "cChasing After You", "cChristmas Medley", "cChristmas Time", "cClose to You", "cCloser", "cCome Holy Spirit", "cCome in from the Outside", "cCome In", "cCreated to Worship", "cCry Out, O Zion", "cDays of Elijah", "cDon't Take Your Joy Away", "cDoo Wop Christmas", "cDown at the Altar", "cEmmanuel", "cEncourage Yourself", "cEnter In", "cEverlasting God", "cEvery Praise", "cFaithful Is Our God", "cFalling in Love with Jesus", "cFill Me Up", "cFor the Good of Them", "cFor the Rest of My Life", "cFree Worshipper", "cFreedom", "cFriend", "cFriend of God", "cGive Me You", "cGlorious", "cGod", "cGod Be Praised", "cGod Has Not Forgot", "cGod Has Smiled on Me", "cGod Is", "cGod Is Great", "cGod Is Here", "cGod Is My Everything", "cGod's Got a Blessing", "cGod's Grace", "cGoodness of God", "cGrateful", "cGreat Is Your Mercy", "cHallelujah", "cHallelujah Praise", "cHallelujah, The Well", "cHallelujah, You're Worthy to Be Praised", "cHang On", "cHang On in There", "cHappy", "cHe Could Have Let Me Drown", "cHe Deserves", "cHe Is Exalted", "cHe Is the King", "cHe Knows My Name", "cHe Loves Me (Medley)", "cHe Reigns", "cHe Reigns (Awesome God)", "cHe Reigns Forever (Kids)", "cHe Wants It All", "cHe Will Supply", "cHe'll Make It Alright", "cHe's Able", "cHe's Sweet, I Know", "cHealed", "cHere Is My Worship", "cHigh and Lifted Up", "cHigh Praise", "cHighly Exalted", "cHoly Is Our God", "cHoly Spirit Move in This Place", "cHow Great Is Our God", "cI Almost Let Go", "cI Believe", "cI Believe I'll Praise", "cI Do Worship", "cI Give Myself Away", "cI Just Say Yes", "cI Know the Plans", "cI Know What Prayer Can Do", "cI Know Who I Am", "cI Lift Up My Hands", "cI Love the Lord", "cI Love to Praise Him", "cI Love You Forever", "cI Need You to Survive", "cI Need Your Glory", "cI Will", "cI Will Always", "cI Will Bless the Lord", "cI Will Bless the Lord at All Times", "cI Won't Let You Fall", "cI'll Trust You", "cI'm a Soldier", "cI'm Available to You", "cI'm Free", "cI'm on My Way", "cIn the Sanctuary", "cIn Your Hands", "cIncrease My Capacity", "cIncredible God, Incredible Praise", "cIndescribable", "cIntentional", "cInvincible God", "cIt Ain't Over", "cIt Is for Me", "cJehovah", "cJesus", "cJesus I Love You", "cJesus I'll Never Forget", "cJesus Is Real", "cJesus Is the Reason", "cJesus Will", "cJesus, What a Beautiful Name", "cJoy", "cJoy Arise (Prayer of Jabez)", "cJust for Me", "cJust Want to Praise You", "cJust Want You", "cJust Wanna Say", "cLet Go", "cLet It Rain", "cLet It Rise", "cLet Me Touch You", "cLet Your Power Fall", "cLet's Just Praise the Lord", "cLife in the Atmosphere", "cLike the Dew", "cLord I Love You", "cLord, I Lift Your Name on High", "cLord, I Thank You", "cLord of All", "cLord Prepare Me", "cLord You Are Awesome", "cLord You Are Good", "cLord You Are Welcome in This Place", "cLord You've Been So Faithful", "cLove", "cMagnify", "cMedley", "cMelodies from Heaven", "cMore", "cMore Than Able", "cMore Than Anything", "cMore Than Anything and No Greater", "cMore Than Enough", "cMore Than This", "cMoving Forward", "cMy Help", "cMy Life Belongs to You", "cMy Life Is in Your Hands", "cMy Redeemer Lives", "cMy Response", "cMy Worship", "cNever Be Defeated", "cNever Would Have Made It", "cNew Season", "cNo Greater Love", "cNo Weapon", "cNobody Greater", "cNobody Like You (Christmas Version)", "cNot About Us", "cNothing Else Matters", "cNothing Without You", "cNow Behold the Lamb", "cO Give Thanks", "cOh How Wondrous", "cOh Lord, How Excellent", "cOh Lord, We Praise You", "cOn My Way, Status Is Changing, Just Want You", "cOne Day (Living He Loved Me)", "cOne Thing", "cOnly One Night Though", "cOpen the Eyes of My Heart", "cOur Father, You Are Holy", "cOur God", "cPeace and Favor Rest on Us", "cPraise", "cPraise Him", "cPraise Is What I Do", "cPraise Medley", "cPraise the Lord with Me", "cPress In Your Presence", "cPress Toward the Mark", "cPut a Praise on It", "cRain on Us", "cReady Aim", "cRight Now Praise", "cSavior", "cSay So", "cSeasons", "cSilver and Gold", "cSmile", "cSo You Would Know", "cSomething About the Name Jesus", "cSomething About Your Name", "cSouled Out", "cSpeak", "cSpirit Fall Down", "cStrong Finish", "cTake Me to the King", "cTestimony Medley", "cThank You Lord", "cThankful", "cThat Name", "cThat's Why We Praise Him", "cThe Anthem", "cThe Best Is Yet to Come", "cThe Blood Still Works", "cThe Blood Will Never Lose Its Power", "cThe Gift", "cThe Highest Praise", "cThe Lord Is Blessing Me", "cThe Lord Is High Above the Heavens", "cThe Majesty of God", "cThe Mention of Your Name", "cThe Prayer of Jabez", "cThe Presence of the Lord", "cThe Promise", "cThe Struggle Is Over", "cThere Is a Name", "cThere Is No Failure", "cThere's a Lifting of the Hands", "cThere's Something About That Name", "cThis Is the Day", "cThis Is the Way We Praise Him", "cTotal Praise", "cTrading My Sorrows", "cTrust in God", "cTurn It Around", "cVictory (Do It)", "cVictory Belongs to Jesus", "cWaging War", "cWalking in Victory", "cWay Maker", "cWe Acknowledge You", "cWe Fall Down", "cWe Love You", "cWe Offer Praise", "cWe Win", "cWe Worship Christ", "cWelcome into This Place", "cWhat He's Done for Me", "cWhat's Coming Is Better", "cWhen I Call Your Name", "cWhen I Think About the Lord", "cWhen Jesus Say Yes", "cWhen the Battle Is Over", "cWhile I'm Waiting", "cWho Is Like the Lord", "cWith All of My Might", "cWith Long Life", "cWithholding Nothing", "cWork It Out", "cWorship Medley", "cWorship Medley (Trey McLaughlin)", "cWorth", "cYahweh", "cYahweh, I Know Who I Am, My Life My Love My All", "cYes", "cYou Are Great", "cYou Are Holy", "cYou Are My Strength", "cYou Are the Living Word", "cYou Deserve It", "cYou Deserve the Glory", "cYou Fight On", "cYou Get the Glory", "cYou Kept Me", "cYou Know My Name", "cYou Lead, I'll Follow", "cYou Make Me Glad", "cYou Reign", "cYou're All I Need", "cYou've Been So Faithful", "cYour Latter Will Be Greater", "cYour Love", "cYour Name Is Great", "cYour Presence Is Here"];
+function seedId(t){let h=2166136261;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619);}return 'z'+(h>>>0).toString(36);}
+const STS=[['cur','Current Repertoire'],['dock','On the Docket'],['out','Back Catalog']];
+const GPS=[['a','Adult Choir'],['e','Ensemble'],['b','Adult Choir and Ensemble'],['aw','Adult/Women'],['w',"Women's Choir"],['m',"Men's Choir"]];
+const stOf=s=>s.st||'cur';
+const stName=k=>(STS.find(x=>x[0]===k)||STS[0])[1];
+const NL=["cac10,000 Reasons", "oacAdoration Medley", "cacHe Reigns Forever", "oacAll Is Well", "cacAll of My Help Cometh from the Lord", "cacAll the Way", "oacAll Night", "cacAlpha and Omega", "oacAmazing", "oacAwesome", "oacBecause of Who You Are", "oacBreathe", "oacBless the Lord Medley (With My Hands Lifted Up)", "cacBlessing Coming Through", "oacBow Down", "oacBroken But I'm Healed", "cbcBreak Every Chain", "oacCelebration Medley", "oacCommunion Medley", "oacCome Just As You Are", "oacCome Let Us Worship", "oacCome In", "cbcCreated to Worship", "cacDays of Elijah", "oacDeclaration of Praise", "oacDown at the Altar", "oacDoxology", "cacEnter In", "cbcEveryday Is a Day of Thanksgiving", "cbcEverything", "oacEvery Promise in the Book", "cbcFlow to You", "cbcFalling in Love with Jesus", "oacFriend Medley", "cbcFreedom", "oacGive Him Glory", "oacGlory and Honor", "cbcGod Is My Everything", "cacGod's Grace", "dbcGod's Got a Blessing", "oacGod Wants to Heal You", "oacGrace and Mercy", "oacHe Lives", "oacHear Our Prayer, Oh Lord", "oacHe Could Have Let Me Drown", "oacHighly Exalted", "oacHoly Is the Lord", "cbcHow Great Is Our God", "oacHow He Loves", "oacI Almost Let Go", "oacI Bless Your Name", "oacI Am Not Ashamed", "oacI Believe I'll Praise", "oacI Feel Your Spirit", "oacI Just Came to Magnify", "cbcI Know What Prayer Can Do", "oacI Lift Up My Hands", "oacI Love the Lord, He Heard My Cry", "oacI Call You Holy", "cacI'm Free", "oacI Need You to Survive", "oacI Never Lost My Praise", "oacI Pray We'll All Be Ready", "oacI Was Glad When They Said Unto Me", "oacI Worship Thee", "oacJesus", "oacJesus I Love You", "oacJesus, Lover of My Soul", "oacJesus, We Give You the Glory", "cacJesus, What a Beautiful Name", "oacJust for Me", "oacLet It Rise", "oacLet Us Break Bread Together", "cacLord, I Lift Your Name on High", "cbcLord You Are Good", "cacLord Keep Me Day by Day", "oacLove You So Much", "oacMy Life, My Love, My All", "oacMy Worship Is for Real", "oacOh Lord, We Bless Your Name", "oacOn Time God", "oacOrder My Steps", "oacPeace in the Midst of a Storm", "cacPraise Is What I Do", "oacPraise Medley", "oacPrecious Is the Blood", "cbcPress Toward the Mark", "cacPressed Down Shaken Together", "cacShout Hallelujah", "oacSo You Will Know", "oacSpirit Fall Down", "cacSpeak a Word", "oacStrengthen Me Where I'm Weak", "oacTake Me to the King", "oacTake Up Your Cross", "cacTaste and See", "oacThe Blood Will Never Lose Its Power", "cacThe Lord Is Blessing Me", "oacThe Presence of the Lord", "oacThere Is a Fountain", "oacThere Is a Name", "cacTill We're Together Again", "cacTotal Praise", "oacWalk in the Light", "oacWe Behold You", "oacWe Do This in Remembrance", "oacWe've Come This Far by Faith", "oacWhat a Mighty God We Serve", "cacWhen I Rise", "oacWorship Medley", "oacYes", "cacAll Day Long", "cacYou Are the Living Word", "cacI Thank God for Saving Me", "oacI Need You Lord Jesus", "oacHallelujah", "cbcWhat He's Done for Me", "cacI Will Bless the Lord", "cbcHe's Able", "cacWhen I Think About the Lord", "cacPsalm 34", "cacI Won't Let You Fall", "cacVictory Is Mine", "cacIn the Name of Jesus", "cbcLiving Testimony", "cacBlessed My Soul", "cbcYou Are My Strength", "cacGod Be Praised", "cbcThe Love of Jesus", "cbcPraise Him", "cacSo You Would Know", "cacI Love the Lord", "cacYou Deserve the Honor", "cacEzekiel Said He Saw Him", "cacIn This Army of the Lord", "cacThe Blood Still Works", "cecJesus Will", "cecAwe of You", "cecWay Maker", "cecRunning Over", "cecWalking in Victory", "cecArise", "cecMade a Way", "cecClose to You", "cecWithholding Nothing", "cecHow Excellent", "cecYou Deserve It", "cecI Give Myself Away", "cecIntentional", "cecYahweh", "cecFill Me Up", "cecGod Is Great", "cecLord You Are Awesome", "cecDon't Do It Without Me", "cecFriend of God", "cecThe Anthem", "cecBlessed", "cecOh How He Loves Us", "cecRun and Tell That", "cecI Just Want to Thank You", "cecWorship Smile", "cecYour Great Name", "cecHere's My Worship", "cecNever Be Defeated", "cecAll I Need", "cecRelease Your Power", "cecLord I Love You, I Really Love You", "cecOur God Medley", "cecI Love You Lord Today", "cecI Believe", "cecOh Lord, We Praise You", "cecYou Been Better Than Good to Me", "cecPsalm 23, I Am Not Alone", "cecTill I Die", "cecI Love to Praise Him", "cecIn My Life Be Glorified", "cecThankful", "cecWe Offer Praise", "cecYou Get the Glory", "cecFree Worshipper", "cecPraise the Lord with Me", "cecTrouble Don't Last Always", "cecBe Glorified", "cecAll Hail King Jesus", "cecNobody Greater", "cecEvery Praise", "cecGod Is Medley", "cecVictory Belongs to Jesus", "cecIn Your Hands", "cecHe Kept Me", "cecYou Lead, I'll Follow", "cecGod Is", "cecLord You've Been So Faithful", "cecManifestation", "cecNo Weapon Formed Against Me", "cecI Still Got Joy", "decSatisfied with You", "decBe a Fence", "decLiving Word", "obsRunning for My Life", "obsHow Did You Feel When You Come Out the Wilderness", "obsWhisper a Little Prayer", "obsGood Time in Zion", "obsI Sing Because I'm Happy", "obsDo You Know the Man from Galilee", "obsRedeemed", "obsMoving Up Zion Hill", "obsWhat Are They Doing Up in Heaven Today", "obsI'm So Glad Jesus Lifted Me", "obsRunning Trying to Make a Hundred", "obsWon't It Be a Time", "obsCall on Jesus, He's the One", "obsDay of Pentecost", "obsWe're Gonna Have a Good Time By and By", "obsFather I Stretch My Hands to Thee", "obsBury Me in the East", "obsThis Little Light of Mine", "obsThe Little Black Train", "obsLet the Words of My Mouth", "obsI Heard the Voice of Jesus Say", "obsRun Man Run", "obsWhat You Think About Jesus", "obsCount Your Many Blessings", "obsTrouble in My Way", "obsI Love the Lord", "obsBirds Have Nests", "obsHide Behind the Mountain", "obsTill I Die", "obsWalk in Jerusalem", "obsOld Ship of Zion", "obsI'll Fly Away", "obsI Have Another Building", "obsGonna Walk the Streets of the City", "obsWhen My Train Come Along", "obsIt's Another Day's Journey", "obsKeep Oil in Your Vessel", "obsGet Right with God", "obsI Wanna Take a Ride", "obsBe Ready When He Comes Again", "obsI Thank God for Saving Me", "obsJesus Is a Waymaker"];
+const normT=t=>String(t).toLowerCase().replace(/[^a-z0-9]/g,'');
+function applyLists(){
+  let done=false;try{done=!!localStorage.getItem('mzChoirLists22_v1');}catch(e){}
+  if(done)return false;
+  const SM={c:'cur',d:'dock',o:'out'},hit={};let ch=0;
+  NL.forEach(r=>{
+    const st=SM[r.charAt(0)],g=r.charAt(1),sp=r.charAt(2)==='s',cat=sp?'spiritual':'choir',t=r.slice(3),k=normT(t);
+    const s=S.songs.find(x=>normT(x.title)===k&&(sp?x.cat==='spiritual':x.cat!=='spiritual'));
+    if(s){hit[s.id]=1;if(!s.st){putSong(Object.assign({},s,{st:st,g:g}));ch++;}return;}
+    const id=seedId(cat+t);if(S.ds[id])return;
+    if(S.songs.some(x=>x.id===id)){hit[id]=1;return;}
+    putSong({id:id,title:t,cat:cat,st:st,g:g});hit[id]=1;ch++;
+  });
+  S.songs.slice().forEach(s=>{if(!s.st&&!hit[s.id]){putSong(Object.assign({},s,{st:'out'}));ch++;}});
+  try{localStorage.setItem('mzChoirLists22_v1','1');localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}
+  return ch>0;
+}
+function fixCats(){
+  let done=false;try{done=!!localStorage.getItem('mzChoirFix261_v1');}catch(e){}
+  if(done)return false;let ch=false;
+  S.songs.slice().forEach(s=>{if(s.cat==='hymn'&&normT(s.title)==='lordkeepmedaybyday'){putSong(Object.assign({},s,{cat:'choir'}));ch=true;}});
+  try{localStorage.setItem('mzChoirFix261_v1','1');if(ch)localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}
+  return ch;
+}
+function maybeSeed(){
+  let done=false;try{done=!!localStorage.getItem('mzChoirSeeded_v1');}catch(e){}
+  if(done||S.songs.length)return false;
+  const CM={h:'hymn',s:'spiritual',c:'choir'};let n=0;
+  SEED.forEach(r=>{const t=r.slice(1),id=seedId(t);if(S.ds[id])return;S.songs.push({id:id,title:t,cat:CM[r.charAt(0)],t:1});n++;});
+  try{localStorage.setItem('mzChoirSeeded_v1','1');localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}
+  return n>0;
+}
+(function(){try{const m=location.hash.match(/join=([A-Za-z0-9_-]+)/);if(!m)return;const j=JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g,'+').replace(/_/g,'/')))));if(j.b&&j.k){C.binId=j.b;C.key=j.k;C.ktype=j.t==='access'?'access':'master';C.auto=true;saveCloudCfg();}}catch(e){}})();
+function inviteLink(){const j=JSON.stringify({b:C.binId,k:C.key,t:C.ktype});return location.href.split('#')[0]+'#join='+btoa(unescape(encodeURIComponent(j))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+
+function saveCloudCfg(){try{localStorage.setItem(CKEY,JSON.stringify(C));}catch(e){}}
+function setSync(t){const e=document.getElementById('sync');if(e)e.textContent=t;}
+const cloudOn=()=>!!(C.binId&&C.key);
+function persist(){
+  S.updated=tick();
+  try{localStorage.setItem(KEY,JSON.stringify(S));setSync(cloudOn()&&!C.auto?'Saved on this device, not shared yet':'Saved on this device');}catch(e){setSync('Could not save on this device');}
+  C.dirty=true;saveCloudCfg();
+  if(C.auto&&cloudOn()&&can('check')){clearTimeout(pushTimer);pushTimer=setTimeout(()=>cloudSync('push'),15000);}
+}
+const typeOf=k=>pk(k).getDay()===0?'sun':'thu';
+function getDay(k,type){
+  let r=S.days[k];
+  if(!r)r=S.days[k]={type:type||typeOf(k),group:(type||typeOf(k))==='sun'?'adult':'none',att:{},songs:[],order:[],sn:{},theme:'',note:'',T:{}};
+  return r;
+}
+function dget(r,p){
+  if(p==='g')return r.group;if(p==='n')return r.note;if(p==='th')return r.theme;if(p==='o')return r.order;
+  const i=p.indexOf(':'),k=p.slice(0,i),id=p.slice(i+1);
+  if(k==='a')return r.att[id];
+  if(k==='s')return r.songs.indexOf(id)>=0?1:undefined;
+  if(k==='sn')return r.sn[id];
+}
+function dset(r,p,v){
+  if(p==='g'){r.group=v===undefined?'none':v;return;}
+  if(p==='n'){r.note=v||'';return;}
+  if(p==='th'){r.theme=v||'';return;}
+  if(p==='o'){r.order=Array.isArray(v)?v.slice():[];return;}
+  const i=p.indexOf(':'),k=p.slice(0,i),id=p.slice(i+1);
+  if(k==='a'){if(v===undefined)delete r.att[id];else r.att[id]=v;}
+  else if(k==='s'){const j=r.songs.indexOf(id);if(v&&j<0){r.songs.push(id);r.songs.sort();}if(!v&&j>=0)r.songs.splice(j,1);}
+  else if(k==='sn'){if(v===undefined||v==='')delete r.sn[id];else r.sn[id]=v;}
+}
+function dayPut(k,type,p,v){const r=getDay(k,type);dset(r,p,v);r.T[p]=tick();return r;}
+function ordered(r){
+  const set=(r&&r.songs)||[],ord=((r&&r.order)||[]).filter(id=>set.indexOf(id)>=0);
+  const rank=s=>CATS.findIndex(c=>c[0]===s.cat);
+  const rest=set.filter(id=>ord.indexOf(id)<0).map(id=>S.songs.find(s=>s.id===id)).filter(Boolean).sort((a,b)=>rank(a)-rank(b)||byTitle(a,b)).map(s=>s.id);
+  return ord.concat(rest).map(id=>S.songs.find(s=>s.id===id)).filter(Boolean);
+}
+function setSongOn(k,id,on){
+  const r=getDay(k,'sun');
+  dset(r,'s:'+id,on?1:0);r.T['s:'+id]=tick();
+  if(on&&r.order.length){const ids=ordered(r).map(s=>s.id).filter(x=>x!==id);ids.push(id);r.order=ids;r.T.o=tick();}
+}
+function putMember(m){m.t=tick();const i=S.members.findIndex(x=>x.id===m.id);if(i>=0)S.members[i]=m;else S.members.push(m);}
+function putSong(s){s.t=tick();const i=S.songs.findIndex(x=>x.id===s.id);if(i>=0)S.songs[i]=s;else S.songs.push(s);}
+function delMember(id){S.members=S.members.filter(x=>x.id!==id);S.dm[id]=tick();}
+function delSongRec(id){S.songs=S.songs.filter(x=>x.id!==id);S.ds[id]=tick();}
+function setPins(fn){const p=Object.assign({},S.cfg.pins);fn(p);p.t=tick();S.cfg.pins=p;}
+function setSet(k,v){const s=Object.assign({},S.cfg.set);s[k]=v;s.t=tick();S.cfg.set=s;}
+const cfgSet=(k,d)=>(S.cfg.set&&S.cfg.set[k]!==undefined&&S.cfg.set[k]!=='')?S.cfg.set[k]:d;
+
+/* ---------- merge: two people can edit at once without losing each other's work ---------- */
+function clone(x){return JSON.parse(JSON.stringify(x));}
+function mergeList(A,B,dA,dB){
+  const del=Object.assign({},dA||{});Object.keys(dB||{}).forEach(i=>{del[i]=Math.max(del[i]||0,dB[i]);});
+  const mp=new Map();
+  (A||[]).concat(B||[]).forEach(r=>{const p=mp.get(r.id);if(!p||(r.t||0)>(p.t||0))mp.set(r.id,r);});
+  const list=[];mp.forEach((r,id)=>{if((del[id]||0)<(r.t||0))list.push(r);});
+  list.sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0);
+  return {list:list,del:del};
+}
+function mergeDay(a,b){
+  if(!a)return clone(b);if(!b)return clone(a);
+  const out=clone(a),ta=a.T||{},tb=b.T||{};out.T=clone(ta);
+  Object.keys(ta).concat(Object.keys(tb)).forEach(p=>{
+    const x=ta[p]||0,y=tb[p]||0;
+    if(y>x){out.T[p]=y;dset(out,p,dget(b,p));}else out.T[p]=x;
+  });
+  out.type=a.type||b.type;
+  return out;
+}
+const newer=(a,b)=>((b&&b.t)||0)>((a&&a.t)||0)?b:a;
+function mergeState(L,R){
+  const o=blank(),m=mergeList(L.members,R.members,L.dm,R.dm),s=mergeList(L.songs,R.songs,L.ds,R.ds);
+  o.members=m.list;o.dm=m.del;o.songs=s.list;o.ds=s.del;
+  o.cfg={pins:clone(newer(L.cfg.pins,R.cfg.pins)),set:clone(newer(L.cfg.set,R.cfg.set))};
+  Object.keys(L.days).concat(Object.keys(R.days)).forEach(k=>{if(!o.days[k])o.days[k]=mergeDay(L.days[k],R.days[k]);});
+  o.updated=Math.max(L.updated||0,R.updated||0);
+  return o;
+}
+function canon(x){
+  if(Array.isArray(x))return '['+x.map(canon).join(',')+']';
+  if(x&&typeof x==='object')return '{'+Object.keys(x).sort().map(k=>JSON.stringify(k)+':'+canon(x[k])).join(',')+'}';
+  return JSON.stringify(x);
+}
+function stripUpdated(s){const c=Object.assign({},s);delete c.updated;return c;}
+const sameState=(a,b)=>canon(stripUpdated(a))===canon(stripUpdated(b));
+
+/* ---------- sign-in (PIN) and roles ---------- */
+const SHA_K=(function(){const k=[];let n=2;while(k.length<64){let p=true;for(let i=2;i*i<=n;i++)if(n%i===0){p=false;break;}if(p)k.push(Math.floor((Math.cbrt(n)%1)*4294967296));n++;}return k;})();
+const SHA_H=(function(){const h=[];let n=2;while(h.length<8){let p=true;for(let i=2;i*i<=n;i++)if(n%i===0){p=false;break;}if(p)h.push(Math.floor((Math.sqrt(n)%1)*4294967296));n++;}return h;})();
+function sha256(str){
+  const b=unescape(encodeURIComponent(str)),n=b.length,by=[];
+  for(let i=0;i<n;i++)by.push(b.charCodeAt(i));
+  by.push(128);while(by.length%64!==56)by.push(0);
+  const bl=n*8;for(let i=0;i<4;i++)by.push(0);for(let i=3;i>=0;i--)by.push((bl>>>(i*8))&255);
+  const H=SHA_H.slice(),w=new Array(64);
+  for(let o=0;o<by.length;o+=64){
+    for(let i=0;i<16;i++)w[i]=(by[o+i*4]<<24)|(by[o+i*4+1]<<16)|(by[o+i*4+2]<<8)|by[o+i*4+3];
+    for(let i=16;i<64;i++){const a=w[i-15],c=w[i-2];
+      const s0=((a>>>7)|(a<<25))^((a>>>18)|(a<<14))^(a>>>3),s1=((c>>>17)|(c<<15))^((c>>>19)|(c<<13))^(c>>>10);
+      w[i]=(w[i-16]+s0+w[i-7]+s1)|0;}
+    let a=H[0],bb=H[1],c=H[2],d=H[3],e=H[4],f=H[5],g=H[6],h=H[7];
+    for(let i=0;i<64;i++){
+      const S1=((e>>>6)|(e<<26))^((e>>>11)|(e<<21))^((e>>>25)|(e<<7)),ch=(e&f)^(~e&g);
+      const t1=(h+S1+ch+SHA_K[i]+w[i])|0;
+      const S0=((a>>>2)|(a<<30))^((a>>>13)|(a<<19))^((a>>>22)|(a<<10)),mj=(a&bb)^(a&c)^(bb&c);
+      const t2=(S0+mj)|0;
+      h=g;g=f;f=e;e=(d+t1)|0;d=c;c=bb;bb=a;a=(t1+t2)|0;
+    }
+    H[0]=(H[0]+a)|0;H[1]=(H[1]+bb)|0;H[2]=(H[2]+c)|0;H[3]=(H[3]+d)|0;H[4]=(H[4]+e)|0;H[5]=(H[5]+f)|0;H[6]=(H[6]+g)|0;H[7]=(H[7]+h)|0;
+  }
+  return H.map(x=>('00000000'+(x>>>0).toString(16)).slice(-8)).join('');
+}
+function hashPin(p,salt){let h=(salt||'')+':'+p;for(let i=0;i<1500;i++)h=sha256(h+':'+p);return h;}
+const SKEY='mzChoirSess_v1',RKEYS=['director','assistant','member'];
+let role=null,roleHash=null,fails=0,lockUntil=0;
+const accessOn=()=>!!(S.cfg.pins&&S.cfg.pins.director);
+function pinRole(p){const pins=S.cfg.pins||{},h=hashPin(p,pins.salt);for(let i=0;i<RKEYS.length;i++){if(pins[RKEYS[i]]&&pins[RKEYS[i]]===h)return {role:RKEYS[i],h:h};}return null;}
+function can(p){return !!role&&PERMS[role].indexOf(p)>=0;}
+function showLock(){const l=document.getElementById('lock');if(l){l.classList.add('show');const i=document.getElementById('lockpin');if(i)i.value='';}}
+function hideLock(){const l=document.getElementById('lock');if(l)l.classList.remove('show');}
+function ensureAuth(){
+  if(!accessOn()){role='director';roleHash=null;hideLock();return true;}
+  if(role&&roleHash&&S.cfg.pins[role]===roleHash){hideLock();return true;}
+  try{
+    const s=JSON.parse(localStorage.getItem(SKEY)||'null');
+    if(s&&s.exp>Date.now()){for(let i=0;i<RKEYS.length;i++){if(S.cfg.pins[RKEYS[i]]&&S.cfg.pins[RKEYS[i]]===s.h){role=RKEYS[i];roleHash=s.h;hideLock();return true;}}}
+  }catch(e){}
+  role=null;roleHash=null;showLock();return false;
+}
+function remember(h){try{localStorage.setItem(SKEY,JSON.stringify({h:h,exp:Date.now()+30*864e5}));}catch(e){}}
+
+function songHistory(){const h={},tk=todayKey();Object.keys(S.days).sort().forEach(k=>{const r=S.days[k];if(r.type!=='sun'||k>tk)return;(r.songs||[]).forEach(id=>{(h[id]=h[id]||[]).push(k);});});return h;}
+function eligible(g,r){
+  const att=(r&&r.att)||{};
+  return S.members.filter(m=>{
+    if(att[m.id])return true;
+    if(m.active===false)return false;
+    if(g!=='none')return inG(m,g);
+    return false;
+  }).sort(byName);
+}
+
+/* ---------- ui state ---------- */
+const now0=new Date();
+const ui={collapsed:{},pickY:0,tab:'songs',y:now0.getFullYear(),m:now0.getMonth()+1,selDate:null,onlyMonth:false,q:'',cloudMsg:'',rep:{vp:'all',type:'att',period:'month',svc:'all',grp:'all',weeks:'12',never:false},planDate:null,stf:'cur',gpf:'all',pk:{cat:'all',st:'cur',sort:'az',q:''},msg:{vp:'all',aud:'all',flag:false,tpl:'reh',text:null}};
+if(ui.y<MIN.y||(ui.y===MIN.y&&ui.m<MIN.m)){ui.y=MIN.y;ui.m=MIN.m;}
+const modal=document.getElementById('modal');
+function openModal(html){modal.innerHTML='<div class="sheet">'+html+'</div>';modal.classList.add('show');}
+function closeModal(){modal.classList.remove('show');modal.innerHTML='';}
+function confirmBox(msg,okLabel,fn){pendingConfirm=fn;openModal('<p>'+esc(msg)+'</p><div class="btns"><button class="btn alt" data-act="mclose">Cancel</button><button class="btn warn" data-act="mconfirm">'+esc(okLabel)+'</button></div>');}
+let toastT=null;
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';clearTimeout(toastT);toastT=setTimeout(()=>{t.style.display='none';},3200);}
+const selType=()=>pk(ui.selDate).getDay()===0?'sun':'thu';
+
+/* ---------- render ---------- */
+function chev(d){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(d<0?'M15 5l-7 7 7 7':'M9 5l7 7-7 7')+'"/></svg>';}
+function monthBar(){
+  const now=new Date(),isCur=ui.y===now.getFullYear()&&ui.m===now.getMonth()+1;
+  const atMin=ui.y===MIN.y&&ui.m===MIN.m;
+  return '<div class="mbar"><button class="iconbtn" data-act="mprev" aria-label="Previous month"'+(atMin?' disabled':'')+'>'+chev(-1)+'</button><button class="mtitle" data-act="pickmonth" aria-label="Choose month and year">'+MN[ui.m-1]+' <span>'+ui.y+'</span></button><button class="iconbtn" data-act="mnext" aria-label="Next month">'+chev(1)+'</button>'+(isCur?'':'<button class="todaybtn" data-act="mtoday">Today</button>')+'</div>';
+}
+function songsColHead(){
+  const suns=daysOf(ui.y,ui.m,0),tk=todayKey(),nxt=suns.find(k=>k>=tk);
+  return '<div class="colhead" style="'+colsStyle(suns.length)+'"><div></div>'+suns.map((k,i)=>'<div class="collab'+(k===nxt?' next':'')+'">'+ORD[i]+'<b>'+fmt(k)+'</b></div>').join('')+'</div>';
+}
+function pickerHtml(){
+  const maxY=Math.max(new Date().getFullYear()+1,ui.y);
+  let g='';
+  for(let m=1;m<=12;m++){const dis=ui.pickY===MIN.y&&m<MIN.m;g+='<button class="pm'+(ui.pickY===ui.y&&m===ui.m?' sel':'')+'" data-act="setmonth" data-m="'+m+'"'+(dis?' disabled':'')+'>'+MS[m-1]+'</button>';}
+  return '<div class="mpick"><button class="iconbtn" data-act="pyear" data-d="-1" aria-label="Previous year"'+(ui.pickY<=MIN.y?' disabled':'')+'>'+chev(-1)+'</button><b>'+ui.pickY+'</b><button class="iconbtn" data-act="pyear" data-d="1" aria-label="Next year"'+(ui.pickY>=maxY?' disabled':'')+'>'+chev(1)+'</button></div><div class="pgrid">'+g+'</div><div class="btns"><button class="btn alt" data-act="mclose">Close</button></div>';
+}
+function centerChip(){const c=document.querySelector('.chips'),x=c&&c.querySelector('.chip.sel');if(c&&x)c.scrollLeft=x.offsetLeft-(c.clientWidth-x.offsetWidth)/2;}
+function updRefresh(){const rb=document.getElementById('refreshBtn');if(rb)rb.classList.toggle('hide',!(C.binId&&C.key));}
+function showMonthBar(){
+  if(ui.tab==='songs'||ui.tab==='att'||ui.tab==='plan')return true;
+  if(ui.tab==='rep'){const R=ui.rep;if(R.type==='grid'||R.type==='sheet')return true;if(R.type==='att'||R.type==='songs'||R.type==='most')return R.period!=='all';}
+  return false;
+}
+const NAVTAB={songs:1,att:1,plan:1,rep:1};
+const BACK='<div class="backrow"><button class="linkbtn" data-act="tab" data-tab="more">&lsaquo; More</button></div>';
+function lockPass(){
+  document.querySelectorAll('[data-act]').forEach(el=>{
+    const a=el.dataset.act,n=NEED[a];
+    if(n&&!can(n)){
+      if(KEEPSHOWN[a]){el.disabled=true;el.setAttribute('aria-disabled','true');}
+      else el.classList.add('hide');
+    }
+  });
+  document.querySelectorAll('[data-chg]').forEach(el=>{
+    const n=NEEDCHG[el.dataset.chg];
+    if(n&&!can(n)){el.disabled=true;el.classList.add('lockd');}
+  });
+}
+function render(){
+  const sy=window.scrollY;
+  updRefresh();
+  if(!role)return;
+  if(ui.tab==='msg'&&!can('msg'))ui.tab='more';
+  if((ui.tab==='access'||ui.tab==='data')&&!can('admin'))ui.tab='more';
+  const VIEWS={songs:vSongs,att:vAtt,plan:vPlan,rep:vRep,more:vMore,mem:vMem,msg:vMsg,access:vAccess,cloud:vCloud,data:vData,install:vInstall,about:vAbout};
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===(NAVTAB[ui.tab]?ui.tab:'more')));
+  const mb=document.getElementById('monthbar'),sm=showMonthBar();
+  mb.innerHTML=sm?monthBar()+(ui.tab==='songs'?songsColHead():''):'';
+  document.getElementById('view').innerHTML=VIEWS[ui.tab]();
+  lockPass();
+  if(ui.tab==='songs')applySearch();
+  if(ui.tab==='att'||ui.tab==='plan')centerChip();
+  window.scrollTo(0,sy);
+}
+
+function applySearch(){
+  const q=(ui.q||'').trim().toLowerCase(),v=document.getElementById('view');
+  if(v)v.classList.toggle('searching',!!q);
+  document.querySelectorAll('.srow[data-title]').forEach(r=>{r.style.display=q?(r.dataset.title.indexOf(q)>=0?'':'none'):(r.dataset.off==='1'?'none':'');});
+  document.querySelectorAll('.cat').forEach(c=>{const any=Array.prototype.some.call(c.querySelectorAll('.srow[data-title]'),r=>r.style.display!=='none');c.classList.toggle('nomatch',!!q&&!any);});
+}
+function shiftMonth(d){let m=ui.m+d,y=ui.y;if(m>12){m=1;y++;}if(m<1){m=12;y--;}if(y<MIN.y||(y===MIN.y&&m<MIN.m))return;ui.y=y;ui.m=m;ui.selDate=null;render();}
+
+/* ---------- songs view ---------- */
+function vSongs(){
+  const suns=daysOf(ui.y,ui.m,0),hist=songHistory(),cols=colsStyle(suns.length);
+  const checked=new Set();suns.forEach(k=>{const r=S.days[k];if(r&&r.songs)r.songs.forEach(id=>checked.add(id));});
+  const GM={a:['a'],e:['e'],b:['a','e'],w:['w'],m:['m'],aw:['a','w']};
+  const gOk=s=>ui.gpf==='all'||(GM[s.g||'b']||['a']).indexOf(ui.gpf)>=0;
+  const cnt=k=>S.songs.filter(s=>stOf(s)===k&&gOk(s)).length;
+  let h='<div class="pills stpills">'+STS.map(x=>'<button class="pill'+(ui.stf===x[0]?' on':'')+'" data-act="stf" data-v="'+x[0]+'">'+x[1]+' ('+cnt(x[0])+')</button>').join('')+'</div><div class="pills gppills">'+[['all','Everyone'],['a','Adult Choir'],['e','Ensemble'],['w',"Women's Choir"],['m',"Men's Choir"]].map(x=>'<button class="pill sm'+(ui.gpf===x[0]?' on':'')+'" data-act="gpf" data-v="'+x[0]+'">'+x[1]+'</button>').join('')+'</div><div class="tools"><input id="q" type="search" placeholder="Search songs" value="'+esc(ui.q)+'" aria-label="Search songs"><div class="toolrow"><button class="pill'+(ui.onlyMonth?' on':'')+'" data-act="onlymonth" aria-pressed="'+(ui.onlyMonth?'true':'false')+'">Sung this month</button><button class="linkbtn" data-act="importsongs">Import song list</button></div></div>';
+  CATS.forEach(c=>{
+    const key=c[0],label=c[1];
+    let list=S.songs.filter(s=>s.cat===key&&gOk(s)).sort(byTitle);
+    const total=list.filter(s=>stOf(s)===ui.stf).length,closed=!!ui.collapsed[key];
+    if(ui.onlyMonth)list=list.filter(s=>checked.has(s.id));
+    h+='<section class="cat'+(closed?' closed':'')+'"><div class="cathead" data-act="togcat" data-c="'+key+'" role="button" tabindex="0" aria-expanded="'+(closed?'false':'true')+'"><span class="chev"></span><span class="catname">'+label+'</span><span class="catcount">'+total+'</span><button class="btn sm alt" data-act="addsongs" data-c="'+key+'">Add songs</button></div><div class="rows">';
+    if(!ui.onlyMonth)list=list.filter(s=>true);
+    if(!total&&!ui.onlyMonth)h+='<div class="empty">None in '+stName(ui.stf)+' here. Tap a song in another list to move it.</div>';
+    else if(!list.length)h+='<div class="empty">No songs checked this month.</div>';
+    list.forEach(s=>{
+      const hs=hist[s.id]||[],last=hs[hs.length-1];
+      const det=sdet(s),meta=(hs.length||det)?'<small>'+(hs.length?'Sung '+hs.length+(hs.length===1?' time':' times')+', last '+fmt(last,{year:last.slice(0,4)!==String(ui.y)}):'')+(hs.length&&det?'. ':'')+esc(det)+'</small>':'';
+      const off=!ui.onlyMonth&&stOf(s)!==ui.stf;
+      h+='<div class="srow" data-off="'+(off?1:0)+'" style="'+cols+(off?';display:none':'')+'" data-title="'+esc(s.title.toLowerCase())+'"><div class="stitle" data-act="editsong" data-id="'+s.id+'">'+esc(s.title)+'<span class="sttag">'+esc(stName(stOf(s)))+'</span>'+meta+'<div class="lyrow"><button class="lybtn'+(LY[s.id]?' has':'')+'" data-act="lyrics" data-id="'+s.id+'">Lyrics</button>'+(safeUrl(s.yt)?'<button class="lybtn yt" data-act="ytopen" data-id="'+s.id+'">YouTube</button>':'')+'</div></div>'+
+        suns.map(k=>{const r=S.days[k];const on=r&&r.songs&&r.songs.indexOf(s.id)>=0;return '<button class="box'+(on?' on':'')+'" data-act="tog" data-s="'+s.id+'" data-k="'+k+'" aria-pressed="'+(on?'true':'false')+'" aria-label="'+esc(s.title)+', '+fmt(k)+'"></button>';}).join('')+'</div>';
+    });
+    h+='</div></section>';
+  });
+  return h;
+}
+const LYK='mzChoirLyrics_v1';let LY={};try{LY=JSON.parse(localStorage.getItem(LYK)||'{}')||{};}catch(e){LY={};}
+function saveLy(){try{localStorage.setItem(LYK,JSON.stringify(LY));}catch(e){toast('Could not save lyrics on this device.');}}
+function lyricsModal(id){
+  const s=S.songs.find(x=>x.id===id);if(!s)return;const ed=can('songs');
+  openModal('<h3>'+esc(s.title)+'</h3><p class="muted">'+(ed?'Paste the lyrics here, then tap Save. Tap Copy to copy them.':'Tap Copy to copy the lyrics.')+(LY[id]?'':' No lyrics saved on this device yet.')+'</p><textarea id="m_ly" rows="14"'+(ed?'':' readonly')+' placeholder="Lyrics">'+esc(LY[id]||'')+'</textarea><div class="btns"><button class="btn alt" data-act="mclose">Close</button>'+(ed?'<button class="btn alt" data-act="lysave" data-id="'+id+'">Save</button>':'')+'<button class="btn" data-act="lycopy">Copy lyrics</button></div>');
+}
+const MDN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function mdSelect(im,id,m,d,dis){
+  return '<div class="two"><select id="'+im+'"'+(dis||'')+'><option value="">Month</option>'+MDN.map((n,i)=>'<option value="'+(i+1)+'"'+(m===i+1?' selected':'')+'>'+n+'</option>').join('')+'</select><select id="'+id+'"'+(dis||'')+'><option value="">Day</option>'+Array.from({length:31},(_,i)=>'<option value="'+(i+1)+'"'+(d===i+1?' selected':'')+'>'+(i+1)+'</option>').join('')+'</select></div>';
+}
+function occCard(k){
+  const end=pk(k),out=[];
+  for(let i=6;i>=0;i--){const d=new Date(end.getFullYear(),end.getMonth(),end.getDate()-i),mo=d.getMonth()+1,dy=d.getDate();
+    S.members.forEach(m=>{if(m.active===false)return;
+      if(m.bm===mo&&m.bd===dy)out.push(esc(m.name)+', birthday '+MN[mo-1]+' '+dy);
+      if(m.am===mo&&m.ad===dy)out.push(esc(m.name)+', anniversary '+MN[mo-1]+' '+dy);});}
+  return out.length?'<div class="card noprint occ"><h4>This week</h4><p class="muted">'+out.join('<br>')+'</p></div>':'';
+}
+function planText(k){
+  const r=S.days[k],list=ordered(r);
+  let t='Mt. Zion Baptist Church, Sunday, '+fmtLong(k)+(r&&r.theme?'. '+r.theme:'')+'\n';
+  if(!list.length)return t+'No songs planned yet.';
+  list.forEach((s,i)=>{const n=r.sn&&r.sn[s.id],d=planLine(s,r);t+=(i+1)+'. '+s.title+(d?' ('+d+')':'')+(n?'. '+n:'')+'\n';});
+  return t.trim();
+}
+function stSelect(v){return '<select id="m_st">'+STS.map(x=>'<option value="'+x[0]+'"'+(x[0]===v?' selected':'')+'>'+x[1]+'</option>').join('')+'</select>';}
+function gpSelect(v,dis){return '<select id="m_gp"'+(dis||'')+'>'+GPS.map(x=>'<option value="'+x[0]+'"'+(x[0]===(v||'b')?' selected':'')+'>'+x[1]+'</option>').join('')+'</select>';}
+function addSongsModal(c){openModal('<h3>Add songs</h3><label>Category</label>'+catSelect(c)+'<label>Put them in</label>'+stSelect(ui.stf)+'<label>Sung by</label>'+gpSelect(ui.gpf==='all'?'b':ui.gpf)+'<label>Song titles, one per line</label><textarea id="m_txt" rows="8" placeholder="Type or paste titles, one on each line"></textarea><div class="btns"><button class="btn alt" data-act="mclose">Cancel</button><button class="btn" data-act="savesongs">Add</button></div>');}
+function catSelect(sel,dis){return '<select id="m_cat"'+(dis||'')+'>'+CATS.map(x=>'<option value="'+x[0]+'"'+(x[0]===sel?' selected':'')+'>'+x[1]+'</option>').join('')+'</select>';}
+function linkBtn(u,label){const s=safeUrl(u);return s?'<a class="btn alt sm" href="'+esc(s)+'" target="_blank" rel="noopener">'+label+'</a>':'';}
+function editSongModal(id){
+  const s=S.songs.find(x=>x.id===id);if(!s)return;
+  const ed=can('songs'),dis=ed?'':' disabled',hs=songHistory()[id]||[];
+  const f=(lab,i,v,ph)=>'<div><label>'+lab+'</label><input id="'+i+'" value="'+esc(v||'')+'" placeholder="'+(ed?ph:'')+'"'+dis+' autocapitalize="off" autocorrect="off"></div>';
+  openModal('<h3>'+(ed?'Song details':esc(s.title))+'</h3>'+
+    (ed?'<label>Title</label><input id="m_title" value="'+esc(s.title)+'">':'')+
+    (ed?'<label>Move to</label><div class="pills mvpills">'+STS.map(x=>'<button class="pill'+(stOf(s)===x[0]?' on':'')+'" data-act="movesong" data-id="'+id+'" data-v="'+x[0]+'">'+x[1]+'</button>').join('')+'</div>':'<p class="muted">'+esc(stName(stOf(s)))+'</p>')+
+    '<label>Category</label>'+catSelect(s.cat,dis)+'<label>Sung by</label>'+gpSelect(s.g,dis)+
+    '<div class="two">'+f('Key','m_key',s.key,'Example: G')+f('Tempo','m_tempo',s.tempo,'Example: Slow')+'</div>'+
+    f('Soloist','m_solo',s.solo,'Who leads or sings the solo')+
+    f('YouTube link','m_yt',s.yt,'Paste the YouTube address')+'<p class="muted"><a href="https://www.youtube.com/results?search_query='+encodeURIComponent(s.title+' song')+'" target="_blank" rel="noopener">Search YouTube for this song</a>, then copy its address and paste it above.</p>'+
+    f('Lyrics link','m_lyr',s.lyr,'Paste a web address')+
+    f('Practice audio link','m_aud',s.aud,'Paste a web address')+
+    f('PowerPoint file name','m_ppt',s.ppt,'Example: Total Praise.pptx')+
+    '<label>Notes</label><textarea id="m_nt" rows="3"'+dis+' placeholder="'+(ed?'Anything the choir should remember':'')+'">'+esc(s.nt||'')+'</textarea>'+
+    '<p class="muted">'+(hs.length?'Sung on: '+hs.map(k=>fmt(k,{year:true})).join('; '):'Not sung yet.')+'</p>'+
+    '<div class="btns">'+linkBtn(s.lyr,'Open lyrics')+linkBtn(s.aud,'Play practice audio')+'</div>'+
+    '<div class="btns">'+(can('admin')?'<button class="btn dng" data-act="delsong" data-id="'+id+'">Delete</button>':'')+'<button class="btn alt" data-act="mclose">'+(ed?'Cancel':'Close')+'</button>'+(ed?'<button class="btn" data-act="savesong" data-id="'+id+'">Save</button>':'')+'</div>');
+}
+
+/* ---------- members view ---------- */
+function vMem(){
+  const act=S.members.filter(m=>m.active!==false);
+  const a=act.filter(m=>inG(m,'adult')).length,e=act.filter(m=>inG(m,'ensemble')).length,w=act.filter(m=>inG(m,'womens')).length,mn=act.filter(m=>inG(m,'mens')).length;
+  let h=BACK+'<div class="card"><div class="row"><div><b>'+act.length+'</b> active members<div class="muted">Adult Choir '+a+', Ensemble '+e+(w?', Women\'s Choir '+w:'')+(mn?', Men\'s Choir '+mn:'')+'</div></div><button class="btn" data-act="addmembers">Add members</button></div></div><div class="card">';
+  if(!S.members.length)h+='<p class="muted">No members yet. Tap Add members and type or paste names, one per line.</p>';
+  const anyVp=S.members.some(m=>m.vp);let lastVp=null;
+  S.members.slice().sort(anyVp?bySec:byName).forEach(m=>{
+    if(anyVp&&(m.vp||'')!==lastVp){lastVp=m.vp||'';const n=S.members.filter(x=>(x.vp||'')===lastVp&&x.active!==false).length;h+='<h4 class="sechead">'+esc(vpName(lastVp))+' <span class="muted">'+n+'</span></h4>';}
+    h+='<div class="mrow" data-act="editmem" data-id="'+m.id+'"><span>'+esc(m.name)+'</span><span><span class="tag">'+esc(gsLabel(m))+'</span>'+(m.active===false?'<span class="tag off">Inactive</span>':'')+'</span></div>';});
+  return h+'</div>';
+}
+function groupSelect(id,sel,dis){return '<select id="'+id+'"'+(dis||'')+'>'+Object.keys(MG).map(k=>'<option value="'+k+'"'+(k===sel?' selected':'')+'>'+MG[k]+'</option>').join('')+'</select>';}
+function addMembersModal(){openModal('<h3>Add members</h3><label>Which groups (tick all that apply)</label>'+groupChecks(['adult','ensemble'])+'<label>Section (same for everyone you add now)</label>'+vpSelect('m_vp','')+'<label>Names, one per line</label><textarea id="m_txt" rows="8" placeholder="Type or paste names, one on each line"></textarea><p class="muted">You can add a phone number and email on the same line, separated by commas. Example: Mary Jones, 555-123-4567, mary@example.com. Add the people who sing in both groups first.</p><div class="btns"><button class="btn alt" data-act="mclose">Cancel</button><button class="btn" data-act="savemembers">Add</button></div>');}
+function editMemModal(id){
+  const m=S.members.find(x=>x.id===id);if(!m)return;
+  const ed=can('roster'),dis=ed?'':' disabled';
+  openModal('<h3>'+(ed?'Edit member':esc(m.name))+'</h3>'+
+    (ed?'<label>Name</label><input id="m_name" value="'+esc(m.name)+'">':'')+
+    '<label>Groups (tick all that apply)</label>'+groupChecks(mgs(m),dis)+'<label>Section</label>'+vpSelect('m_vp',m.vp||'',dis)+
+    (ed?'<label>Birthday (no year needed)</label>'+mdSelect('m_bm','m_bd',m.bm,m.bd)+'<label>Wedding anniversary</label>'+mdSelect('m_am','m_ad',m.am,m.ad):'')+
+    (ed?'<label>Mobile phone (for texts)</label><input id="m_phone" type="tel" value="'+esc(m.phone||'')+'" placeholder="Optional"><label>Email</label><input id="m_email" type="email" value="'+esc(m.email||'')+'" placeholder="Optional" autocapitalize="off">':'')+
+    '<label><input type="checkbox" id="m_act"'+(m.active!==false?' checked':'')+dis+'> Active (uncheck if no longer singing)</label>'+
+    '<div class="btns">'+(can('admin')?'<button class="btn dng" data-act="delmem" data-id="'+id+'">Delete</button>':'')+'<button class="btn alt" data-act="mclose">'+(ed?'Cancel':'Close')+'</button>'+(ed?'<button class="btn" data-act="savemem" data-id="'+id+'">Save</button>':'')+'</div>');
+}
+function parseMemberLine(x){
+  const p=x.split(/[,\t;]/).map(t=>t.trim()).filter(Boolean),o={name:p[0]||'',phone:'',email:''};
+  p.slice(1).forEach(t=>{if(t.indexOf('@')>0)o.email=t;else if(t.replace(/\D/g,'').length>=7)o.phone=t;});
+  return o;
+}
+
+/* ---------- missed-weeks flag ---------- */
+function flagged(){
+  const N=Number(cfgSet('missN',3)),tk=todayKey(),ks=Object.keys(S.days).filter(k=>k<=tk).sort().reverse(),out=[];
+  S.members.filter(m=>m.active!==false).forEach(m=>{
+    let miss=0,lastP=null;
+    for(let i=0;i<ks.length;i++){const v=(S.days[ks[i]].att||{})[m.id];if(!v||v==='E')continue;if(v==='A'){miss++;continue;}lastP=ks[i];break;}
+    if(miss>=N)out.push({m:m,n:miss,last:lastP});
+  });
+  return out.sort((a,b)=>b.n-a.n||byName(a.m,b.m));
+}
+function flagCard(){
+  if(!can('msg'))return '';
+  const f=flagged();if(!f.length)return '';
+  return '<div class="card flag"><b>'+f.length+(f.length===1?' member has':' members have')+' missed '+cfgSet('missN',3)+' or more in a row</b><div class="muted">'+f.slice(0,6).map(x=>esc(x.m.name)+' ('+x.n+')').join(', ')+(f.length>6?', and '+(f.length-6)+' more':'')+'</div><div class="btns"><button class="btn sm" data-act="msgflag">Write to them</button></div></div>';
+}
+
+/* ---------- attendance view ---------- */
+function groupOpts(type,g){
+  const lab=type==='sun'?DGS:{adult:'Adult Choir rehearsal',ensemble:'Ensemble rehearsal',both:'Both groups rehearsal',aw:'Adult/Women rehearsal',womens:"Women's Choir rehearsal",mens:"Men's Choir rehearsal",none:'No rehearsal'};
+  return ['adult','ensemble','both','aw','womens','mens','none'].map(k=>'<option value="'+k+'"'+(k===g?' selected':'')+'>'+lab[k]+'</option>').join('');
+}
+function vAtt(){
+  const all=daysOf(ui.y,ui.m,0).concat(daysOf(ui.y,ui.m,4)).sort();
+  if(all.indexOf(ui.selDate)<0){const tk=todayKey();const up=all.find(x=>x>=tk);ui.selDate=up||all[all.length-1];}
+  const k=ui.selDate,dd=pk(k),type=dd.getDay()===0?'sun':'thu',r=S.days[k],g=r?r.group:(type==='sun'?'adult':'none'),tk2=todayKey();
+  let h='<div class="chips">'+all.map(x=>{const d=pk(x),rr=S.days[x];const has=rr&&rr.att&&Object.keys(rr.att).length;return '<button class="chip'+(x===k?' sel':'')+(x===tk2?' today':'')+'" data-act="seldate" data-k="'+x+'" aria-label="'+WDL[d.getDay()]+', '+fmt(x)+(has?', attendance recorded':'')+'"><span>'+WD[d.getDay()]+'</span><b>'+fmt(x)+'</b>'+(has?'<i class="dot"></i>':'')+'</button>';}).join('')+'</div>';
+  if(type==='sun')h+=occCard(k);
+  h+=flagCard();
+  h+='<div class="card"><h3 class="dayhead">'+WDL[dd.getDay()]+', '+MN[dd.getMonth()]+' '+dd.getDate()+'</h3><p class="muted">'+(type==='sun'?'Sunday service':'Thursday rehearsal')+'</p><label>'+(type==='sun'?'Who sang':'Who rehearsed')+'</label><select data-chg="grp">'+groupOpts(type,g)+'</select>';
+  if(g==='none'){
+    h+='<p class="muted">'+(type==='sun'?'Marked as not singing.':'Choose the group that rehearsed to list members.')+'</p>';
+  }else{
+    const list=eligible(g,r);
+    if(!list.length){h+='<p class="muted">No members in this group yet. Add them on the Members tab.</p>';}
+    else{
+      let P=0,A=0,E=0;
+      list.forEach(m=>{const v=r&&r.att&&r.att[m.id];if(v==='P')P++;else if(v==='A')A++;else if(v==='E')E++;});
+      const N=list.length,U=N-P-A-E,w=n=>(n/N*100).toFixed(1)+'%';
+      h+='<div class="tally" role="img" aria-label="'+P+' present, '+A+' absent, '+E+' excused, '+U+' not marked"><i class="tp" style="width:'+w(P)+'"></i><i class="ta" style="width:'+w(A)+'"></i><i class="te" style="width:'+w(E)+'"></i></div>';
+      h+='<div class="tallytxt">'+P+' present, '+A+' absent, '+E+' excused, '+U+' not marked</div>';
+      h+='<div class="btns"><button class="btn sm" style="flex:2 1 190px" data-act="allp">Mark all unmarked Present</button><button class="btn sm alt" style="flex:1 1 90px" data-act="clearday">Clear marks</button></div><div style="height:6px"></div>';
+      const anyV=list.some(m=>m.vp);let lastV=null;
+      (anyV?list.slice().sort(bySec):list).forEach(m=>{
+        const v=r&&r.att&&r.att[m.id];
+        if(anyV&&(m.vp||'')!==lastV){lastV=m.vp||'';h+='<h4 class="sechead">'+esc(vpName(lastV))+'</h4>';}
+        const cap=(g==='both'||g==='aw')?'<small>'+esc(gsLabel(m))+'</small>':'';
+        h+='<div class="arow"><div class="aname">'+esc(m.name)+cap+'</div><div class="seg">'+[['P','Present'],['A','Absent'],['E','Excused']].map(x=>'<button class="s'+x[0]+(v===x[0]?' on':'')+'" data-act="mark" data-m="'+m.id+'" data-v="'+x[0]+'" aria-pressed="'+(v===x[0]?'true':'false')+'" aria-label="'+esc(m.name)+', '+x[1]+'">'+x[1]+'</button>').join('')+'</div></div>';
+      });
+    }
+    h+='<label>Note (optional)</label><input data-chg="note" value="'+esc((r&&r.note)||'')+'" placeholder="Example: Anniversary Sunday">';
+  }
+  return h+'</div>';
+}
+
+/* ---------- reports ---------- */
+function opt(arr,v){return arr.map(a=>'<option value="'+a[0]+'"'+(a[0]===v?' selected':'')+'>'+a[1]+'</option>').join('');}
+function repHead(title,sub){return '<h2>Mt. Zion Baptist Church</h2><h3>'+esc(title)+'</h3><p class="muted">'+esc(sub)+'. Printed '+esc(fmtLong(todayKey()))+'.</p>';}
+function inPeriod(k,p){return p==='all'||(p==='year'&&k.slice(0,4)===String(ui.y))||(p==='month'&&k.slice(0,7)===ui.y+'-'+pad(ui.m));}
+function grpOk(m,g){return inG(m,g)&&(!ui.rep.vp||ui.rep.vp==='all'||(m.vp||'')===ui.rep.vp);}
+function periodLabel(p){return p==='month'?MN[ui.m-1]+' '+ui.y:p==='year'?String(ui.y):'All dates';}
+function buildAtt(){
+  const R=ui.rep,per=R.period,st={};
+  S.members.forEach(m=>{st[m.id]={P:0,A:0,E:0};});
+  let sun=0,thu=0;
+  Object.keys(S.days).sort().forEach(k=>{
+    const r=S.days[k];
+    if(!inPeriod(k,per))return;
+    if(R.svc==='sun'&&r.type!=='sun')return;
+    if(R.svc==='thu'&&r.type!=='thu')return;
+    const ids=Object.keys(r.att||{});if(!ids.length)return;
+    if(r.type==='sun')sun++;else thu++;
+    ids.forEach(id=>{if(st[id]&&st[id][r.att[id]]!==undefined)st[id][r.att[id]]++;});
+  });
+  let h=repHead('Attendance summary',periodLabel(per)+'. Sundays counted: '+sun+', Thursdays counted: '+thu);
+  const rows=S.members.filter(m=>grpOk(m,R.grp)&&(m.active!==false||st[m.id].P+st[m.id].A+st[m.id].E>0)).sort(byName);
+  if(!rows.length)return h+'<p class="muted">No members to show.</p>';
+  h+='<div class="tablewrap"><table class="ctr"><tr><th>Name</th><th>Present</th><th>Absent</th><th>Excused</th><th>Rate</th></tr>';
+  rows.forEach(m=>{const s=st[m.id],den=s.P+s.A;h+='<tr><td>'+esc(m.name)+'<small class="cap">'+esc(gsLabel(m))+'</small></td><td>'+s.P+'</td><td>'+s.A+'</td><td>'+s.E+'</td><td>'+(den?Math.round(s.P/den*100)+'%':'-')+'</td></tr>';});
+  return h+'</table></div><p class="muted">Rate is Present divided by Present plus Absent. Excused is not counted against a member.</p>';
+}
+function buildGrid(){
+  const R=ui.rep;
+  let h=repHead('Attendance by date',MN[ui.m-1]+' '+ui.y);
+  const dates=Object.keys(S.days).filter(k=>{const r=S.days[k];if(!inPeriod(k,'month'))return false;if(R.svc==='sun'&&r.type!=='sun')return false;if(R.svc==='thu'&&r.type!=='thu')return false;return r.group!=='none'||Object.keys(r.att||{}).length>0;}).sort();
+  if(!dates.length)return h+'<p class="muted">No attendance recorded for this month.</p>';
+  const ids=new Set();
+  dates.forEach(k=>{const r=S.days[k];eligible(r.group,r).forEach(m=>ids.add(m.id));});
+  const rows=S.members.filter(m=>ids.has(m.id)&&grpOk(m,R.grp)).sort(byName);
+  if(!rows.length)return h+'<p class="muted">No members to show.</p>';
+  h+='<div class="tablewrap"><table class="ctr"><tr><th>Name</th>'+dates.map(k=>'<th>'+WD[pk(k).getDay()]+'<br>'+fmt(k)+'</th>').join('')+'<th>Present</th></tr>';
+  rows.forEach(m=>{let p=0;h+='<tr><td>'+esc(m.name)+'</td>'+dates.map(k=>{const v=(S.days[k].att||{})[m.id]||'';if(v==='P')p++;return '<td>'+v+'</td>';}).join('')+'<td>'+p+'</td></tr>';});
+  return h+'</table></div><p class="muted">P = Present, A = Absent, E = Excused, blank = not marked.</p>';
+}
+function buildSongs(){
+  const per=ui.rep.period,hist=songHistory();
+  let h=repHead('Songs sung',periodLabel(per));
+  CATS.forEach(c=>{
+    const list=S.songs.filter(s=>s.cat===c[0]).sort(byTitle);
+    h+='<h4>'+c[1]+'</h4>';
+    if(!list.length){h+='<p class="muted">No songs listed.</p>';return;}
+    h+='<div class="tablewrap"><table><tr><th>Song</th><th>Times</th><th>Dates sung</th></tr>';
+    list.forEach(s=>{const ds=(hist[s.id]||[]).filter(k=>inPeriod(k,per));h+='<tr><td>'+esc(s.title)+'</td><td>'+ds.length+'</td><td>'+ds.map(k=>fmt(k,{year:per==='all'})).join('; ')+'</td></tr>';});
+    h+='</table></div>';
+  });
+  return h;
+}
+function buildSheet(){
+  const suns=daysOf(ui.y,ui.m,0);
+  let h=repHead('Songs by Sunday',MN[ui.m-1]+' '+ui.y);
+  suns.forEach((k,i)=>{
+    const r=S.days[k];
+    h+='<h4>'+ORD[i]+' Sunday, '+esc(fmtLong(k))+(r&&r.group?' ('+DGS[r.group]+')':'')+'</h4>';
+    CATS.forEach(c=>{
+      const t=ordered(r).filter(s=>s.cat===c[0]).map(s=>esc(s.title));
+      h+='<p><b>'+c[1]+':</b> '+(t.length?t.join('; '):'None marked')+'</p>';
+    });
+  });
+  return h;
+}
+
+function vRep(){
+  const R=ui.rep;
+  let h='<div class="card noprint"><label>Report</label><select data-chg="rep" data-f="type">'+opt([['att','Attendance summary'],['grid','Attendance by date (selected month)'],['trend','Attendance trend by month'],['songs','Songs sung'],['most','Most sung songs'],['bring','Songs to bring back'],['sheet','Monthly song sheet (selected month)'],['signin','Rehearsal sign-in sheet (print)'],['bday','Birthdays and anniversaries'],['lyr','Lyrics needed']].concat(can('roster')?[['roster','Choir roster with phone numbers']]:[]),R.type)+'</select>';
+  if(R.type==='att'||R.type==='songs'||R.type==='most')h+='<label>Period</label><select data-chg="rep" data-f="period">'+opt([['month','Selected month'],['year','Selected year'],['all','All dates']],R.period)+'</select>';
+  if(R.type==='att'||R.type==='grid'||R.type==='trend')h+='<label>Services</label><select data-chg="rep" data-f="svc">'+opt([['all','Sundays and Thursdays'],['sun','Sundays only'],['thu','Thursdays only']],R.svc)+'</select>';
+  if(['att','grid','trend','signin','roster','bday'].indexOf(R.type)>=0)h+='<label>Members</label><select data-chg="rep" data-f="grp">'+opt(GOPT,R.grp)+'</select><label>Section</label><select data-chg="rep" data-f="vp">'+opt([['all','All sections']].concat(VPS),R.vp||'all')+'</select>';
+  if(R.type==='bring')h+='<label>Not sung in the last</label><select data-chg="rep" data-f="weeks">'+opt([['4','4 weeks'],['8','8 weeks'],['12','12 weeks'],['26','6 months'],['52','1 year']],String(R.weeks))+'</select><label><input type="checkbox" data-chg="rep" data-f="never"'+(R.never?' checked':'')+'> Also list songs never sung</label>';
+  h+='<div class="btns"><button class="btn" data-act="print">Print or save as PDF</button><button class="btn alt" data-act="share" data-src="reportOut">Share as text</button><button class="btn alt" data-act="csv">Download spreadsheet</button></div></div>';
+  const B={att:buildAtt,grid:buildGrid,songs:buildSongs,sheet:buildSheet,trend:buildTrend,most:buildMost,bring:buildBring,signin:buildSignin,roster:buildRoster,bday:buildBday,lyr:buildLyr};
+  return h+'<div class="card report" id="reportOut">'+B[R.type]()+'</div>';
+}
+function dayOk(r,R){return !(R.svc==='sun'&&r.type!=='sun')&&!(R.svc==='thu'&&r.type!=='thu');}
+function trendData(){
+  const R=ui.rep,tk=todayKey(),by={};
+  Object.keys(S.days).sort().forEach(k=>{
+    const r=S.days[k];if(k>tk||!dayOk(r,R))return;
+    const ids=Object.keys(r.att||{});if(!ids.length)return;
+    const mo=k.slice(0,7),o=by[mo]=by[mo]||{P:0,A:0,E:0,n:0};let any=false;
+    ids.forEach(id=>{const m=S.members.find(x=>x.id===id);if(!m||!grpOk(m,R.grp))return;const v=r.att[id];if(o[v]!==undefined){o[v]++;any=true;}});
+    if(any)o.n++;
+  });
+  const ks=Object.keys(by).filter(k=>by[k].n>0).sort();
+  if(!ks.length)return [];
+  const f=ks[0].split('-').map(Number),l=ks[ks.length-1].split('-').map(Number),out=[];
+  let y=f[0],m=f[1];
+  while(y<l[0]||(y===l[0]&&m<=l[1])){const key=y+'-'+pad(m),o=by[key];out.push({key:key,label:MS[m-1]+(m===1||!out.length?' '+String(y).slice(2):''),full:MS[m-1]+' '+y,P:o?o.P:0,A:o?o.A:0,E:o?o.E:0,n:o?o.n:0,rate:o&&(o.P+o.A)?Math.round(o.P/(o.P+o.A)*100):null});m++;if(m>12){m=1;y++;}}
+  return out.slice(-12);
+}
+function trendSvg(d){
+  const W=360,H=216,L=36,Rr=16,T=16,Bt=32,iw=W-L-Rr,ih=H-T-Bt,n=d.length;
+  const x=i=>L+(n===1?iw/2:i*iw/(n-1)),y=v=>T+ih*(1-v/100);
+  let s='<svg class="trend" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Attendance rate by month, table below">';
+  [0,25,50,75,100].forEach(v=>{s+='<line x1="'+L+'" x2="'+(W-Rr)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#E5DDD8" stroke-width="1"/><text x="'+(L-6)+'" y="'+(y(v)+4)+'" text-anchor="end" font-size="11" fill="#3F3F3F">'+v+'%</text>';});
+  let path='',pen=false;
+  d.forEach((p,i)=>{if(p.rate===null){pen=false;return;}path+=(pen?'L':'M')+x(i).toFixed(1)+' '+y(p.rate).toFixed(1);pen=true;});
+  s+='<path d="'+path+'" fill="none" stroke="#0086FF" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
+  d.forEach((p,i)=>{
+    const every=n>8?2:1;
+    if(i%every===0||i===n-1)s+='<text x="'+x(i)+'" y="'+(H-10)+'" text-anchor="middle" font-size="11" fill="#3F3F3F">'+esc(p.label)+'</text>';
+    if(p.rate===null)return;
+    s+='<circle cx="'+x(i)+'" cy="'+y(p.rate)+'" r="4.5" fill="#0086FF" stroke="#fff" stroke-width="2"/>';
+    s+='<circle class="hit" cx="'+x(i)+'" cy="'+y(p.rate)+'" r="17" fill="transparent" tabindex="0" data-tip="'+esc(p.full+': '+p.rate+'% present ('+p.P+' present, '+p.A+' absent, '+p.E+' excused)')+'"/>';
+    if(i===n-1)s+='<text x="'+Math.min(x(i),W-Rr-8)+'" y="'+(y(p.rate)-10)+'" text-anchor="middle" font-size="12" font-weight="600" fill="#10152B">'+p.rate+'%</text>';
+  });
+  return s+'</svg>';
+}
+function buildTrend(){
+  const R=ui.rep,d=trendData();
+  let h=repHead('Attendance trend by month','Share of marks that were Present, '+(R.svc==='sun'?'Sundays':R.svc==='thu'?'Thursdays':'Sundays and Thursdays')+', '+GNAME[R.grp]);
+  if(!d.length)return h+'<p class="muted">No attendance recorded yet.</p>';
+  if(d.length>1)h+='<div class="chartwrap">'+trendSvg(d)+'</div>';
+  h+='<div class="tablewrap"><table class="ctr"><tr><th>Month</th><th>Services</th><th>Present</th><th>Absent</th><th>Excused</th><th>Rate</th></tr>';
+  d.forEach(p=>{h+='<tr><td>'+esc(p.full)+'</td><td>'+p.n+'</td><td>'+p.P+'</td><td>'+p.A+'</td><td>'+p.E+'</td><td>'+(p.rate===null?'-':p.rate+'%')+'</td></tr>';});
+  return h+'</table></div><p class="muted">Rate is Present divided by Present plus Absent. Excused is not counted against anyone.</p>';
+}
+function buildMost(){
+  const per=ui.rep.period,hist=songHistory();
+  let h=repHead('Most sung songs',periodLabel(per));
+  const rows=S.songs.map(s=>({s:s,n:(hist[s.id]||[]).filter(k=>inPeriod(k,per)).length})).filter(x=>x.n>0).sort((a,b)=>b.n-a.n||byTitle(a.s,b.s)).slice(0,20);
+  if(!rows.length)return h+'<p class="muted">No songs have been sung in this period.</p>';
+  const max=rows[0].n;
+  h+='<div class="tablewrap"><table><tr><th>Song</th><th data-skip="1"></th><th>Times</th></tr>';
+  rows.forEach(x=>{h+='<tr><td>'+esc(x.s.title)+'<small class="cap">'+esc(CATS.find(c=>c[0]===x.s.cat)[1])+'</small></td><td class="barcell" data-skip="1"><div class="bartrack"><div class="barfill" style="width:'+Math.max(4,x.n/max*100).toFixed(0)+'%"></div></div></td><td>'+x.n+'</td></tr>';});
+  return h+'</table></div>';
+}
+function buildBring(){
+  const R=ui.rep,hist=songHistory(),tk=pk(todayKey()),wk=Number(R.weeks)||12;
+  let h=repHead('Songs to bring back','Not sung in the last '+(wk===26?'6 months':wk===52?'year':wk+' weeks'));
+  let any=false;
+  CATS.forEach(c=>{
+    const rows=S.songs.filter(s=>s.cat===c[0]&&stOf(s)!=='out').map(s=>{const hs=hist[s.id]||[],last=hs.length?hs[hs.length-1]:null;return {s:s,last:last,wks:last?Math.floor((tk-pk(last))/6048e5):null};})
+      .filter(x=>x.last?x.wks>=wk:!!R.never).sort((a,b)=>(a.last||'')<(b.last||'')?-1:(a.last||'')>(b.last||'')?1:byTitle(a.s,b.s));
+    if(!rows.length)return;any=true;
+    h+='<h4>'+c[1]+' ('+rows.length+')</h4><div class="tablewrap"><table><tr><th>Song</th><th>Last sung</th><th>Weeks ago</th></tr>';
+    rows.forEach(x=>{h+='<tr><td>'+esc(x.s.title)+'</td><td>'+(x.last?esc(fmt(x.last,{year:true})):'Never')+'</td><td>'+(x.last?x.wks:'-')+'</td></tr>';});
+    h+='</table></div>';
+  });
+  return h+(any?'':'<p class="muted">Nothing to show. Try a shorter time, or tick "Also list songs never sung".</p>');
+}
+function csvCell(v){let s=String(v==null?'':v).replace(/\s+/g,' ').trim();if(/^[=+\-@]/.test(s))s="'"+s;return /[",\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;}
+function csvText(rows){return '﻿'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n')+'\r\n';}
+function secTables(rows,cols,cell){
+  let o='';const any=rows.some(m=>m.vp);
+  const groups=any?VPS.map(x=>x[0]).concat(['']):[null];
+  groups.forEach(g=>{
+    const L=any?rows.filter(m=>(m.vp||'')===g):rows;if(!L.length)return;
+    if(any)o+='<h4>'+esc(vpName(g))+' ('+L.length+')</h4>';
+    o+='<div class="tablewrap"><table class="ctr"><tr>'+cols.map(c=>'<th>'+c+'</th>').join('')+'</tr>';
+    L.forEach(m=>{o+='<tr>'+cell(m).map(c=>'<td'+(c&&c.s?' style="'+c.s+'"':'')+'>'+(c&&c.s!==undefined?c.t:esc(c))+'</td>').join('')+'</tr>';});
+    o+='</table></div>';
+  });
+  return o;
+}
+function buildSignin(){
+  const R=ui.rep,rows=S.members.filter(m=>m.active!==false&&grpOk(m,R.grp)).sort(bySec);
+  let h=repHead('Rehearsal sign-in sheet',GNAME[R.grp]||'everyone');
+  h+='<p>Date: ______________________ &nbsp; Rehearsal or service: ______________________</p>';
+  if(!rows.length)return h+'<p class="muted">No members in this group.</p>';
+  return h+secTables(rows,['Name','Signature'],m=>[m.name,{s:'height:34px;min-width:55%',t:''}]);
+}
+function buildRoster(){
+  const R=ui.rep;let h=repHead('Choir roster',GNAME[R.grp]||'everyone');
+  if(!can('roster'))return h+'<p class="muted">Only the Director and Assistant can see phone numbers and emails.</p>';
+  const rows=S.members.filter(m=>m.active!==false&&grpOk(m,R.grp)).sort(bySec);
+  if(!rows.length)return h+'<p class="muted">No members in this group.</p>';
+  return h+secTables(rows,['Name','Groups','Phone','Email'],m=>[m.name,gsLabel(m),m.phone||'',m.email||''])+'<p class="muted">'+rows.length+' active members. Keep this list private.</p>';
+}
+function buildBday(){
+  const R=ui.rep;let h=repHead('Birthdays and anniversaries',GNAME[R.grp]||'everyone');
+  const ev=[];S.members.forEach(m=>{if(m.active===false||!grpOk(m,R.grp))return;if(m.bm&&m.bd)ev.push({mo:m.bm,d:m.bd,n:m.name,t:'Birthday'});if(m.am&&m.ad)ev.push({mo:m.am,d:m.ad,n:m.name,t:'Anniversary'});});
+  if(!ev.length)return h+'<p class="muted">No dates entered yet. Tap a member on the Members screen and set a birthday or anniversary.</p>';
+  ev.sort((a,b)=>a.mo-b.mo||a.d-b.d||(a.n<b.n?-1:1));
+  for(let mo=1;mo<=12;mo++){const L=ev.filter(e=>e.mo===mo);if(!L.length)continue;
+    h+='<h4>'+MDN[mo-1]+'</h4><div class="tablewrap"><table class="ctr"><tr><th>Day</th><th>Name</th><th>Occasion</th></tr>'+L.map(e=>'<tr><td>'+e.d+'</td><td>'+esc(e.n)+'</td><td>'+e.t+'</td></tr>').join('')+'</table></div>';}
+  return h;
+}
+function buildLyr(){
+  let h=repHead('Lyrics needed','Current Repertoire and On the Docket songs with no lyrics saved on this device');
+  const L=S.songs.filter(s=>stOf(s)!=='out'&&!LY[s.id]).sort((a,b)=>stOf(a)===stOf(b)?byTitle(a,b):(stOf(a)==='cur'?-1:1));
+  if(!L.length)return h+'<p class="muted">Every current and docket song has lyrics saved.</p>';
+  return h+'<div class="tablewrap"><table class="ctr"><tr><th>Song</th><th>List</th><th>Type</th></tr>'+L.map(s=>'<tr><td>'+esc(s.title)+'</td><td>'+esc(stName(stOf(s)))+'</td><td>'+esc(CAT1[s.cat])+'</td></tr>').join('')+'</table></div><p class="muted">'+L.length+' songs. Lyrics are kept on each device, so this list shows what is missing on this one.</p>';
+}
+function reportRows(){
+  const el=document.getElementById('reportOut'),rows=[];
+  if(ui.rep.type==='sheet'){
+    rows.push(['Sunday','Category','Songs']);
+    daysOf(ui.y,ui.m,0).forEach(k=>{const r=S.days[k];CATS.forEach(c=>{const t=ordered(r).filter(s=>s.cat===c[0]).map(s=>s.title);rows.push([fmtLong(k),c[1],t.join('; ')]);});});
+    return rows;
+  }
+  el.querySelectorAll('table').forEach((t,i)=>{
+    if(i>0)rows.push([]);
+    const hd=t.previousElementSibling;if(hd&&hd.tagName==='H4')rows.push([hd.textContent]);
+    t.querySelectorAll('tr').forEach(tr=>{const r=[];tr.querySelectorAll('th,td').forEach(c=>{if(c.dataset.skip)return;r.push(c.textContent);});rows.push(r);});
+  });
+  return rows;
+}
+async function saveFile(name,text,type){
+  try{const f=new File([text],name,{type:type});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});return;}}
+  catch(e){if(e&&e.name==='AbortError')return;}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1500);
+}
+function csvMembers(){const r=[['Name','Group','Section','Active','Phone','Email']];S.members.slice().sort(byName).forEach(m=>r.push([m.name,gsLabel(m),m.vp?vpName(m.vp):'',m.active===false?'No':'Yes',m.phone||'',m.email||'']));return r;}
+function csvAtt(){
+  const r=[['Date','Service','Who sang or rehearsed','Member','Status']],lab={P:'Present',A:'Absent',E:'Excused'};
+  Object.keys(S.days).sort().forEach(k=>{const d=S.days[k];Object.keys(d.att||{}).forEach(id=>{const m=S.members.find(x=>x.id===id);if(m)r.push([k,d.type==='sun'?'Sunday':'Thursday rehearsal',DGS[d.group]||'',m.name,lab[d.att[id]]||'']);});});
+  return r;
+}
+function csvSongs(){
+  const h=songHistory(),r=[['Title','Category','Key','Tempo','Soloist','PowerPoint file','Lyrics link','Audio link','Times sung','Last sung']];
+  S.songs.slice().sort(byTitle).forEach(s=>{const hs=h[s.id]||[];r.push([s.title,CATS.find(c=>c[0]===s.cat)[1],s.key||'',s.tempo||'',s.solo||'',s.ppt||'',s.lyr||'',s.aud||'',hs.length,hs.length?hs[hs.length-1]:'']);});
+  return r;
+}
+
+/* ---------- service planner ---------- */
+const CAT1={hymn:'Hymn',spiritual:'Spiritual',choir:'Choir selection'};
+const IC={up:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>',down:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',note:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>',x:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'};
+function planLine(s,r){
+  const a=[CAT1[s.cat]],d=sdet(s);if(d)a.push(d);
+  return a.join(', ');
+}
+function planText(k){
+  const r=S.days[k],list=ordered(r);
+  let t='Mt. Zion Baptist Church\nOrder of service, '+WDL[0]+', '+fmtLong(k)+'\n';
+  if(r&&r.theme)t+=r.theme+'\n';
+  t+='\n';
+  if(!list.length)t+='No songs planned yet.\n';
+  list.forEach((s,i)=>{const n=r.sn&&r.sn[s.id];t+=(i+1)+'. '+s.title+' ('+planLine(s,r)+')'+(n?' - '+n:'')+'\n';});
+  return t;
+}
+function vPlan(){
+  const suns=daysOf(ui.y,ui.m,0),tk=todayKey();
+  if(suns.indexOf(ui.planDate)<0)ui.planDate=suns.find(x=>x>=tk)||suns[suns.length-1];
+  const k=ui.planDate,r=S.days[k],list=ordered(r);
+  let h='<div class="chips">'+suns.map((x,i)=>'<button class="chip'+(x===k?' sel':'')+(x===tk?' today':'')+'" data-act="plandate" data-k="'+x+'" aria-label="'+ORD[i]+' Sunday, '+fmt(x)+'"><span>'+ORD[i]+'</span><b>'+fmt(x)+'</b></button>').join('')+'</div>';
+  h+=occCard(k);
+  h+='<div class="card noprint"><h3 class="dayhead">Sunday, '+MN[pk(k).getMonth()]+' '+pk(k).getDate()+'</h3><p class="muted">'+esc(DGS[(r&&r.group)||'adult'])+(list.length?', '+list.length+(list.length===1?' song':' songs'):'')+'</p><label>Theme or occasion</label><input data-chg="theme" value="'+esc((r&&r.theme)||'')+'" placeholder="Example: Family and Friends Day">';
+  if(!list.length)h+='<p class="muted">No songs yet. Tap Add song, or check songs off on the Songs tab.</p>';
+  list.forEach((s,i)=>{
+    const n=r.sn&&r.sn[s.id],d=planLine(s,r),lk=linkBtn(s.yt,'YouTube')+linkBtn(s.lyr,'Lyrics')+linkBtn(s.aud,'Audio');
+    h+='<div class="plitem"><div class="plno">'+(i+1)+'</div><div><div class="pltitle">'+esc(s.title)+'</div><div class="plmeta">'+esc(d)+'</div>'+(n?'<div class="plnote">'+esc(n)+'</div>':'')+(lk?'<div class="plinks">'+lk+'</div>':'')+'</div><div class="plbtns">'+
+      '<button class="sq" data-act="pmove" data-i="'+i+'" data-d="-1" aria-label="Move '+esc(s.title)+' up"'+(i===0?' disabled':'')+'>'+IC.up+'</button>'+
+      '<button class="sq" data-act="pmove" data-i="'+i+'" data-d="1" aria-label="Move '+esc(s.title)+' down"'+(i===list.length-1?' disabled':'')+'>'+IC.down+'</button>'+
+      '<button class="sq" data-act="pnote" data-id="'+s.id+'" aria-label="Note for '+esc(s.title)+'">'+IC.note+'</button>'+
+      '<button class="sq" data-act="prem" data-id="'+s.id+'" aria-label="Remove '+esc(s.title)+'">'+IC.x+'</button></div></div>';
+  });
+  h+='<div class="btns"><button class="btn" data-act="padd">Add song</button><button class="btn alt" data-act="print">Print</button><button class="btn alt" data-act="share" data-src="planOut">Share as text</button></div><div class="btns"><button class="btn alt" data-act="plcopy">Copy song list</button><button class="btn alt" data-act="plsms">Text to media team</button></div></div>';
+  h+='<div class="card report" id="planOut"><h2>Mt. Zion Baptist Church</h2><h3>Order of service</h3><p class="muted">'+esc(WDL[0]+', '+fmtLong(k))+(r&&r.theme?'. '+esc(r.theme):'')+(r&&r.group&&r.group!=='none'?'. '+esc(DGS[r.group]):'')+'</p>';
+  if(!list.length)h+='<p class="muted">No songs planned yet.</p>';
+  else{h+='<table class="plprint"><tr><th>#</th><th>Song</th><th>Details</th></tr>';list.forEach((s,i)=>{const n=r.sn&&r.sn[s.id];h+='<tr><td>'+(i+1)+'</td><td><b>'+esc(s.title)+'</b></td><td>'+esc(planLine(s,r))+(n?'<br>'+esc(n):'')+'</td></tr>';});h+='</table>';}
+  return h+'</div>';
+}
+function pickHtml(){
+  const r=S.days[ui.planDate],have=new Set((r&&r.songs)||[]),hist=songHistory(),P=ui.pk;
+  const last=s=>{const x=hist[s.id];return x?x[x.length-1]:'';};
+  const list=S.songs.filter(s=>!have.has(s.id)&&(P.cat==='all'||s.cat===P.cat));
+  if(P.sort==='old')list.sort((a,b)=>{const x=last(a),y=last(b);return x<y?-1:x>y?1:byTitle(a,b);});else list.sort(byTitle);
+  const pill=(act,key,val,lab,on)=>'<button class="pill'+(on?' on':'')+'" data-act="'+act+'" data-v="'+val+'">'+lab+'</button>';
+  let h='<h3>Add songs to '+esc(fmt(ui.planDate,{wd:true}))+'</h3><input id="pk_q" type="search" placeholder="Search songs" value="'+esc(P.q)+'" aria-label="Search songs"><div class="pills">'+
+    STS.map(x=>pill('pickst','st',x[0],x[1],P.st===x[0])).join('')+pill('pickst','st','all','All lists',P.st==='all')+'</div><div class="pills">'+pill('pickcat','cat','all','All',P.cat==='all')+CATS.map(c=>pill('pickcat','cat',c[0],c[1],P.cat===c[0])).join('')+'</div><div class="pills">'+pill('picksort','sort','az','A to Z',P.sort==='az')+pill('picksort','sort','old','Not sung longest',P.sort==='old')+'</div><div class="pickbox">';
+  if(!list.length)h+='<p class="muted">No more songs in this list.</p>';
+  list.forEach(s=>{const l=last(s);h+='<div class="pickrow" data-st="'+stOf(s)+'"'+(!P.q&&P.st!=='all'&&stOf(s)!==P.st?' style="display:none"':'')+' data-act="pickadd" data-id="'+s.id+'" data-title="'+esc(s.title.toLowerCase())+'" role="button" tabindex="0"><span>'+esc(s.title)+'<small>'+esc(CAT1[s.cat])+(l?', last sung '+esc(fmt(l,{year:true})):', not sung yet')+'</small></span><span class="addmark">Add</span></div>';});
+  return h+'</div><div class="btns"><button class="btn" data-act="mclose">Done</button></div>';
+}
+function noteModal(id){
+  const s=S.songs.find(x=>x.id===id);if(!s)return;
+  const r=S.days[ui.planDate];
+  openModal('<h3>Note for '+esc(s.title)+'</h3><p class="muted">Shown on the printed order of service. Example: second verse only, key up one step.</p><textarea id="m_txt" rows="3">'+esc((r&&r.sn&&r.sn[id])||'')+'</textarea><div class="btns"><button class="btn alt" data-act="mclose">Cancel</button><button class="btn" data-act="pnotesave" data-id="'+id+'">Save</button></div>');
+}
+
+/* ---------- More menu and sub screens ---------- */
+function vMore(){
+  const fl=can('msg')?flagged().length:0,act=S.members.filter(m=>m.active!==false).length;
+  const item=(tab,label,sub)=>'<div class="mrow" data-act="tab" data-tab="'+tab+'"><span>'+label+(sub?'<small>'+sub+'</small>':'')+'</span><span class="chev go"></span></div>';
+  let h='<div class="card"><div class="row"><div><b>'+ROLES[role]+'</b><div class="muted">'+(accessOn()?'Signed in on this device':'Sign-in is off. Anyone with this page can edit.')+'</div></div>'+(accessOn()?'<button class="btn sm alt" data-act="signout">Sign out</button>':'')+'</div></div><div class="card">';
+  h+=item('mem','Members',act+' active');
+  if(can('msg'))h+=item('msg','Messages',fl?fl+' to check on':'Reminders and notes');
+  if(can('admin'))h+=item('access','Sign-in and roles',accessOn()?'Sign-in is on':'Turn on sign-in');
+  h+=item('cloud','Shared cloud copy',cloudOn()?(C.auto?'Connected, saves automatically':'Connected'):'Not connected');
+  if(can('admin'))h+=item('data','Backup and export','Backup, spreadsheets, erase');
+  h+=item('install','Install on your iPhone','Home screen and offline use')+item('about','About and privacy','What this app keeps and who sees it');
+  return h+'</div>';
+}
+function vAccess(){
+  const p=S.cfg.pins||{},desc={director:'Can change everything.',assistant:'Can take attendance, check off songs, plan services, add songs and members, and send messages.',member:'Can look at everything except phone numbers and email addresses. Cannot change anything.'};
+  let h=BACK+'<div class="card"><h3>Sign-in and roles</h3><p class="muted">'+(accessOn()?'Sign-in is on. Each person types the PIN for their role when they open the app. Once signed in, the app stays open on that device for 30 days.':'Sign-in is off, so anyone who opens the app can edit. Set a Director PIN to turn it on, then add the others.')+'</p></div><div class="card">';
+  RKEYS.forEach(r=>{h+='<div class="mrow" data-act="setpin" data-r="'+r+'"><span>'+ROLES[r]+'<small>'+desc[r]+'</small></span><span class="tag'+(p[r]?'':' off')+'">'+(p[r]?'PIN set':'Not set')+'</span></div>';});
+  h+='</div>';
+  if(accessOn())h+='<div class="card"><div class="btns"><button class="btn dng" data-act="pinsoff">Turn off sign-in</button></div></div>';
+  return h+'<div class="card"><h4>How strong is this?</h4><p class="muted">PINs decide what each person can do inside the app. They keep honest mistakes out. They do not lock the saved data itself: anyone who has your JSONBin Master Key could open the data directly. For view-only people, create a read-only Access Key in JSONBin and give them that instead of the Master Key.</p></div>';
+}
+function pinModal(r){
+  const p=S.cfg.pins||{};
+  openModal('<h3>'+(p[r]?'Change':'Set')+' PIN for '+esc(ROLES[r])+'</h3><label>New PIN (4 to 8 digits)</label><input id="pin1" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off"><label>Type it again</label><input id="pin2" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off"><div class="btns"><button class="btn alt" data-act="mclose">Cancel</button>'+(p[r]&&r!=='director'?'<button class="btn dng" data-act="rmpin" data-r="'+r+'">Remove PIN</button>':'')+'<button class="btn" data-act="savepin" data-r="'+r+'">Save PIN</button></div>');
+}
+function vCloud(){
+  const kb=C.size?Math.round(C.size/1024):0;
+  return BACK+'<div class="card"><h3>Shared cloud copy</h3><p class="muted">Keeps one copy online so the people who need to see the choir book all see the same thing. Two people can edit at the same time: the app merges their changes instead of overwriting them. Everyone uses the same Bin ID. This works from your github.io address, not inside Claude\'s preview.</p>'+
+  '<label>Bin ID</label><input data-chg="cfg" data-f="binId" value="'+esc(C.binId)+'" autocapitalize="off" autocorrect="off" placeholder="Paste your Bin ID, or tap Create new bin">'+
+  '<label>Key type</label><select data-chg="cfg" data-f="ktype"><option value="master"'+(C.ktype!=='access'?' selected':'')+'>Master Key (can change data)</option><option value="access"'+(C.ktype==='access'?' selected':'')+'>Access Key (use for view-only people)</option></select>'+
+  '<label>Key</label><input type="password" data-chg="cfg" data-f="key" value="'+esc(C.key)+'" autocapitalize="off" autocorrect="off" placeholder="Paste the key from JSONBin">'+
+  '<label><input type="checkbox" data-chg="cfg" data-f="auto"'+(C.auto?' checked':'')+'> Save to the cloud automatically after changes</label>'+
+  '<div class="btns"><button class="btn" data-act="sync">Sync now</button><button class="btn alt" data-act="cnew">Create new bin</button><button class="btn alt" data-act="cpull">Replace this device with cloud copy</button></div><p class="muted" id="cloudmsg">'+esc(ui.cloudMsg)+'</p></div>'+
+  (can('admin')&&cloudOn()?'<div class="card"><h4>Invitation link</h4><p class="muted">Send this link to your choir team. When they open it, the app connects to the shared copy by itself and they never type a Bin ID or key. Then they sign in with their PIN. For view-only people, put a read-only Access Key in the Key box above first, then copy the link. Send it only to people you trust, because the link carries the key.</p><div class="btns"><button class="btn" data-act="invite">Copy invitation link</button></div></div>':'')+'<div class="card"><h4>Usage</h4><p class="muted">Cloud copy size: '+(kb?kb+' KB of 100 KB':'not saved yet')+'. This device has made '+(C.reqs||0)+' requests. JSONBin\'s free plan allows 10,000 requests in total for everyone, and they do not renew, so the app only talks to the cloud when something changed or when you tap Sync now. Without signal, changes wait on this phone and are shared when you are back online.</p></div>';
+}
+function vData(){
+  return BACK+'<div class="card"><h3>Backup</h3><p class="muted">Save a copy of everything, or restore from a copy. Restoring puts the backup\'s members, songs and marks back; anything added later may remain.</p><div class="btns"><button class="btn" data-act="backup">Save backup file</button><button class="btn alt" data-act="restorepick">Restore from file</button></div><input type="file" id="restoreFile" class="hide" accept=".json,application/json" data-chg="restore"></div>'+
+  '<div class="card"><h3>Spreadsheets</h3><p class="muted">These open in Excel, Numbers and Google Sheets. Reports have their own spreadsheet button on the Reports tab.</p><div class="btns"><button class="btn alt" data-act="csvmembers">Members and contacts</button><button class="btn alt" data-act="csvatt">All attendance</button><button class="btn alt" data-act="csvsongs">Songs and details</button></div></div>'+
+  '<div class="card"><h3>Reset and erase</h3><p class="muted">Save a backup first if you are unsure.</p><div class="btns"><button class="btn dng" data-act="clearsongs">Remove all songs</button><button class="btn dng" data-act="erasedev">Erase this device</button></div></div>';
+}
+function vInstall(){
+  const sw=('serviceWorker' in navigator&&navigator.serviceWorker.controller)?'Offline use is ready on this device.':'Offline use needs the small file sw.js uploaded next to the page, then it turns on after the page has been opened once from your github.io address.';
+  return BACK+'<div class="card"><h3>Add to your iPhone home screen</h3><ol><li>Open the link you were sent in Safari.</li><li>Tap the Share button (square with an arrow).</li><li>Tap Add to Home Screen, then Add.</li><li>Open Choir Book from the home screen and sign in.</li></ol><p class="muted">Safari and the home screen icon keep separate data. Pick one and use only that one, or move data using Backup or the cloud copy.</p></div>'+
+  '<div class="card"><h4>Works without signal</h4><p class="muted">'+sw+' Marks you make without signal are kept on the phone and shared the next time you are online.</p></div>';
+}
+function vAbout(){
+  return BACK+'<div class="card"><h3>About Choir Book</h3><p class="muted">Choir Book is a tool for the Adult Choir and Ensemble at Mt. Zion Baptist Church. It keeps attendance, the song list, and each Sunday\'s order of service.</p></div>'+
+  '<div class="card report"><h3>Privacy</h3><h4>What it keeps</h4><p class="muted">Member names, optional phone numbers and email addresses, attendance marks, the song list and Sunday plans, and the sign-in settings (PINs are kept scrambled, never as plain numbers).</p>'+
+  '<h4>Where it is kept</h4><p class="muted">On the phone or computer you are using. If the church turns on the shared cloud copy, the same information is also stored in the church\'s own JSONBin account so the others can see it. There is no other server, no advertising, no tracking and no outside analytics.</p>'+
+  '<h4>Who can see it</h4><p class="muted">People who have the page and a PIN. Phone numbers and email addresses are shown only to the Director and Assistants. Please get each member\'s permission before adding a phone number or email.</p>'+
+  '<h4>Texts and emails</h4><p class="muted">Messages are sent from your own phone\'s Messages and Mail apps. Choir Book only fills them in.</p>'+
+  '<h4>Your control</h4><p class="muted">Anyone can ask to be removed. The Director can delete a member, download everything as a backup or spreadsheet, erase a device, and delete the JSONBin copy from the JSONBin website.</p></div>';
+}
+
+/* ---------- messages ---------- */
+function msgBase(t){
+  const sign=cfgSet('sign',''),end=sign?'\n'+sign:'';
+  const next=dow=>{const d=new Date();d.setHours(0,0,0,0);while(d.getDay()!==dow)d.setDate(d.getDate()+1);return WDL[dow]+', '+MN[d.getMonth()]+' '+d.getDate();};
+  return t==='reh'?'Hi {name}, a reminder that choir rehearsal is '+next(4)+'. Please let me know if you cannot make it.'+end:
+    t==='sun'?'Hi {name}, a reminder that we sing this '+next(0)+'. Thank you for serving.'+end:
+    t==='miss'?'Hi {name}, we have missed you at choir. Is everything all right? Let me know if there is anything we can do.'+end:'';
+}
+const MSUBJ={reh:'Choir rehearsal reminder',sun:'Sunday choir reminder',miss:'Checking in',custom:'Choir message'};
+const msgFill=(t,m)=>t.replace(/\{name\}/g,m?firstName(m.name):'everyone');
+function msgRecips(){
+  const M=ui.msg,fl=new Set(flagged().map(x=>x.m.id));
+  return S.members.filter(m=>m.active!==false&&inG(m,M.aud)&&(M.vp==='all'||!M.vp||(m.vp||'')===M.vp)&&(!M.flag||fl.has(m.id))).sort(byName);
+}
+function msgHref(kind,m,list){
+  const M=ui.msg,subj=MSUBJ[M.tpl]||MSUBJ.custom;
+  if(kind==='sms')return 'sms:'+digits(m.phone)+'?&body='+encodeURIComponent(msgFill(M.text,m));
+  if(kind==='mail')return 'mailto:'+encodeURIComponent(m.email)+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(msgFill(M.text,m));
+  if(kind==='gmail')return 'mailto:?bcc='+list.filter(x=>x.email).map(x=>encodeURIComponent(x.email)).join(',')+'&subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(msgFill(M.text,null));
+  return 'sms:'+list.filter(x=>x.phone).map(x=>digits(x.phone)).join(',')+'?&body='+encodeURIComponent(msgFill(M.text,null));
+}
+function vMsg(){
+  const M=ui.msg;if(M.text===null)M.text=msgBase(M.tpl);
+  const list=msgRecips(),fl=flagged(),N=cfgSet('missN',3);
+  let h=BACK+'<div class="card"><h3>Messages</h3><p class="muted">Pick who to write to and what to say. Each person gets their own Text and Email button that opens your Messages or Mail app with the words filled in. You tap Send.</p>'+
+   '<label>Who</label><select data-chg="msg" data-f="aud">'+opt(GOPT.map((x,i)=>i?x:['all','Everyone active']),M.aud)+'</select><label>Section</label><select data-chg="msg" data-f="vp">'+opt([['all','All sections']].concat(VPS),M.vp||'all')+'</select>'+
+   '<label><input type="checkbox" data-chg="msg" data-f="flag"'+(M.flag?' checked':'')+'> Only members who missed '+N+' or more in a row ('+fl.length+')</label>'+
+   '<label>Message</label><select data-chg="msg" data-f="tpl">'+opt([['reh','Rehearsal reminder'],['sun','Sunday reminder'],['miss','We have missed you'],['custom','My own message']],M.tpl)+'</select>'+
+   '<textarea id="msgtext" rows="5" aria-label="Message text">'+esc(M.text)+'</textarea><p class="muted">{name} becomes each person\'s first name.</p>'+
+   '<label>Media team phone number (for the Plan tab text)</label><input type="tel" data-chg="msgset" data-f="media" value="'+esc(cfgSet('media',''))+'" placeholder="Optional. Leave blank to choose who to text">'+
+   '<label>Sign my messages as</label><input data-chg="msgset" data-f="sign" value="'+esc(cfgSet('sign',''))+'" placeholder="Example: Henry, choir director">'+
+   '<label>Flag members who missed</label><select data-chg="msgset" data-f="missN">'+opt([['2','2 in a row'],['3','3 in a row'],['4','4 in a row'],['5','5 in a row']],String(N))+'</select></div>';
+  h+='<div class="card"><h4>'+list.length+(list.length===1?' person':' people')+'</h4>';
+  if(!list.length)h+='<p class="muted">No one matches. Add phone numbers and emails on the Members screen.</p>';
+  list.forEach(m=>{
+    const last=fl.find(x=>x.m.id===m.id);
+    h+='<div class="msgrow"><div class="aname">'+esc(m.name)+(last?'<small>Missed '+last.n+' in a row'+(last.last?', last here '+esc(fmt(last.last)):'')+'</small>':'')+'</div><div class="msgbtns">'+
+      (m.phone?'<a class="btn sm" data-kind="sms" data-m="'+m.id+'" href="'+esc(msgHref('sms',m))+'">Text</a>':'<span class="muted">No phone</span>')+
+      (m.email?'<a class="btn sm alt" data-kind="mail" data-m="'+m.id+'" href="'+esc(msgHref('mail',m))+'">Email</a>':'')+'</div></div>';
+  });
+  if(list.length)h+='<div class="btns"><a class="btn alt" data-kind="gmail" href="'+esc(msgHref('gmail',null,list))+'">Email everyone (names hidden)</a><button class="btn alt" data-act="msgcopy">Copy message</button></div><p class="muted">A group text shows everyone\'s number to everyone, so the buttons above send one at a time.</p>';
+  return h+'</div>';
+}
+function refreshLinks(){
+  const list=msgRecips();
+  document.querySelectorAll('a[data-kind]').forEach(a=>{
+    const k=a.dataset.kind;
+    if(k==='gmail')a.setAttribute('href',msgHref('gmail',null,list));
+    else{const m=S.members.find(x=>x.id===a.dataset.m);if(m)a.setAttribute('href',msgHref(k,m));}
+  });
+}
+
+/* ---------- backup and restore ---------- */
+async function backupNow(){await saveFile('choir-backup-'+todayKey()+'.json',JSON.stringify(S,null,2),'application/json');}
+function restoreInto(d){
+  const B=upgrade(d),nt=tick(),keepCfg=accessOn();
+  const dm=Object.assign({},S.dm),ds=Object.assign({},S.ds);
+  S.members.forEach(m=>{if(!B.members.some(x=>x.id===m.id))dm[m.id]=nt;});
+  S.songs.forEach(s=>{if(!B.songs.some(x=>x.id===s.id))ds[s.id]=nt;});
+  B.members.forEach(m=>{m.t=tick();});B.songs.forEach(s=>{s.t=tick();});
+  Object.keys(B.days).forEach(k=>{const r=B.days[k];Object.keys(r.T).forEach(p=>{r.T[p]=tick();});});
+  B.dm=dm;B.ds=ds;
+  if(keepCfg)B.cfg=S.cfg;
+  S=B;
+}
+function restoreFile(inp){
+  const f=inp.files&&inp.files[0];if(!f)return;
+  const rd=new FileReader();
+  rd.onload=()=>{
+    try{
+      const d=JSON.parse(rd.result);
+      if(!Array.isArray(d.members)||!Array.isArray(d.songs)||typeof d.days!=='object')throw new Error('bad');
+      confirmBox('Put this backup back on this device? It has '+d.members.length+' members and '+d.songs.length+' songs.','Restore',()=>{restoreInto(d);persist();render();toast('Backup restored.');});
+    }catch(e){toast('That file is not a valid backup.');}
+    inp.value='';
+  };
+  rd.readAsText(f);
+}
+
+/* ---------- cloud ---------- */
+const CB='https://api.jsonbin.io/v3/b';
+function setCloud(t){ui.cloudMsg=t;const e=document.getElementById('cloudmsg');if(e)e.textContent=t;}
+function cloudHeaders(extra){const h={'Content-Type':'application/json'};h[C.ktype==='access'?'X-Access-Key':'X-Master-Key']=C.key;return Object.assign(h,extra||{});}
+function bump(){C.reqs=(C.reqs||0)+1;saveCloudCfg();}
+function b64(u){let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s);}
+function unb64(t){const s=atob(t),a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return a;}
+async function encodeState(st){
+  if(typeof CompressionStream==='function'&&typeof Response==='function'){
+    try{const bs=new Response(JSON.stringify(st)).body.pipeThrough(new CompressionStream('gzip'));const buf=await new Response(bs).arrayBuffer();return {v:2,z:1,d:b64(new Uint8Array(buf))};}catch(e){}
+  }
+  return {v:2,z:0,state:st};
+}
+async function decodeRec(rec){
+  if(!rec)return null;
+  if(rec.z===1&&typeof rec.d==='string'){const bs=new Response(unb64(rec.d)).body.pipeThrough(new DecompressionStream('gzip'));return upgrade(JSON.parse(await new Response(bs).text()));}
+  if(rec.state&&Array.isArray(rec.state.members))return upgrade(rec.state);
+  if(Array.isArray(rec.members)&&Array.isArray(rec.songs))return upgrade(rec);
+  return null;
+}
+let syncing=false,syncAgain=false,needRender=false;
+function afterApply(){
+  if(!ensureAuth())return;
+  const ae=document.activeElement,typing=ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName);
+  if(modal.classList.contains('show')||typing){needRender=true;return;}
+  render();
+}
+async function cloudSync(mode){
+  if(!cloudOn()){if(mode==='manual')toast('Enter your Bin ID and key first.');return;}
+  if(syncing){syncAgain=true;return;}
+  syncing=true;lastPull=Date.now();
+  const loud=mode==='manual'||mode==='refresh';
+  try{
+    setSync('Syncing...');if(loud)setCloud('Syncing...');
+    bump();
+    const g=await fetch(CB+'/'+encodeURIComponent(C.binId)+'/latest',{headers:cloudHeaders()});
+    const gj=await g.json().catch(()=>({}));
+    if(!g.ok)throw new Error(gj.message||('Error '+g.status));
+    const R=await decodeRec(gj.record);
+    let changed=false;
+    if(R){const M=mergeState(S,R);changed=!sameState(M,S);if(changed){M.updated=Math.max(M.updated,S.updated);S=M;try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}}
+    if(!S.songs.length&&maybeSeed()){changed=true;S.updated=tick();}
+    if(applyLists()){changed=true;S.updated=tick();}
+    if(fixCats()){changed=true;S.updated=tick();}
+    const snap=S.updated;let pushed=false;
+    if(can('check')&&(!R||!sameState(S,R))){
+      const body=JSON.stringify(await encodeState(S));
+      bump();
+      const p=await fetch(CB+'/'+encodeURIComponent(C.binId),{method:'PUT',headers:cloudHeaders(),body:body});
+      const pj=await p.json().catch(()=>({}));
+      if(!p.ok)throw new Error(pj.message||('Error '+p.status));
+      C.size=body.length;pushed=true;
+    }
+    if(S.updated===snap)C.dirty=false;else syncAgain=true;
+    C.last=Date.now();saveCloudCfg();
+    const t=nowTime();
+    setSync(pushed?'Cloud saved '+t:'Up to date '+t);setCloud((pushed?'Cloud saved at ':'Up to date at ')+t+'.');
+    if(loud)toast(pushed?'Shared with the cloud.':changed?'Updated from the cloud.':'Already up to date.');
+    else if(changed)toast('Updated from the cloud.');
+    if(changed)afterApply();
+  }catch(e){
+    setSync('Saved on this device. Cloud waits for signal.');
+    setCloud('Could not reach the cloud: '+e.message+'. Your changes are safe on this device. Test from your github.io address.');
+    if(loud)toast('Could not reach the cloud.');
+  }
+  syncing=false;
+  if(syncAgain){syncAgain=false;setTimeout(()=>cloudSync('push'),1500);}
+}
+async function cloudNew(){
+  if(!C.key){toast('Paste your key first.');return;}
+  try{
+    setCloud('Creating bin...');bump();
+    const body=JSON.stringify(await encodeState(S));
+    const r=await fetch(CB,{method:'POST',headers:cloudHeaders({'X-Bin-Name':'MtZion-Choir-Book','X-Bin-Private':'true'}),body:body});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok)throw new Error(j.message||('Error '+r.status));
+    C.binId=j.metadata.id;C.size=body.length;C.dirty=false;saveCloudCfg();
+    setCloud('Bin created and saved. Share this Bin ID with the others: '+C.binId);render();toast('New bin created.');
+  }catch(e){setCloud('Could not create bin: '+e.message+'. Test from your github.io address.');}
+}
+async function cloudReplace(){
+  if(!cloudOn()){toast('Enter your Bin ID and key first.');return;}
+  try{
+    setCloud('Loading from cloud...');bump();
+    const r=await fetch(CB+'/'+encodeURIComponent(C.binId)+'/latest',{headers:cloudHeaders()});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok)throw new Error(j.message||('Error '+r.status));
+    const R=await decodeRec(j.record);
+    if(!R)throw new Error('The bin has no choir data yet');
+    setCloud('Cloud copy found.');
+    confirmBox('Replace everything on this device with the cloud copy? It has '+R.members.length+' members and '+R.songs.length+' songs. Changes not yet shared are lost.','Replace',()=>{S=R;try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}C.dirty=false;saveCloudCfg();if(ensureAuth())render();toast('Loaded from cloud.');});
+  }catch(e){setCloud('Cloud load failed: '+e.message+'. Test from your github.io address.');}
+}
+
+/* ---------- events ---------- */
+function setLockErr(t){const e=document.getElementById('lockerr');if(e)e.textContent=t;}
+function applyPick(){const q=(ui.pk.q||'').trim().toLowerCase();document.querySelectorAll('.pickrow').forEach(r=>{r.style.display=(q?r.dataset.title.indexOf(q)>=0:(ui.pk.st==='all'||r.dataset.st===ui.pk.st))?'':'none';});}
+function closeAndFlush(){closeModal();if(needRender){needRender=false;render();}}
+document.addEventListener('click',e=>{
+  if(e.target===modal){closeAndFlush();return;}
+  const tip=e.target.closest('[data-tip]');
+  if(tip){showTip(tip);return;}
+  const t=e.target.closest('[data-act]');if(!t)return;
+  const D=t.dataset,need=NEED[D.act];
+  if(need&&!can(need)){toast('View only. Ask the director to make this change.');return;}
+  switch(D.act){
+    case 'tab':
+      if(D.tab==='msg'&&!can('msg')){toast('Messages are for the director and assistants.');break;}
+      if((D.tab==='access'||D.tab==='data')&&!can('admin')){toast('Only the director can open this.');break;}
+      ui.tab=D.tab;render();window.scrollTo(0,0);break;
+    case 'pickmonth':ui.pickY=ui.y;openModal(pickerHtml());break;
+    case 'pyear':ui.pickY+=Number(D.d);openModal(pickerHtml());break;
+    case 'setmonth':ui.y=ui.pickY;ui.m=Number(D.m);ui.selDate=null;closeModal();render();break;
+    case 'togcat':ui.collapsed[D.c]=!ui.collapsed[D.c];render();break;
+    case 'mprev':shiftMonth(-1);break;
+    case 'mnext':shiftMonth(1);break;
+    case 'mtoday':{const n=new Date();ui.y=n.getFullYear();ui.m=n.getMonth()+1;if(ui.y<MIN.y||(ui.y===MIN.y&&ui.m<MIN.m)){ui.y=MIN.y;ui.m=MIN.m;}ui.selDate=null;render();break;}
+    case 'mclose':closeAndFlush();break;
+    case 'mconfirm':{const f=pendingConfirm;pendingConfirm=null;closeModal();if(f)f();break;}
+    case 'onlymonth':ui.onlyMonth=!ui.onlyMonth;render();break;
+    case 'tog':{const r=S.days[D.k];setSongOn(D.k,D.s,!(r&&r.songs.indexOf(D.s)>=0));persist();render();break;}
+    case 'clearsongs':confirmBox('Remove all '+S.songs.length+' songs? Members and attendance stay as they are.','Remove all',()=>{S.songs.slice().forEach(s=>delSongRec(s.id));persist();render();toast('All songs removed.');});break;
+    case 'addsongs':addSongsModal(D.c);break;
+    case 'importsongs':openModal('<h3>Import song list</h3><p class="muted">Paste the whole list, including the section lines such as == HYMNS ==, == SPIRITUALS == and == CHOIR SELECTIONS ==. Songs already in the app are moved to the right category and new songs are added. Section lines and the Left Out items are cleaned out of your list.</p><textarea id="m_txt" rows="10" placeholder="Paste the whole list here"></textarea><div class="btns"><button class="btn alt" data-act="mclose">Cancel</button><button class="btn" data-act="runimport">Import</button></div>');break;
+    case 'runimport':{
+      const r=importList(document.getElementById('m_txt').value);
+      if(!r.add&&!r.moved&&!r.same&&!r.removed){toast('No songs found. Include the section lines like == HYMNS ==.');break;}
+      persist();closeModal();render();toast(importMsg(r));break;}
+    case 'savesongs':{
+      const rawTxt=document.getElementById('m_txt').value;
+      if(/^\s*=/m.test(rawTxt)){if(!can('admin')){toast('Only the director can import a sectioned list.');break;}const r=importList(rawTxt);persist();closeModal();render();toast(importMsg(r));break;}
+      const c=document.getElementById('m_cat').value,lines=rawTxt.split('\n').map(x=>x.trim()).filter(Boolean);
+      let add=0,skip=0;
+      lines.forEach(x=>{if(S.songs.some(s=>s.cat===c&&s.title.toLowerCase()===x.toLowerCase())){skip++;}else{putSong({id:uid(),title:x,cat:c,st:document.getElementById('m_st').value,g:document.getElementById('m_gp').value});add++;}});
+      persist();closeModal();render();toast('Added '+add+(add===1?' song':' songs')+(skip?', skipped '+skip+' already listed':'')+'.');break;}
+    case 'editsong':editSongModal(D.id);break;
+    case 'plcopy':{const t=planText(ui.planDate);if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>toast('Song list copied.'),()=>toast('Copy is not available here.'));else toast('Copy is not available here.');break;}
+    case 'plsms':{const a=document.createElement('a');a.href='sms:'+digits(cfgSet('media',''))+'?&body='+encodeURIComponent(planText(ui.planDate));document.body.appendChild(a);a.click();a.remove();break;}
+    case 'lyrics':lyricsModal(D.id);break;
+    case 'ytopen':{const s=S.songs.find(x=>x.id===D.id),u=s&&safeUrl(s.yt);if(u)window.open(u,'_blank','noopener');break;}
+    case 'lysave':{const v=document.getElementById('m_ly').value;if(v.trim())LY[D.id]=v;else delete LY[D.id];saveLy();closeModal();render();toast('Lyrics saved on this device.');break;}
+    case 'lycopy':{const ta=document.getElementById('m_ly');if(!ta||!ta.value.trim()){toast('No lyrics to copy yet.');break;}const done=()=>toast('Lyrics copied.');if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ta.value).then(done,()=>{ta.select();toast('Press and hold, then tap Copy.');});}else{ta.select();try{document.execCommand('copy');done();}catch(e){toast('Press and hold, then tap Copy.');}}break;}
+    case 'movesong':{const s=S.songs.find(x=>x.id===D.id);if(!s)break;if(stOf(s)!==D.v){putSong(Object.assign({},s,{st:D.v}));persist();}closeModal();render();toast('Moved to '+stName(D.v)+'.');break;}
+    case 'stf':ui.stf=D.v;render();break;
+    case 'gpf':ui.gpf=D.v;render();break;
+    case 'pickst':ui.pk.st=D.v;openModal(pickHtml());applyPick();break;
+    case 'savesong':{
+      const s=S.songs.find(x=>x.id===D.id);const v=document.getElementById('m_title').value.trim();if(!s||!v){toast('Enter a title.');break;}
+      const g=i=>document.getElementById(i).value.trim();
+      putSong(Object.assign({},s,{title:v,cat:document.getElementById('m_cat').value,g:document.getElementById('m_gp').value,key:g('m_key'),tempo:g('m_tempo'),solo:g('m_solo'),yt:g('m_yt'),lyr:g('m_lyr'),aud:g('m_aud'),ppt:g('m_ppt'),nt:g('m_nt')}));
+      persist();closeModal();render();break;}
+    case 'delsong':{const s=S.songs.find(x=>x.id===D.id);if(!s)break;confirmBox('Delete "'+s.title+'"? It will also disappear from every Sunday where it was checked.','Delete',()=>{delSongRec(D.id);persist();render();});break;}
+    case 'addmembers':addMembersModal();break;
+    case 'savemembers':{
+      const gs=readGs();if(!gs.length){toast('Tick at least one group.');break;}const lines=document.getElementById('m_txt').value.split('\n').map(x=>x.trim()).filter(Boolean);
+      let add=0,skip=0;
+      lines.forEach(x=>{const o=parseMemberLine(x);if(!o.name)return;if(S.members.some(m=>m.name.toLowerCase()===o.name.toLowerCase())){skip++;}else{putMember({id:uid(),name:o.name,gs:gs.slice(),group:gcompat(gs),vp:document.getElementById('m_vp').value,active:true,phone:o.phone,email:o.email});add++;}});
+      persist();closeModal();render();toast('Added '+add+(add===1?' member':' members')+(skip?', skipped '+skip+' already listed':'')+'.');break;}
+    case 'editmem':editMemModal(D.id);break;
+    case 'savemem':{const m=S.members.find(x=>x.id===D.id);const v=document.getElementById('m_name').value.trim();if(!m||!v){toast('Enter a name.');break;}
+      const gs=readGs();if(!gs.length){toast('Tick at least one group.');break;}
+      putMember(Object.assign({},m,{name:v,gs:gs,group:gcompat(gs),vp:document.getElementById('m_vp').value,bm:Number(document.getElementById('m_bm').value)||0,bd:Number(document.getElementById('m_bd').value)||0,am:Number(document.getElementById('m_am').value)||0,ad:Number(document.getElementById('m_ad').value)||0,active:document.getElementById('m_act').checked,phone:document.getElementById('m_phone').value.trim(),email:document.getElementById('m_email').value.trim()}));
+      persist();closeModal();render();break;}
+    case 'delmem':{const m=S.members.find(x=>x.id===D.id);if(!m)break;confirmBox('Delete '+m.name+'? Their attendance marks will no longer show. To keep the history, mark the member Inactive instead.','Delete',()=>{delMember(D.id);persist();render();});break;}
+    case 'seldate':ui.selDate=D.k;render();break;
+    case 'mark':{const r=getDay(ui.selDate,selType());dayPut(ui.selDate,selType(),'a:'+D.m,r.att[D.m]===D.v?undefined:D.v);persist();render();break;}
+    case 'allp':{const r=getDay(ui.selDate,selType());eligible(r.group,r).forEach(m=>{if(!r.att[m.id])dayPut(ui.selDate,selType(),'a:'+m.id,'P');});persist();render();break;}
+    case 'clearday':{confirmBox('Clear all attendance marks for this date?','Clear',()=>{const r=getDay(ui.selDate,selType());Object.keys(r.att).forEach(id=>dayPut(ui.selDate,selType(),'a:'+id,undefined));persist();render();});break;}
+    case 'plandate':ui.planDate=D.k;render();break;
+    case 'padd':openModal(pickHtml());applyPick();break;
+    case 'pickcat':ui.pk.cat=D.v;openModal(pickHtml());applyPick();break;
+    case 'picksort':ui.pk.sort=D.v;openModal(pickHtml());applyPick();break;
+    case 'pickadd':{
+      const r=getDay(ui.planDate,'sun'),ids=ordered(r).map(s=>s.id);
+      setSongOn(ui.planDate,D.id,true);ids.push(D.id);r.order=ids;r.T.o=tick();
+      persist();t.remove();render();toast('Added.');break;}
+    case 'pmove':{const r=getDay(ui.planDate,'sun'),ids=ordered(r).map(s=>s.id),i=+D.i,j=i+(+D.d);if(j<0||j>=ids.length)break;const x=ids[i];ids[i]=ids[j];ids[j]=x;dayPut(ui.planDate,'sun','o',ids);persist();render();break;}
+    case 'prem':setSongOn(ui.planDate,D.id,false);persist();render();break;
+    case 'pnote':noteModal(D.id);break;
+    case 'pnotesave':{dayPut(ui.planDate,'sun','sn:'+D.id,document.getElementById('m_txt').value.trim());persist();closeModal();render();break;}
+    case 'print':window.print();break;
+    case 'share':{
+      const el=document.getElementById(D.src||'reportOut'),txt=D.src==='planOut'?planText(ui.planDate):el.innerText;
+      if(navigator.share){navigator.share({title:D.src==='planOut'?'Order of service':'Choir report',text:txt}).catch(()=>{});}
+      else if(navigator.clipboard){navigator.clipboard.writeText(txt).then(()=>toast('Copied. Paste it into an email or note.'));}
+      else toast('Sharing is not available here.');
+      break;}
+    case 'csv':saveFile('choir-'+ui.rep.type+'-'+todayKey()+'.csv',csvText(reportRows()),'text/csv');break;
+    case 'csvmembers':saveFile('choir-members-'+todayKey()+'.csv',csvText(csvMembers()),'text/csv');break;
+    case 'csvatt':saveFile('choir-attendance-'+todayKey()+'.csv',csvText(csvAtt()),'text/csv');break;
+    case 'csvsongs':saveFile('choir-songs-'+todayKey()+'.csv',csvText(csvSongs()),'text/csv');break;
+    case 'backup':backupNow();break;
+    case 'restorepick':document.getElementById('restoreFile').click();break;
+    case 'erasedev':confirmBox('Erase everything stored on this device, including the cloud settings? The shared cloud copy is not touched.','Erase',()=>{try{localStorage.removeItem(KEY);localStorage.removeItem(CKEY);localStorage.removeItem(SKEY);}catch(e){}location.reload();});break;
+    case 'invite':{const u=inviteLink();if(navigator.share){navigator.share({title:'Choir Book',url:u}).catch(()=>{});}else if(navigator.clipboard){navigator.clipboard.writeText(u).then(()=>toast('Invitation link copied.'));}else toast('Copy is not available here.');break;}
+    case 'sync':cloudSync('manual');break;
+    case 'refresh':cloudSync('refresh');break;
+    case 'cnew':cloudNew();break;
+    case 'cpull':cloudReplace();break;
+    case 'setpin':
+      if(D.r!=='director'&&!accessOn()){toast('Set the Director PIN first.');break;}
+      pinModal(D.r);break;
+    case 'savepin':{
+      const a=document.getElementById('pin1').value.trim(),b=document.getElementById('pin2').value.trim(),pins=S.cfg.pins||{};
+      if(!/^\d{4,8}$/.test(a)){toast('Use 4 to 8 digits.');break;}
+      if(a!==b){toast('The two PINs do not match.');break;}
+      const salt=pins.salt||(uid()+uid()),h=hashPin(a,salt);
+      if(RKEYS.some(x=>x!==D.r&&pins[x]===h)){toast('That PIN is already used by another role.');break;}
+      setPins(p=>{p.salt=salt;p[D.r]=h;});
+      if(D.r==='director'){role='director';roleHash=h;remember(h);}
+      persist();closeModal();render();toast('PIN saved.');break;}
+    case 'rmpin':setPins(p=>{delete p[D.r];});persist();closeModal();render();toast('PIN removed.');break;
+    case 'pinsoff':confirmBox('Turn off sign-in? Anyone who opens the app will be able to edit.','Turn off',()=>{setPins(p=>{RKEYS.forEach(x=>{delete p[x];});});role='director';roleHash=null;try{localStorage.removeItem(SKEY);}catch(e){}persist();render();});break;
+    case 'signout':try{localStorage.removeItem(SKEY);}catch(e){}role=null;roleHash=null;showLock();break;
+    case 'unlock':{
+      const now=Date.now();
+      if(now<lockUntil){setLockErr('Too many tries. Wait '+Math.ceil((lockUntil-now)/1000)+' seconds.');break;}
+      const v=document.getElementById('lockpin').value.trim(),pr=v?pinRole(v):null;
+      if(pr){fails=0;role=pr.role;roleHash=pr.h;remember(pr.h);setLockErr('');hideLock();render();if(cloudOn())cloudSync('auto');}
+      else{fails++;if(fails>=5){lockUntil=now+30000;fails=0;setLockErr('Too many tries. Wait 30 seconds.');}else setLockErr('That PIN did not work.');document.getElementById('lockpin').value='';}
+      break;}
+    case 'msgflag':ui.msg.flag=true;ui.msg.tpl='miss';ui.msg.text=msgBase('miss');ui.tab='msg';render();window.scrollTo(0,0);break;
+    case 'msgcopy':{const txt=msgFill(ui.msg.text,null);if(navigator.clipboard)navigator.clipboard.writeText(txt).then(()=>toast('Message copied.'));else toast('Copy is not available here.');break;}
+  }
+});
+document.addEventListener('change',e=>{
+  const t=e.target.closest('[data-chg]');if(!t)return;
+  const need=NEEDCHG[t.dataset.chg];if(need&&!can(need))return;
+  switch(t.dataset.chg){
+    case 'grp':dayPut(ui.selDate,selType(),'g',t.value);persist();render();break;
+    case 'note':dayPut(ui.selDate,selType(),'n',t.value.trim());persist();break;
+    case 'theme':dayPut(ui.planDate,'sun','th',t.value.trim());persist();break;
+    case 'rep':ui.rep[t.dataset.f]=t.type==='checkbox'?t.checked:t.value;render();break;
+    case 'cfg':if(t.type==='checkbox')C[t.dataset.f]=t.checked;else{C[t.dataset.f]=t.value.trim();if(t.dataset.f==='binId')C.base=0;}saveCloudCfg();updRefresh();break;
+    case 'restore':restoreFile(t);break;
+    case 'msg':{const f=t.dataset.f;if(f==='flag')ui.msg.flag=t.checked;else if(f==='tpl'){ui.msg.tpl=t.value;if(t.value!=='custom')ui.msg.text=msgBase(t.value);}else ui.msg[f]=t.value;render();break;}
+    case 'msgset':{const f=t.dataset.f;setSet(f,t.value.trim());persist();if(f==='sign'&&ui.msg.tpl!=='custom')ui.msg.text=msgBase(ui.msg.tpl);render();break;}
+  }
+});
+document.addEventListener('input',e=>{
+  const id=e.target.id;
+  if(id==='q'){ui.q=e.target.value;applySearch();}
+  else if(id==='pk_q'){ui.pk.q=e.target.value;applyPick();}
+  else if(id==='msgtext'){ui.msg.text=e.target.value;refreshLinks();}
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&e.target.id==='lockpin'){e.preventDefault();document.querySelector('[data-act=unlock]').click();return;}
+  if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[data-act=togcat],[data-act=pickadd]')){e.preventDefault();e.target.click();}
+});
+document.addEventListener('focusout',()=>{if(needRender){setTimeout(()=>{const ae=document.activeElement;if(needRender&&!modal.classList.contains('show')&&!(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))){needRender=false;render();}},80);}});
+let tipEl=null;
+function showTip(el){
+  if(!tipEl){tipEl=document.createElement('div');tipEl.className='tip';document.body.appendChild(tipEl);}
+  tipEl.textContent=el.dataset.tip;tipEl.style.display='block';
+  const b=el.getBoundingClientRect(),w=tipEl.offsetWidth;
+  tipEl.style.left=Math.max(8,Math.min(window.innerWidth-w-8,b.left+b.width/2-w/2))+'px';tipEl.style.top=Math.max(8,b.top-tipEl.offsetHeight-8)+'px';
+}
+document.addEventListener('pointerover',e=>{const t=e.target.closest&&e.target.closest('[data-tip]');if(t&&e.pointerType==='mouse')showTip(t);});
+document.addEventListener('pointerout',e=>{if(e.target.closest&&e.target.closest('[data-tip]')&&tipEl)tipEl.style.display='none';});
+document.addEventListener('scroll',()=>{if(tipEl)tipEl.style.display='none';},true);
+
+if(!cloudOn()){maybeSeed();if(applyLists()){S.updated=tick();try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}if(fixCats()){S.updated=tick();try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}}
+setSync(S.updated?'Saved on this device':'');
+ensureAuth();
+render();
+try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});}catch(e){}
+if(cloudOn())cloudSync('auto');
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&cloudOn()&&Date.now()-lastPull>300000)cloudSync('auto');});
+window.addEventListener('online',()=>{if(cloudOn()&&C.dirty)cloudSync('push');});
+})();
+</script>
+</body>
+</html>
