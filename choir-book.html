@@ -1,4 +1,5 @@
 <!-- CHANGELOG
+v2.9.2 - Lyrics import: slide numbers are no longer pulled in; when the first slide holds the title, writer and the first words, only the title and writer lines are left out (not the whole slide); lines inside a slide are kept on separate lines.
 v2.9.1 - Fixed lyrics importing from PowerPoint: line breaks inside a verse (soft returns) were being dropped, so words ran together. Tabs and stray spaces are cleaned up too. Re-import with Replace lyrics that are already saved ticked to fix songs already imported.
 v2.9.0 - Import lyrics from PowerPoint: on the Songs tab, tap Import lyrics and pick one or many .pptx files. Each file is matched to a song by its file name, the slide text becomes the lyrics (the title slide can be left out), and files with no matching song can be added as new songs. Lyrics stay on the device.
 v2.8.0 - YouTube link for each song: paste it in the song details (with a Search YouTube button to find one); a YouTube button then shows under the song on the Songs tab and on the Plan tab.
@@ -672,15 +673,16 @@ async function zipRead(buf){
   return {names:Object.keys(out),get:get};
 }
 const xmlDec=t=>t.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&#(\d+);/g,(m,c)=>String.fromCharCode(+c)).replace(/&amp;/g,'&');
-function slideText(x){
+function slideLines(x){
   const lines=[];
   (x.match(/<a:p[ >][\s\S]*?<\/a:p>/g)||[]).forEach(p=>{
+    p=p.replace(/<a:fld\b[^>]*type="(?:slidenum|datetime[^"]*)"[^>]*>[\s\S]*?<\/a:fld>/g,'');
     let t='';const re=/<a:t(?:\s[^>]*)?>([\s\S]*?)<\/a:t>|<a:br[\s>\/]|<a:tab\s*\/>/g;let m;
     while((m=re.exec(p))){t+=m[1]!==undefined?xmlDec(m[1]):(m[0].indexOf('<a:br')===0?'\n':' ');}
     t=t.replace(/_x000B_/g,'\n').replace(/\u000b/g,'\n').replace(/[ \t]+\n/g,'\n').replace(/\n[ \t]+/g,'\n');
     t=t.replace(/\s+$/,'');if(t.trim())lines.push(t);
   });
-  return lines.join('\n');
+  return lines;
 }
 async function pptxLyrics(file,skip){
   const z=await zipRead(await file.arrayBuffer());
@@ -692,7 +694,7 @@ async function pptxLyrics(file,skip){
   }catch(e){order=[];}
   if(!order.length)order=z.names.filter(n=>/^ppt\/slides\/slide\d+\.xml$/.test(n)).sort((a,b)=>parseInt(a.match(/(\d+)\.xml/)[1])-parseInt(b.match(/(\d+)\.xml/)[1]));
   const parts=[];
-  for(let i=0;i<order.length;i++){if(skip&&i===0)continue;const x=await z.get(order[i]);if(!x)continue;const t=slideText(x);if(t)parts.push(t);}
+  for(let i=0;i<order.length;i++){const x=await z.get(order[i]);if(!x)continue;let L=slideLines(x);if(skip&&i===0)L=L.length>2?L.slice(2):[];const t=L.join('\n');if(t)parts.push(t);}
   return parts.join('\n\n');
 }
 async function lyImport(files){
