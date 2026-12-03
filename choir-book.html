@@ -1,4 +1,5 @@
 <!-- CHANGELOG
+v2.9.1 - Fixed lyrics importing from PowerPoint: line breaks inside a verse (soft returns) were being dropped, so words ran together. Tabs and stray spaces are cleaned up too. Re-import with Replace lyrics that are already saved ticked to fix songs already imported.
 v2.9.0 - Import lyrics from PowerPoint: on the Songs tab, tap Import lyrics and pick one or many .pptx files. Each file is matched to a song by its file name, the slide text becomes the lyrics (the title slide can be left out), and files with no matching song can be added as new songs. Lyrics stay on the device.
 v2.8.0 - YouTube link for each song: paste it in the song details (with a Search YouTube button to find one); a YouTube button then shows under the song on the Songs tab and on the Plan tab.
 v2.7.0 - New color scheme, Navy and Copper: Midnight Navy header, headings and selected buttons, Copper main buttons and header line, warm neutral backgrounds, Lavender highlights kept.
@@ -674,8 +675,9 @@ const xmlDec=t=>t.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"
 function slideText(x){
   const lines=[];
   (x.match(/<a:p[ >][\s\S]*?<\/a:p>/g)||[]).forEach(p=>{
-    let t='';const re=/<a:t[^>]*>([\s\S]*?)<\/a:t>|<a:br\s*\/>/g;let m;
-    while((m=re.exec(p))){t+=m[1]!==undefined?xmlDec(m[1]):'\n';}
+    let t='';const re=/<a:t(?:\s[^>]*)?>([\s\S]*?)<\/a:t>|<a:br[\s>\/]|<a:tab\s*\/>/g;let m;
+    while((m=re.exec(p))){t+=m[1]!==undefined?xmlDec(m[1]):(m[0].indexOf('<a:br')===0?'\n':' ');}
+    t=t.replace(/_x000B_/g,'\n').replace(/\u000b/g,'\n').replace(/[ \t]+\n/g,'\n').replace(/\n[ \t]+/g,'\n');
     t=t.replace(/\s+$/,'');if(t.trim())lines.push(t);
   });
   return lines.join('\n');
