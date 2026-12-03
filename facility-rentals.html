@@ -1,5 +1,6 @@
 <!--
 CHANGELOG (newest first)
+v1.6.3 - New Settings button, Download ready to share copy: saves a copy of the app with your connections built in, so anyone who opens the link needs no setup.
 v1.6.2 - No automatic refreshing. Data loads when the app opens or when Refresh is tapped. Removed the 60 second saved data reload and the 2 minute calendar recheck.
 v1.6.1 - Renamed spaces: Senior Classroom (Main Building), Nursery (Main Building), Classroom D (Sunday School Room); calendar events saying senior classroom now match the Senior Classroom.
 v1.6.0 - Fancier look: arched header motif with copper accent, at a glance counts above the room tiles, glossy buttons, status dots, one gentle entrance animation on opening.
@@ -949,8 +950,8 @@ function openSettings() {
     '<label>Google Calendar API key<input id="c_gk" type="password" value="' + esc(c.calApiKey) + '" autocomplete="off"></label>' +
     '<label>Calendar write link (Apps Script web app URL, optional)<input id="c_wu" value="' + esc(c.writeUrl) + '" autocomplete="off"></label>' +
     '<label>Calendar write password<input id="c_ws" type="password" value="' + esc(c.writeSecret) + '" autocomplete="off"></label>' +
-    '<button class="btn primary" data-act="saveCfg">Save connections and reload</button> <button class="btn" data-act="setupLink">Copy setup link for a phone or another device</button><input id="c_link" readonly style="display:none;margin-top:8px" aria-label="Setup link">' +
-    '<p class="note">Tip: you can paste these four values into the CONFIG lines near the top of the file so everyone gets them automatically.</p></fieldset>';
+    '<button class="btn primary" data-act="saveCfg">Save connections and reload</button> <button class="btn" data-act="setupLink">Copy setup link for a phone or another device</button> <button class="btn" data-act="shareCopy">Download ready to share copy</button><input id="c_link" readonly style="display:none;margin-top:8px" aria-label="Setup link">' +
+    '<p class="note">To share the app so it works the moment someone opens the link: tap Save connections, then Download ready to share copy, and upload that file to GitHub in place of the old one. Anyone who has the link can then use the app without any setup (only editors with a PIN can make changes in the app).</p></fieldset>';
   if (ed) {
     h += '<fieldset><legend>Spaces</legend><div id="splist"></div><button class="btn small" data-act="spAdd">Add a space</button> <button class="btn primary small" data-act="spSave">Save spaces</button>' +
       '<p class="note">Keywords help the app match calendar events to a space. If an event title, location or description contains a keyword, that space is filled in for you. Put a space under a parent (such as the Family Life Center) so booking the whole building also blocks everything inside it.</p></fieldset>' +
@@ -1002,6 +1003,23 @@ const ACT = {
     const link = location.href.split('#')[0] + '#setup=' + encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify(c)))));
     const box = $('c_link'); box.style.display = 'block'; box.value = link; box.focus(); box.select();
     try { navigator.clipboard.writeText(link).then(() => toast('Setup link copied'), () => toast('Select the link and copy it')); } catch (e) { toast('Select the link and copy it'); }
+  },
+  shareCopy: async () => {
+    const c = cfg();
+    if (!c.binId || !c.masterKey) { toast('Save your connections first'); return; }
+    try {
+      const r = await fetch(location.href.split('#')[0], { cache: 'no-store' });
+      if (!r.ok) throw new Error('Could not read the page');
+      let src = await r.text();
+      const line = 'const CONFIG = ' + JSON.stringify({ binId: c.binId, masterKey: c.masterKey, calendarId: c.calendarId, calApiKey: c.calApiKey, writeUrl: c.writeUrl, writeSecret: c.writeSecret }) + ';';
+      if (!/^const CONFIG = \{.*\};$/m.test(src)) throw new Error('Setup line not found');
+      src = src.replace(/^const CONFIG = \{.*\};$/m, () => line);
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([src], { type: 'text/html' }));
+      a.download = 'facility-rentals.html';
+      document.body.appendChild(a); a.click(); a.remove();
+      toast('Downloaded. Upload it to GitHub in place of the old file.');
+    } catch (e) { toast('Open the app from your github.io link to use this button (' + e.message + ')'); }
   },
   saveCfg: () => {
     const o = { binId: $('c_bin').value.trim(), masterKey: $('c_key').value.trim(), calendarId: $('c_cal').value.trim(), calApiKey: $('c_gk').value.trim(), writeUrl: $('c_wu').value.trim(), writeSecret: $('c_ws').value.trim() };
