@@ -1,4 +1,5 @@
 <!-- CHANGELOG
+v3.4.1 - The About screen now shows the version number in small print.
 v3.4.0 - Members who sign in with the Member PIN now see only Songs, Plan and More. The Attendance and Reports tabs are hidden for them; the Director and Assistant see everything as before.
 v3.3.1 - Help pop-ups mention how to share lyrics.
 v3.3.0 - Shared lyrics: the Director taps Save lyrics file (Backup and export) and uploads choir-lyrics.json to GitHub next to the app; every member then sees those lyrics, with no JSONBin requests used. Lyrics saved on a device still win over the shared file. Removed the automatic check when you return to the app (it now loads on open, after your own changes, and when you tap Refresh).
@@ -1397,7 +1398,7 @@ function vInstall(){
   '<div class="card"><h4>Works without signal</h4><p class="muted">'+sw+' Marks you make without signal are kept on the phone and shared the next time you are online.</p></div>';
 }
 function vAbout(){
-  return BACK+'<div class="card"><h3>About Choir Book</h3><p class="muted">Choir Book is a tool for the Adult Choir and Ensemble at Mt. Zion Baptist Church. It keeps attendance, the song list, and each Sunday\'s order of service.</p><p class="fine">Conceived and created by Henry Gilmore III</p></div>'+
+  return BACK+'<div class="card"><h3>About Choir Book</h3><p class="muted">Choir Book is a tool for the Adult Choir and Ensemble at Mt. Zion Baptist Church. It keeps attendance, the song list, and each Sunday\'s order of service.</p><p class="fine">Conceived and created by Henry Gilmore III<br>Version 3.4.1</p></div>'+
   '<div class="card report"><h3>Privacy</h3><h4>What it keeps</h4><p class="muted">Member names, optional phone numbers and email addresses, attendance marks, the song list and Sunday plans, and the sign-in settings (PINs are kept scrambled, never as plain numbers).</p>'+
   '<h4>Where it is kept</h4><p class="muted">On the phone or computer you are using. If the church turns on the shared cloud copy, the same information is also stored in the church\'s own JSONBin account so the others can see it. There is no other server, no advertising, no tracking and no outside analytics.</p>'+
   '<h4>Who can see it</h4><p class="muted">People who have the page and a PIN. Phone numbers and email addresses are shown only to the Director and Assistants. Please get each member\'s permission before adding a phone number or email.</p>'+
