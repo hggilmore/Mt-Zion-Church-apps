@@ -1,4 +1,5 @@
 <!-- CHANGELOG
+v3.4.0 - Members who sign in with the Member PIN now see only Songs, Plan and More. The Attendance and Reports tabs are hidden for them; the Director and Assistant see everything as before.
 v3.3.1 - Help pop-ups mention how to share lyrics.
 v3.3.0 - Shared lyrics: the Director taps Save lyrics file (Backup and export) and uploads choir-lyrics.json to GitHub next to the app; every member then sees those lyrics, with no JSONBin requests used. Lyrics saved on a device still win over the shared file. Removed the automatic check when you return to the app (it now loads on open, after your own changes, and when you tap Refresh).
 v3.2.0 - Help button at the top of every screen. It opens a short pop-up with the steps for the screen you are on, so you never leave your place. The pop-up also has a button that opens the full manual (choir-book-manual.html, uploaded next to the app) in a separate tab.
@@ -596,6 +597,8 @@ function render(){
   const sy=window.scrollY;
   updRefresh();
   if(!role)return;
+  if((ui.tab==='att'||ui.tab==='rep')&&!can('att'))ui.tab='songs';
+  document.querySelectorAll('nav button[data-tab="att"],nav button[data-tab="rep"]').forEach(b=>{b.style.display=can('att')?'':'none';});
   if(ui.tab==='msg'&&!can('msg'))ui.tab='more';
   if((ui.tab==='access'||ui.tab==='data')&&!can('admin'))ui.tab='more';
   const VIEWS={songs:vSongs,att:vAtt,plan:vPlan,rep:vRep,more:vMore,mem:vMem,msg:vMsg,access:vAccess,cloud:vCloud,data:vData,install:vInstall,about:vAbout};
