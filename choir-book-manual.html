@@ -1,4 +1,5 @@
 <!-- CHANGELOG
+v1.2.0 - Sharing lyrics with everyone (choir-lyrics.json), updated how often the app refreshes, and a lyrics troubleshooting row.
 v1.1.0 - Added a Quick Start Guide at the front: five steps for choir members and a first day checklist for the Director and Assistant.
 v1.0.1 - Added the small credit line, Conceived and created by Henry Gilmore III, in the footer.
 v1.0.0 - First manual for Choir Book v3.1.0: what the app is, how to install it, the shared cloud copy, every tab and screen, step by step tasks, and troubleshooting.
@@ -152,7 +153,7 @@ footer{text-align:center;color:#777;font-size:14px;padding:0 16px 40px}
 </ol>
 <div class="tip"><b>Send the invitation only to people you trust.</b> The link carries the key.</div>
 <h3>How often it saves and refreshes</h3>
-<p>The app loads the cloud copy when it opens and when you return to it after a few minutes away. After you make a change it saves to the cloud about 15 seconds later. Tap <b>Sync now</b> any time you want it done right away. The free JSONBin plan allows a limited number of requests in total, so do not tap Sync repeatedly.</p>
+<p>The app loads the cloud copy when it opens. After you make a change it saves to the cloud about 15 seconds later. It does not refresh by itself while it is open, so tap <b>Refresh</b> (top right, next to Help) to get the newest plans. Tap <b>Sync now</b> on the cloud screen to save right away. The free JSONBin plan allows a limited number of requests in total, so do not tap Sync repeatedly.</p>
 
 <h2 class="sec" id="songs">5. Songs tab</h2>
 <p>This is the choir library. Every song lives in one of three lists, and you can switch between them at the top.</p>
@@ -183,7 +184,7 @@ footer{text-align:center;color:#777;font-size:14px;padding:0 16px 40px}
 <ul>
 <li><b>Add songs</b> (on each heading): type or paste titles, one per line.</li>
 <li><b>Import song list</b> (Director): paste a whole list with section lines such as == HYMNS ==.</li>
-<li><b>Import lyrics</b>: pick PowerPoint files (.pptx or the older .ppt). The file name should match the song title. The words come in with the same line breaks, including the title and writer on the first slide, with no slide numbers. Lyrics stay on the device you imported them on.</li>
+<li><b>Import lyrics</b>: pick PowerPoint files (.pptx or the older .ppt). The file name should match the song title. The words come in with the same line breaks, including the title and writer on the first slide, with no slide numbers. Lyrics stay on the device you imported them on until the Director shares them (see Backup and export in section 9).</li>
 </ul>
 <div class="tip"><b>Pasting lyrics.</b> Open a song's Lyrics, paste, and tap Save. Line breaks and blank lines are kept exactly as you paste them.</div>
 
@@ -253,6 +254,7 @@ footer{text-align:center;color:#777;font-size:14px;padding:0 16px 40px}
 <ul>
 <li><b>Save backup file:</b> a complete copy of everything. Do this before any big change.</li>
 <li><b>Restore from file:</b> puts a backup back.</li>
+<li><b>Save lyrics file:</b> makes <b>choir-lyrics.json</b>. Upload it to GitHub in the same folder as choir-book.html, and everyone sees those lyrics in the app. Repeat whenever lyrics change.</li>
 <li><b>Spreadsheets:</b> members and contacts, all attendance, and songs, ready for Excel, Numbers or Google Sheets.</li>
 <li><b>Reset and erase:</b> removes all songs or erases this device. Back up first.</li>
 </ul>
@@ -305,6 +307,7 @@ footer{text-align:center;color:#777;font-size:14px;padding:0 16px 40px}
 <tr><td>Cannot change anything</td><td>You are signed in as Member (view only). Ask the Director for the Assistant PIN if you need to edit.</td></tr>
 <tr><td>"Set the Director PIN first" on another phone</td><td>That phone does not have the sign-in settings yet. On the Director's phone tap Sync now, then on the other phone open the invitation link again and tap Sync now.</td></tr>
 <tr><td>Lyrics did not appear after import</td><td>The file name did not match a song. Read the result window; use Add as new songs, or rename the file to match the song title. Lyrics are saved on the device where you imported them.</td></tr>
+<tr><td>Members do not see lyrics</td><td>Lyrics are private to a device until the Director taps Save lyrics file (More, Backup and export) and uploads choir-lyrics.json to GitHub next to the app. Then tap Refresh.</td></tr>
 <tr><td>A song or member shows twice</td><td>Open the extra one and delete it (Director), or mark a member Inactive.</td></tr>
 <tr><td>Two phones show different things</td><td>Tap Sync now on both. The app merges changes from several people at once.</td></tr>
 <tr><td>Data seems missing on the home screen icon</td><td>You were using Safari before. The icon and Safari keep separate copies. Connect the cloud copy, or use only one.</td></tr>

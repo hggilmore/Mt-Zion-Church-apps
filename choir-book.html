@@ -1,4 +1,6 @@
 <!-- CHANGELOG
+v3.3.1 - Help pop-ups mention how to share lyrics.
+v3.3.0 - Shared lyrics: the Director taps Save lyrics file (Backup and export) and uploads choir-lyrics.json to GitHub next to the app; every member then sees those lyrics, with no JSONBin requests used. Lyrics saved on a device still win over the shared file. Removed the automatic check when you return to the app (it now loads on open, after your own changes, and when you tap Refresh).
 v3.2.0 - Help button at the top of every screen. It opens a short pop-up with the steps for the screen you are on, so you never leave your place. The pop-up also has a button that opens the full manual (choir-book-manual.html, uploaded next to the app) in a separate tab.
 v3.1.1 - Added a small credit line, Conceived and created by Henry Gilmore III, on the About screen and at the bottom of the More screen.
 v3.1.0 - Import choir members from a CSV file (Members, Import CSV). Reads names, phone, email and, if the file has them, group, section, birthday and anniversary columns. People already listed are matched by name and only get blanks filled in unless you tick the box to replace. A preview shows what will happen before anything is saved.
@@ -302,7 +304,7 @@ const NEED={tog:'check',mark:'att',allp:'att',clearday:'att',cpush:'check',
   addsongs:'songs',savesongs:'songs',savesong:'songs',movesong:'songs',lysave:'songs',
   importsongs:'admin',runimport:'admin',clearsongs:'admin',delsong:'admin',
   addmembers:'roster',memcsvpick:'roster',memcsvgo:'roster',savemembers:'roster',savemem:'roster',delmem:'admin',
-  backup:'admin',restorepick:'admin',cnew:'admin',cpull:'admin',csvmembers:'admin',csvatt:'admin',csvsongs:'admin',
+  backup:'admin',restorepick:'admin',cnew:'admin',cpull:'admin',csvmembers:'admin',csvatt:'admin',csvsongs:'admin',lyrfile:'admin',
   erasedev:'admin',invite:'admin',setpin:'admin',savepin:'admin',rmpin:'admin',pinsoff:'admin',msgcopy:'msg',msgflag:'msg'};
 const NEEDCHG={memcsv:'roster',plgrp:'plan',grp:'att',note:'att',theme:'plan',restore:'admin',lyfiles:'songs',msg:'msg',msgset:'msg'};
 const KEEPSHOWN={tog:1,mark:1};
@@ -636,7 +638,7 @@ function vSongs(){
       const hs=hist[s.id]||[],last=hs[hs.length-1];
       const det=sdet(s),meta=(hs.length||det)?'<small>'+(hs.length?'Sung '+hs.length+(hs.length===1?' time':' times')+', last '+fmt(last,{year:last.slice(0,4)!==String(ui.y)}):'')+(hs.length&&det?'. ':'')+esc(det)+'</small>':'';
       const off=!ui.onlyMonth&&stOf(s)!==ui.stf;
-      h+='<div class="srow" data-off="'+(off?1:0)+'" style="'+cols+(off?';display:none':'')+'" data-title="'+esc(s.title.toLowerCase())+'"><div class="stitle" data-act="editsong" data-id="'+s.id+'">'+esc(s.title)+'<span class="sttag">'+esc(stName(stOf(s)))+'</span>'+meta+'<div class="lyrow"><button class="lybtn'+(LY[s.id]?' has':'')+'" data-act="lyrics" data-id="'+s.id+'">Lyrics</button>'+(safeUrl(s.yt)?'<button class="lybtn yt" data-act="ytopen" data-id="'+s.id+'">YouTube</button>':'')+'</div></div>'+
+      h+='<div class="srow" data-off="'+(off?1:0)+'" style="'+cols+(off?';display:none':'')+'" data-title="'+esc(s.title.toLowerCase())+'"><div class="stitle" data-act="editsong" data-id="'+s.id+'">'+esc(s.title)+'<span class="sttag">'+esc(stName(stOf(s)))+'</span>'+meta+'<div class="lyrow"><button class="lybtn'+(getLy(s)?' has':'')+'" data-act="lyrics" data-id="'+s.id+'">Lyrics</button>'+(safeUrl(s.yt)?'<button class="lybtn yt" data-act="ytopen" data-id="'+s.id+'">YouTube</button>':'')+'</div></div>'+
         suns.map(k=>{const r=S.days[k];const on=r&&r.songs&&r.songs.indexOf(s.id)>=0;return '<button class="box'+(on?' on':'')+'" data-act="tog" data-s="'+s.id+'" data-k="'+k+'" aria-pressed="'+(on?'true':'false')+'" aria-label="'+esc(s.title)+', '+fmt(k)+'"></button>';}).join('')+'</div>';
     });
     h+='</div></section>';
@@ -644,10 +646,24 @@ function vSongs(){
   return h;
 }
 const LYK='mzChoirLyrics_v1';let LY={};try{LY=JSON.parse(localStorage.getItem(LYK)||'{}')||{};}catch(e){LY={};}
+let LYS={};
+const getLy=s=>(s&&(LY[s.id]||(LYS[normT(s.title)]||{}).x))||'';
+async function loadShared(){
+  try{if(!/^https?:$/.test(location.protocol))return;
+    const r=await fetch('choir-lyrics.json?v='+Date.now(),{cache:'no-store'});if(!r.ok)return;
+    const j=await r.json(),o={};Object.keys((j&&j.lyrics)||{}).forEach(k=>{const e=j.lyrics[k];if(e&&typeof e.x==='string')o[k]=e;});
+    LYS=o;render();}catch(e){}
+}
+function lyricsFileText(){
+  const out={};
+  Object.keys(LYS).forEach(k=>{out[k]=LYS[k];});
+  S.songs.forEach(s=>{if(LY[s.id])out[normT(s.title)]={t:s.title,x:LY[s.id]};});
+  return JSON.stringify({v:1,saved:new Date().toISOString(),lyrics:out});
+}
 function saveLy(){try{localStorage.setItem(LYK,JSON.stringify(LY));}catch(e){toast('Could not save lyrics on this device.');}}
 function lyricsModal(id){
   const s=S.songs.find(x=>x.id===id);if(!s)return;const ed=can('songs');
-  openModal('<h3>'+esc(s.title)+'</h3><p class="muted">'+(ed?'Paste the lyrics here, then tap Save. Tap Copy to copy them.':'Tap Copy to copy the lyrics.')+(LY[id]?'':' No lyrics saved on this device yet.')+'</p><textarea id="m_ly" rows="14"'+(ed?'':' readonly')+' placeholder="Lyrics">'+esc(LY[id]||'')+'</textarea><div class="btns"><button class="btn alt" data-act="mclose">Close</button>'+(ed?'<button class="btn alt" data-act="lysave" data-id="'+id+'">Save</button>':'')+'<button class="btn" data-act="lycopy">Copy lyrics</button></div>');
+  openModal('<h3>'+esc(s.title)+'</h3><p class="muted">'+(ed?'Paste the lyrics here, then tap Save. Tap Copy to copy them.':'Tap Copy to copy the lyrics.')+(getLy(s)?'':' No lyrics saved yet.')+'</p><textarea id="m_ly" rows="14"'+(ed?'':' readonly')+' placeholder="Lyrics">'+esc(getLy(s))+'</textarea><div class="btns"><button class="btn alt" data-act="mclose">Close</button>'+(ed?'<button class="btn alt" data-act="lysave" data-id="'+id+'">Save</button>':'')+'<button class="btn" data-act="lycopy">Copy lyrics</button></div>');
 }
 const MDN=['January','February','March','April','May','June','July','August','September','October','November','December'];
 function mdSelect(im,id,m,d,dis){
@@ -900,7 +916,7 @@ function parseMemberLine(x){
 function helpFor(t){
   const ed=can('plan'),adm=can('admin');
   const H={
-   songs:['Songs',['Tap Current Repertoire, On the Docket or Back Catalog at the top to switch lists.','Use the group buttons and the search box to find a song.','Tap Lyrics to read or copy the words. Tap YouTube to hear the song.','Tap a song title to see its details'+(can('songs')?', change them, or move it to another list.':'.'),'The boxes on the right are the Sundays of the month. '+(can('check')?'Tap a box to mark the song as sung that Sunday.':'A filled box means it was sung that Sunday.'),can('songs')?'Add songs with the Add songs button on each heading. Import lyrics reads PowerPoint files (.pptx or .ppt).':'']],
+   songs:['Songs',['Tap Current Repertoire, On the Docket or Back Catalog at the top to switch lists.','Use the group buttons and the search box to find a song.','Tap Lyrics to read or copy the words. Tap YouTube to hear the song.','Tap a song title to see its details'+(can('songs')?', change them, or move it to another list.':'.'),'The boxes on the right are the Sundays of the month. '+(can('check')?'Tap a box to mark the song as sung that Sunday.':'A filled box means it was sung that Sunday.'),can('songs')?'Add songs with the Add songs button on each heading. Import lyrics reads PowerPoint files (.pptx or .ppt). To share them with everyone, see Backup and export.':'']],
    att:['Attendance',can('att')?['Use the arrows to pick the month, then tap a date.','Choose which group sang or rehearsed.','Tap Present, Absent or Excused for each person. Tap again to clear.','Mark all unmarked Present saves time; then fix the exceptions.','Add a note if you like, such as Anniversary Sunday.']:['You can look at attendance here, but only the Director and Assistant can change it.']],
    plan:['Songs for each Sunday',ui.pmode==='edit'?['Choose which group sings that Sunday.','Add hymn picks the hymn. Add selection picks each of the two or three selections.','Use the arrows to set the order, the note button to add a note, and the X to remove a song.','Tap Back to coming up when you are done.']:(ui.pmode==='arch'?['Past Sundays fills itself. After a Sunday has passed, its songs move here with the group that sang.','Use the group buttons to see one group.']:['Coming up shows the next Sundays with the group, the hymn and the selections.','Tap Show more Sundays to look further ahead.',ed?'Tap Plan beside any Sunday, even months away, to choose the group, hymn and selections.':'Only the Director and Assistant can plan Sundays.','Copy the list or Text the list sends the schedule to the choir.','Past Sundays holds the archive.'])],
    rep:['Reports',['Pick a report at the top, then set the choices that appear.','Tap Print or save as PDF, Share as text, or Download spreadsheet.','Use the month arrows for reports that cover a month.']],
@@ -909,7 +925,7 @@ function helpFor(t){
    msg:['Messages',['Choose who to write to, then the kind of message.','Change the words if you like. {name} becomes each person\'s first name.','Tap Text or Email beside a name. Your own Messages or Mail app opens, and you tap Send.']],
    access:['Sign-in and roles',['Set the Director PIN first to turn on sign-in.','Then set the Assistant PIN and the Member PIN. A PIN is 4 to 8 digits.','Director can change everything, Assistant can take attendance and plan, Member can only look.']],
    cloud:['Shared cloud copy',['Paste the Bin ID and key from JSONBin, or tap Create new bin.','Tick Save to the cloud automatically, then tap Sync now.',adm?'Copy invitation link, then text it to the choir so they connect by themselves.':'Ask the Director for the invitation link if you are not connected.','Use your github.io address, not a preview window.']],
-   data:['Backup and export',['Save backup file keeps a complete copy of everything. Do this before big changes.','Restore from file puts a backup back.','The spreadsheet buttons export members, attendance and songs.']],
+   data:['Backup and export',['Save backup file keeps a complete copy of everything. Do this before big changes.','Restore from file puts a backup back.','The spreadsheet buttons export members, attendance and songs.','Save lyrics file makes choir-lyrics.json. Upload it to GitHub next to the app so everyone sees the lyrics.']],
    install:['Install',['iPhone: open the link in Safari, tap Share, then Add to Home Screen, then Add.','Android: open it in Chrome, tap the three dots, then Add to Home screen.','Use either Safari or the home screen icon, not both, unless the cloud copy is connected.']],
    about:['About',['This screen explains what the app keeps and who can see it.']]
   };
@@ -1238,7 +1254,7 @@ function buildBday(){
 }
 function buildLyr(){
   let h=repHead('Lyrics needed','Current Repertoire and On the Docket songs with no lyrics saved on this device');
-  const L=S.songs.filter(s=>stOf(s)!=='out'&&!LY[s.id]).sort((a,b)=>stOf(a)===stOf(b)?byTitle(a,b):(stOf(a)==='cur'?-1:1));
+  const L=S.songs.filter(s=>stOf(s)!=='out'&&!getLy(s)).sort((a,b)=>stOf(a)===stOf(b)?byTitle(a,b):(stOf(a)==='cur'?-1:1));
   if(!L.length)return h+'<p class="muted">Every current and docket song has lyrics saved.</p>';
   return h+'<div class="tablewrap"><table class="ctr"><tr><th>Song</th><th>List</th><th>Type</th></tr>'+L.map(s=>'<tr><td>'+esc(s.title)+'</td><td>'+esc(stName(stOf(s)))+'</td><td>'+esc(CAT1[s.cat])+'</td></tr>').join('')+'</table></div><p class="muted">'+L.length+' songs. Lyrics are kept on each device, so this list shows what is missing on this one.</p>';
 }
@@ -1369,7 +1385,7 @@ function vCloud(){
 }
 function vData(){
   return BACK+'<div class="card"><h3>Backup</h3><p class="muted">Save a copy of everything, or restore from a copy. Restoring puts the backup\'s members, songs and marks back; anything added later may remain.</p><div class="btns"><button class="btn" data-act="backup">Save backup file</button><button class="btn alt" data-act="restorepick">Restore from file</button></div><input type="file" id="restoreFile" class="hide" accept=".json,application/json" data-chg="restore"></div>'+
-  '<div class="card"><h3>Spreadsheets</h3><p class="muted">These open in Excel, Numbers and Google Sheets. Reports have their own spreadsheet button on the Reports tab.</p><div class="btns"><button class="btn alt" data-act="csvmembers">Members and contacts</button><button class="btn alt" data-act="csvatt">All attendance</button><button class="btn alt" data-act="csvsongs">Songs and details</button></div></div>'+
+  '<div class="card"><h3>Spreadsheets</h3><p class="muted">These open in Excel, Numbers and Google Sheets. Reports have their own spreadsheet button on the Reports tab.</p><div class="btns"><button class="btn alt" data-act="csvmembers">Members and contacts</button><button class="btn alt" data-act="csvatt">All attendance</button><button class="btn alt" data-act="csvsongs">Songs and details</button></div></div><div class="card"><h3>Share lyrics with the choir</h3><p class="muted">Tap Save lyrics file, then upload the file choir-lyrics.json to GitHub in the same folder as choir-book.html. Everyone then sees these lyrics in the app. Do this again whenever you add or change lyrics.</p><div class="btns"><button class="btn" data-act="lyrfile">Save lyrics file</button></div></div>'+
   '<div class="card"><h3>Reset and erase</h3><p class="muted">Save a backup first if you are unsure.</p><div class="btns"><button class="btn dng" data-act="clearsongs">Remove all songs</button><button class="btn dng" data-act="erasedev">Erase this device</button></div></div>';
 }
 function vInstall(){
@@ -1608,7 +1624,7 @@ document.addEventListener('click',e=>{
     case 'lygo':{LYOPT={skip:false,over:document.getElementById('ly_over').checked};document.getElementById('lyFile').click();break;}
     case 'lyadd':{let n=0;LYMISS.forEach(x=>{const id=uid();putSong({id:id,title:x.title,cat:'choir',st:'out',g:'b'});LY[id]=x.text;n++;});LYMISS=[];saveLy();persist();closeModal();render();toast('Added '+n+' songs to Back Catalog with their lyrics.');break;}
     case 'ytopen':{const s=S.songs.find(x=>x.id===D.id),u=s&&safeUrl(s.yt);if(u)window.open(u,'_blank','noopener');break;}
-    case 'lysave':{const v=document.getElementById('m_ly').value;if(v.trim())LY[D.id]=v;else delete LY[D.id];saveLy();closeModal();render();toast('Lyrics saved on this device.');break;}
+    case 'lysave':{const v=document.getElementById('m_ly').value;if(v.trim())LY[D.id]=v;else delete LY[D.id];saveLy();closeModal();render();toast('Lyrics saved on this device. To share them with everyone, use Save lyrics file under Backup and export.');break;}
     case 'lycopy':{const ta=document.getElementById('m_ly');if(!ta||!ta.value.trim()){toast('No lyrics to copy yet.');break;}const done=()=>toast('Lyrics copied.');if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ta.value).then(done,()=>{ta.select();toast('Press and hold, then tap Copy.');});}else{ta.select();try{document.execCommand('copy');done();}catch(e){toast('Press and hold, then tap Copy.');}}break;}
     case 'movesong':{const s=S.songs.find(x=>x.id===D.id);if(!s)break;if(stOf(s)!==D.v){putSong(Object.assign({},s,{st:D.v}));persist();}closeModal();render();toast('Moved to '+stName(D.v)+'.');break;}
     case 'stf':ui.stf=D.v;render();break;
@@ -1692,13 +1708,14 @@ document.addEventListener('click',e=>{
     case 'csv':saveFile('choir-'+ui.rep.type+'-'+todayKey()+'.csv',csvText(reportRows()),'text/csv');break;
     case 'csvmembers':saveFile('choir-members-'+todayKey()+'.csv',csvText(csvMembers()),'text/csv');break;
     case 'csvatt':saveFile('choir-attendance-'+todayKey()+'.csv',csvText(csvAtt()),'text/csv');break;
+    case 'lyrfile':saveFile('choir-lyrics.json',lyricsFileText(),'application/json');break;
     case 'csvsongs':saveFile('choir-songs-'+todayKey()+'.csv',csvText(csvSongs()),'text/csv');break;
     case 'backup':backupNow();break;
     case 'restorepick':document.getElementById('restoreFile').click();break;
     case 'erasedev':confirmBox('Erase everything stored on this device, including the cloud settings? The shared cloud copy is not touched.','Erase',()=>{try{localStorage.removeItem(KEY);localStorage.removeItem(CKEY);localStorage.removeItem(SKEY);}catch(e){}location.reload();});break;
     case 'invite':{const u=inviteLink();if(navigator.share){navigator.share({title:'Choir Book',url:u}).catch(()=>{});}else if(navigator.clipboard){navigator.clipboard.writeText(u).then(()=>toast('Invitation link copied.'));}else toast('Copy is not available here.');break;}
     case 'sync':cloudSync('manual');break;
-    case 'refresh':cloudSync('refresh');break;
+    case 'refresh':cloudSync('refresh');loadShared();break;
     case 'cnew':cloudNew();break;
     case 'cpull':cloudReplace();break;
     case 'setpin':
@@ -1771,8 +1788,8 @@ setSync(S.updated?'Saved on this device':'');
 ensureAuth();
 render();
 try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});}catch(e){}
+loadShared();
 if(cloudOn())cloudSync('auto');
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&cloudOn()&&Date.now()-lastPull>300000)cloudSync('auto');});
 window.addEventListener('online',()=>{if(cloudOn()&&C.dirty)cloudSync('push');});
 })();
 </script>
