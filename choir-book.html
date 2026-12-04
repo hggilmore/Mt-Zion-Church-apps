@@ -1,4 +1,7 @@
 <!-- CHANGELOG
+v3.2.0 - Help button at the top of every screen. It opens a short pop-up with the steps for the screen you are on, so you never leave your place. The pop-up also has a button that opens the full manual (choir-book-manual.html, uploaded next to the app) in a separate tab.
+v3.1.1 - Added a small credit line, Conceived and created by Henry Gilmore III, on the About screen and at the bottom of the More screen.
+v3.1.0 - Import choir members from a CSV file (Members, Import CSV). Reads names, phone, email and, if the file has them, group, section, birthday and anniversary columns. People already listed are matched by name and only get blanks filled in unless you tick the box to replace. A preview shows what will happen before anything is saved.
 v3.0.3 - Lyrics import matches more loosely: a file named Awesome God He is the Prince of Peace now finds the song Awesome God. The result window lists which file went to which song, and files with no song are clearly listed with an Add as new songs button.
 v3.0.2 - Lyrics import no longer has the title tick box. The first slide, with the title and writer, is always kept.
 v3.0.1 - Fixed: the PowerPoint lyrics import was accidentally left out of v3.0.0 and is back. Lyrics import now also reads older .ppt files as well as .pptx. Imported lyrics keep their line breaks and blank lines between lines, with no slide or page numbers. Both groups is now called Adult/Ensemble.
@@ -52,6 +55,7 @@ header h1{font-family:var(--serif);font-size:21px;line-height:1.15;margin:0;font
 #sync{font-size:12px;color:var(--lav);margin-top:2px;min-height:15px}
 .hdrbtn{background:transparent;color:#fff;border:1.5px solid var(--lav);border-radius:9px;padding:6px 12px;font-size:13px;font-weight:600;flex:none}
 .hdrbtn.hide{display:none}
+.hbtns{display:flex;gap:8px;flex:none}
 main{max-width:760px;margin:0 auto;padding:0 12px 12px}
 #monthbar{position:sticky;top:0;z-index:15;background:var(--bg);margin:0 -12px;padding:0 12px}
 #monthbar:empty{display:none}
@@ -141,6 +145,9 @@ nav button.on .ic{background:var(--lav)}
 .seg .sA.on{background:var(--copper);border-color:var(--copper);color:#fff}
 .seg .sE.on{background:var(--gray);border-color:var(--gray);color:#fff}
 .lylist{max-height:160px;overflow:auto;font-size:14px;padding:8px;border:1px solid var(--line);border-radius:8px;margin:4px 0}
+.fine{font-size:11px;color:var(--mute);margin:10px 0 0}
+.fine.ctr{text-align:center;margin:14px 0 24px}
+@media print{.fine.ctr{display:none}}
 .sunhead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .sunrow{display:grid;grid-template-columns:58px 1fr;gap:8px;padding:8px 0;border-top:1px solid var(--line)}
 .sunlab{font-size:12px;font-weight:700;color:var(--copper);padding-top:3px}
@@ -233,7 +240,7 @@ tr{page-break-inside:avoid}
 </style>
 </head>
 <body>
-<header><div class="brand"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="#0086FF" stroke-width="2"/><ellipse cx="12.2" cy="21.5" rx="3" ry="2.3" fill="#E9BFF5"/><path d="M15 21.3V9.5l6.5 2.4v4.2" fill="none" stroke="#E9BFF5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h1>Mt. Zion Choir Book</h1><div id="sync"></div></div></div><button id="refreshBtn" class="hdrbtn hide" data-act="refresh">Refresh</button></header>
+<header><div class="brand"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="#0086FF" stroke-width="2"/><ellipse cx="12.2" cy="21.5" rx="3" ry="2.3" fill="#E9BFF5"/><path d="M15 21.3V9.5l6.5 2.4v4.2" fill="none" stroke="#E9BFF5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h1>Mt. Zion Choir Book</h1><div id="sync"></div></div></div><div class="hbtns"><button class="hdrbtn" data-act="help" aria-label="Help for this screen">Help</button><button id="refreshBtn" class="hdrbtn hide" data-act="refresh">Refresh</button></div></header>
 <main><div id="monthbar"></div><div id="view"></div></main>
 <nav aria-label="Main">
 <button data-act="tab" data-tab="songs"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></span><span>Songs</span></button>
@@ -294,10 +301,10 @@ const NEED={tog:'check',mark:'att',allp:'att',clearday:'att',cpush:'check',
   pmove:'plan',pedit:'plan',paddh:'plan',padds:'plan',prem:'plan',padd:'plan',pnote:'plan',pnotesave:'plan',pickadd:'plan',
   addsongs:'songs',savesongs:'songs',savesong:'songs',movesong:'songs',lysave:'songs',
   importsongs:'admin',runimport:'admin',clearsongs:'admin',delsong:'admin',
-  addmembers:'roster',savemembers:'roster',savemem:'roster',delmem:'admin',
+  addmembers:'roster',memcsvpick:'roster',memcsvgo:'roster',savemembers:'roster',savemem:'roster',delmem:'admin',
   backup:'admin',restorepick:'admin',cnew:'admin',cpull:'admin',csvmembers:'admin',csvatt:'admin',csvsongs:'admin',
   erasedev:'admin',invite:'admin',setpin:'admin',savepin:'admin',rmpin:'admin',pinsoff:'admin',msgcopy:'msg',msgflag:'msg'};
-const NEEDCHG={plgrp:'plan',grp:'att',note:'att',theme:'plan',restore:'admin',lyfiles:'songs',msg:'msg',msgset:'msg'};
+const NEEDCHG={memcsv:'roster',plgrp:'plan',grp:'att',note:'att',theme:'plan',restore:'admin',lyfiles:'songs',msg:'msg',msgset:'msg'};
 const KEEPSHOWN={tog:1,mark:1};
 function importList(text){
   let cur=null,add=0,moved=0,same=0,removed=0;
@@ -862,7 +869,7 @@ function editSongModal(id){
 function vMem(){
   const act=S.members.filter(m=>m.active!==false);
   const a=act.filter(m=>inG(m,'adult')).length,e=act.filter(m=>inG(m,'ensemble')).length,w=act.filter(m=>inG(m,'womens')).length,mn=act.filter(m=>inG(m,'mens')).length;
-  let h=BACK+'<div class="card"><div class="row"><div><b>'+act.length+'</b> active members<div class="muted">Adult Choir '+a+', Ensemble '+e+(w?', Women\'s Choir '+w:'')+(mn?', Men\'s Choir '+mn:'')+'</div></div><button class="btn" data-act="addmembers">Add members</button></div></div><div class="card">';
+  let h=BACK+'<div class="card"><div class="row"><div><b>'+act.length+'</b> active members<div class="muted">Adult Choir '+a+', Ensemble '+e+(w?', Women\'s Choir '+w:'')+(mn?', Men\'s Choir '+mn:'')+'</div></div><button class="btn" data-act="addmembers">Add members</button></div>'+(can('roster')?'<div class="btns"><button class="btn alt" data-act="memcsvpick">Import CSV file</button></div><input type="file" id="memCsv" class="hide" accept=".csv,.txt,text/csv,text/plain" data-chg="memcsv">':'')+'</div><div class="card">';
   if(!S.members.length)h+='<p class="muted">No members yet. Tap Add members and type or paste names, one per line.</p>';
   const anyVp=S.members.some(m=>m.vp);let lastVp=null;
   S.members.slice().sort(anyVp?bySec:byName).forEach(m=>{
@@ -887,6 +894,110 @@ function parseMemberLine(x){
   const p=x.split(/[,\t;]/).map(t=>t.trim()).filter(Boolean),o={name:p[0]||'',phone:'',email:''};
   p.slice(1).forEach(t=>{if(t.indexOf('@')>0)o.email=t;else if(t.replace(/\D/g,'').length>=7)o.phone=t;});
   return o;
+}
+
+/* ---------- help ---------- */
+function helpFor(t){
+  const ed=can('plan'),adm=can('admin');
+  const H={
+   songs:['Songs',['Tap Current Repertoire, On the Docket or Back Catalog at the top to switch lists.','Use the group buttons and the search box to find a song.','Tap Lyrics to read or copy the words. Tap YouTube to hear the song.','Tap a song title to see its details'+(can('songs')?', change them, or move it to another list.':'.'),'The boxes on the right are the Sundays of the month. '+(can('check')?'Tap a box to mark the song as sung that Sunday.':'A filled box means it was sung that Sunday.'),can('songs')?'Add songs with the Add songs button on each heading. Import lyrics reads PowerPoint files (.pptx or .ppt).':'']],
+   att:['Attendance',can('att')?['Use the arrows to pick the month, then tap a date.','Choose which group sang or rehearsed.','Tap Present, Absent or Excused for each person. Tap again to clear.','Mark all unmarked Present saves time; then fix the exceptions.','Add a note if you like, such as Anniversary Sunday.']:['You can look at attendance here, but only the Director and Assistant can change it.']],
+   plan:['Songs for each Sunday',ui.pmode==='edit'?['Choose which group sings that Sunday.','Add hymn picks the hymn. Add selection picks each of the two or three selections.','Use the arrows to set the order, the note button to add a note, and the X to remove a song.','Tap Back to coming up when you are done.']:(ui.pmode==='arch'?['Past Sundays fills itself. After a Sunday has passed, its songs move here with the group that sang.','Use the group buttons to see one group.']:['Coming up shows the next Sundays with the group, the hymn and the selections.','Tap Show more Sundays to look further ahead.',ed?'Tap Plan beside any Sunday, even months away, to choose the group, hymn and selections.':'Only the Director and Assistant can plan Sundays.','Copy the list or Text the list sends the schedule to the choir.','Past Sundays holds the archive.'])],
+   rep:['Reports',['Pick a report at the top, then set the choices that appear.','Tap Print or save as PDF, Share as text, or Download spreadsheet.','Use the month arrows for reports that cover a month.']],
+   more:['More',['Members, Messages, sign-in, the shared cloud copy, backups and install steps are all here.','Tap any line to open it. Tap the arrow at the top left to come back.']],
+   mem:['Members',can('roster')?['Tap a name to change groups, voice part, phone, email, birthday and anniversary.','Add members types or pastes names, one per line.','Import CSV file brings in a spreadsheet of names, phone numbers and emails. The first row needs headings such as Name, Phone and Email.','Mark someone Inactive instead of deleting them to keep their history.']:['Tap a name to see their groups and voice part.']],
+   msg:['Messages',['Choose who to write to, then the kind of message.','Change the words if you like. {name} becomes each person\'s first name.','Tap Text or Email beside a name. Your own Messages or Mail app opens, and you tap Send.']],
+   access:['Sign-in and roles',['Set the Director PIN first to turn on sign-in.','Then set the Assistant PIN and the Member PIN. A PIN is 4 to 8 digits.','Director can change everything, Assistant can take attendance and plan, Member can only look.']],
+   cloud:['Shared cloud copy',['Paste the Bin ID and key from JSONBin, or tap Create new bin.','Tick Save to the cloud automatically, then tap Sync now.',adm?'Copy invitation link, then text it to the choir so they connect by themselves.':'Ask the Director for the invitation link if you are not connected.','Use your github.io address, not a preview window.']],
+   data:['Backup and export',['Save backup file keeps a complete copy of everything. Do this before big changes.','Restore from file puts a backup back.','The spreadsheet buttons export members, attendance and songs.']],
+   install:['Install',['iPhone: open the link in Safari, tap Share, then Add to Home Screen, then Add.','Android: open it in Chrome, tap the three dots, then Add to Home screen.','Use either Safari or the home screen icon, not both, unless the cloud copy is connected.']],
+   about:['About',['This screen explains what the app keeps and who can see it.']]
+  };
+  return H[t]||H.more;
+}
+function helpModal(){
+  const x=helpFor(ui.tab);
+  openModal('<h3>Help: '+esc(x[0])+'</h3><ol>'+x[1].filter(Boolean).map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol><div class="btns"><button class="btn alt" data-act="mclose">Close</button><button class="btn" data-act="helpman">Open the full manual</button></div>');
+}
+
+/* ---------- member CSV import ---------- */
+let CSVR=[];
+function parseCsv(t){
+  t=String(t).replace(/^\uFEFF/,'');
+  const first=t.split(/\r?\n/)[0]||'',cnt=c=>(first.split(c).length-1),dl=cnt('\t')>cnt(',')&&cnt('\t')>=cnt(';')?'\t':(cnt(';')>cnt(',')?';':',');
+  const rows=[];let r=[],c='',q=false;
+  for(let i=0;i<t.length;i++){const ch=t[i];
+    if(q){if(ch==='"'){if(t[i+1]==='"'){c+='"';i++;}else q=false;}else c+=ch;}
+    else if(ch==='"')q=true;
+    else if(ch===dl){r.push(c);c='';}
+    else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&t[i+1]==='\n')i++;r.push(c);c='';if(r.some(x=>x.trim()))rows.push(r);r=[];}
+    else c+=ch;}
+  r.push(c);if(r.some(x=>x.trim()))rows.push(r);
+  return rows;
+}
+function csvGroups(v){
+  const s=String(v||'').toLowerCase(),o=[];
+  if(/both/.test(s)){o.push('adult','ensemble');}
+  if(/adult/.test(s)&&o.indexOf('adult')<0)o.push('adult');
+  if(/ensemble/.test(s)&&o.indexOf('ensemble')<0)o.push('ensemble');
+  if(/women|ladies/.test(s))o.push('womens');
+  if(/(^|[^a-z])men(\W|$)|male/.test(s.replace(/women/g,'')))o.push('mens');
+  return o;
+}
+function csvSec(v){
+  const s=String(v||'').toLowerCase().trim();if(!s)return '';
+  if(/^bar/.test(s))return 'bt';if(/^s/.test(s))return 's';if(/^a/.test(s))return 'a';if(/^t/.test(s))return 't';if(/^b/.test(s))return 'b';return '';
+}
+function csvMD(v){
+  const s=String(v||'').trim();if(!s)return null;
+  let m=/^(\d{1,2})[\/\-.](\d{1,2})(?:[\/\-.]\d{2,4})?$/.exec(s);if(m&&+m[1]>=1&&+m[1]<=12&&+m[2]>=1&&+m[2]<=31)return [+m[1],+m[2]];
+  m=/^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(s);if(m)return [+m[2],+m[3]];
+  m=/^([A-Za-z]{3,9})\.?\s+(\d{1,2})/.exec(s);if(m){const i=MN.findIndex(x=>x.toLowerCase().slice(0,3)===m[1].toLowerCase().slice(0,3));if(i>=0)return [i+1,+m[2]];}
+  return null;
+}
+function csvPeople(rows){
+  if(!rows.length)return [];
+  const key=x=>String(x).toLowerCase().replace(/[^a-z]/g,'');
+  const hd=rows[0].map(key),has=(...a)=>hd.findIndex(x=>a.indexOf(x)>=0);
+  const iN=has('name','fullname','member','membername','singer'),iF=has('firstname','first','givenname'),iL=has('lastname','last','surname','familyname');
+  const iP=has('phone','mobile','cell','mobilephone','cellphone','phonenumber','primaryphone','mobilenumber'),iE=has('email','emailaddress','primaryemail','mail');
+  const iG=has('group','groups','choir','choirgroup'),iS=has('section','voicepart','part','voice','vocalpart'),iB=has('birthday','birthdate','dob','birth'),iA=has('anniversary','weddinganniversary');
+  const header=iN>=0||iF>=0;
+  const out=[];
+  (header?rows.slice(1):rows).forEach(r=>{
+    const g=i=>i>=0?String(r[i]||'').trim():'';
+    let name,phone='',email='';
+    if(header){
+      name=iN>=0?g(iN):(g(iF)+' '+g(iL)).trim();
+      if(iN>=0&&iF<0&&/^[^,]+,[^,]+$/.test(name)){const p=name.split(',');name=(p[1].trim()+' '+p[0].trim()).trim();}
+      phone=g(iP);email=g(iE);
+    }else{
+      name=String(r[0]||'').trim();
+      r.slice(1).forEach(t=>{t=String(t).trim();if(t.indexOf('@')>0)email=t;else if(t.replace(/\D/g,'').length>=7)phone=t;});
+    }
+    name=name.replace(/\s+/g,' ');if(!name||/^[=+@]/.test(name))return;
+    if(email&&email.indexOf('@')<1)email='';
+    out.push({name:name,phone:phone,email:email,gs:header?csvGroups(g(iG)):[],vp:header?csvSec(g(iS)):'',bd:header?csvMD(g(iB)):null,an:header?csvMD(g(iA)):null,hasG:header&&iG>=0,cols:{p:iP>=0||!header,e:iE>=0||!header}});
+  });
+  return out;
+}
+const nameKey=n=>String(n).toLowerCase().replace(/[^a-z0-9]/g,'');
+function memCsvModal(){
+  const ex=CSVR.filter(o=>S.members.some(m=>nameKey(m.name)===nameKey(o.name))).length,nw=CSVR.length-ex;
+  const needG=CSVR.some(o=>!o.gs.length&&nameKey(o.name)&&!S.members.some(m=>nameKey(m.name)===nameKey(o.name)));
+  openModal('<h3>Import members from CSV</h3><p><b>'+CSVR.length+'</b> '+(CSVR.length===1?'person':'people')+' found: <b>'+nw+'</b> new, <b>'+ex+'</b> already listed.</p>'+
+    '<div class="lylist">'+CSVR.slice(0,6).map(o=>esc(o.name)+(o.phone?', '+esc(o.phone):'')+(o.email?', '+esc(o.email):'')).join('<br>')+(CSVR.length>6?'<br>and '+(CSVR.length-6)+' more':'')+'</div>'+
+    (needG?'<label>Group for new people (when the file has no Group column or it is blank)</label>'+groupChecks(['adult','ensemble'])+'<label>Section for new people (when the file has none)</label>'+vpSelect('m_vp',''):'<div id="m_gs" class="hide"></div>')+
+    '<label class="chk"><input type="checkbox" id="mc_over"> Replace phone and email for people already listed (otherwise only blanks are filled in)</label>'+
+    '<div class="btns"><button class="btn alt" data-act="mclose">Cancel</button><button class="btn" data-act="memcsvgo">Import</button></div>');
+}
+async function memCsvRead(f){
+  try{
+    const txt=await (f.text?f.text():new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsText(f);}));
+    CSVR=csvPeople(parseCsv(txt));
+    if(!CSVR.length){openModal('<h3>Nothing to import</h3><p class="muted">I could not find any names in that file. The first row should have headings such as Name, Phone and Email. Save the spreadsheet as CSV and try again.</p><div class="btns"><button class="btn" data-act="mclose">Close</button></div>');return;}
+    memCsvModal();
+  }catch(e){toast('Could not read that file.');}
 }
 
 /* ---------- missed-weeks flag ---------- */
@@ -1232,7 +1343,7 @@ function vMore(){
   h+=item('cloud','Shared cloud copy',cloudOn()?(C.auto?'Connected, saves automatically':'Connected'):'Not connected');
   if(can('admin'))h+=item('data','Backup and export','Backup, spreadsheets, erase');
   h+=item('install','Install on your iPhone','Home screen and offline use')+item('about','About and privacy','What this app keeps and who sees it');
-  return h+'</div>';
+  return h+'</div><p class="fine ctr">Conceived and created by Henry Gilmore III</p>';
 }
 function vAccess(){
   const p=S.cfg.pins||{},desc={director:'Can change everything.',assistant:'Can take attendance, check off songs, plan services, add songs and members, and send messages.',member:'Can look at everything except phone numbers and email addresses. Cannot change anything.'};
@@ -1267,7 +1378,7 @@ function vInstall(){
   '<div class="card"><h4>Works without signal</h4><p class="muted">'+sw+' Marks you make without signal are kept on the phone and shared the next time you are online.</p></div>';
 }
 function vAbout(){
-  return BACK+'<div class="card"><h3>About Choir Book</h3><p class="muted">Choir Book is a tool for the Adult Choir and Ensemble at Mt. Zion Baptist Church. It keeps attendance, the song list, and each Sunday\'s order of service.</p></div>'+
+  return BACK+'<div class="card"><h3>About Choir Book</h3><p class="muted">Choir Book is a tool for the Adult Choir and Ensemble at Mt. Zion Baptist Church. It keeps attendance, the song list, and each Sunday\'s order of service.</p><p class="fine">Conceived and created by Henry Gilmore III</p></div>'+
   '<div class="card report"><h3>Privacy</h3><h4>What it keeps</h4><p class="muted">Member names, optional phone numbers and email addresses, attendance marks, the song list and Sunday plans, and the sign-in settings (PINs are kept scrambled, never as plain numbers).</p>'+
   '<h4>Where it is kept</h4><p class="muted">On the phone or computer you are using. If the church turns on the shared cloud copy, the same information is also stored in the church\'s own JSONBin account so the others can see it. There is no other server, no advertising, no tracking and no outside analytics.</p>'+
   '<h4>Who can see it</h4><p class="muted">People who have the page and a PIN. Phone numbers and email addresses are shown only to the Director and Assistants. Please get each member\'s permission before adding a phone number or email.</p>'+
@@ -1509,7 +1620,30 @@ document.addEventListener('click',e=>{
       putSong(Object.assign({},s,{title:v,cat:document.getElementById('m_cat').value,g:document.getElementById('m_gp').value,key:g('m_key'),tempo:g('m_tempo'),solo:g('m_solo'),yt:g('m_yt'),lyr:g('m_lyr'),aud:g('m_aud'),ppt:g('m_ppt'),nt:g('m_nt')}));
       persist();closeModal();render();break;}
     case 'delsong':{const s=S.songs.find(x=>x.id===D.id);if(!s)break;confirmBox('Delete "'+s.title+'"? It will also disappear from every Sunday where it was checked.','Delete',()=>{delSongRec(D.id);persist();render();});break;}
+    case 'help':helpModal();break;
+    case 'helpman':window.open(new URL('choir-book-manual.html',location.href).href,'_blank','noopener');break;
     case 'addmembers':addMembersModal();break;
+    case 'memcsvpick':document.getElementById('memCsv').click();break;
+    case 'memcsvgo':{
+      const dg=readGs(),dv=document.getElementById('m_vp')?document.getElementById('m_vp').value:'',over=document.getElementById('mc_over').checked;
+      let add=0,upd=0;const seen={};
+      CSVR.forEach(o=>{
+        const k=nameKey(o.name);if(!k||seen[k])return;seen[k]=1;
+        const m=S.members.find(x=>nameKey(x.name)===k);
+        if(m){
+          const n=Object.assign({},m);let ch=false;
+          if(o.phone&&(over||!m.phone)&&o.phone!==m.phone){n.phone=o.phone;ch=true;}
+          if(o.email&&(over||!m.email)&&o.email!==m.email){n.email=o.email;ch=true;}
+          if(o.vp&&!m.vp){n.vp=o.vp;ch=true;}
+          if(o.bd&&!m.bm){n.bm=o.bd[0];n.bd=o.bd[1];ch=true;}
+          if(o.an&&!m.am){n.am=o.an[0];n.ad=o.an[1];ch=true;}
+          if(ch){putMember(n);upd++;}
+        }else{
+          const gs=o.gs.length?o.gs:(dg.length?dg:['adult','ensemble']);
+          putMember({id:uid(),name:o.name,gs:gs.slice(),group:gcompat(gs),vp:o.vp||dv,active:true,phone:o.phone,email:o.email,bm:o.bd?o.bd[0]:0,bd:o.bd?o.bd[1]:0,am:o.an?o.an[0]:0,ad:o.an?o.an[1]:0});add++;
+        }
+      });
+      CSVR=[];persist();closeModal();render();toast('Added '+add+(add===1?' member':' members')+', updated '+upd+'.');break;}
     case 'savemembers':{
       const gs=readGs();if(!gs.length){toast('Tick at least one group.');break;}const lines=document.getElementById('m_txt').value.split('\n').map(x=>x.trim()).filter(Boolean);
       let add=0,skip=0;
@@ -1604,6 +1738,7 @@ document.addEventListener('change',e=>{
     case 'rep':ui.rep[t.dataset.f]=t.type==='checkbox'?t.checked:t.value;render();break;
     case 'cfg':if(t.type==='checkbox')C[t.dataset.f]=t.checked;else{C[t.dataset.f]=t.value.trim();if(t.dataset.f==='binId')C.base=0;}saveCloudCfg();updRefresh();break;
     case 'restore':restoreFile(t);break;
+    case 'memcsv':if(t.files&&t.files[0])memCsvRead(t.files[0]);t.value='';break;
     case 'lyfiles':lyImport(t.files);t.value='';break;
     case 'msg':{const f=t.dataset.f;if(f==='flag')ui.msg.flag=t.checked;else if(f==='tpl'){ui.msg.tpl=t.value;if(t.value!=='custom')ui.msg.text=msgBase(t.value);}else ui.msg[f]=t.value;render();break;}
     case 'msgset':{const f=t.dataset.f;setSet(f,t.value.trim());persist();if(f==='sign'&&ui.msg.tpl!=='custom')ui.msg.text=msgBase(ui.msg.tpl);render();break;}
