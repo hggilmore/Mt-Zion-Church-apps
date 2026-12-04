@@ -1,4 +1,7 @@
 <!-- CHANGELOG
+v3.0.3 - Lyrics import matches more loosely: a file named Awesome God He is the Prince of Peace now finds the song Awesome God. The result window lists which file went to which song, and files with no song are clearly listed with an Add as new songs button.
+v3.0.2 - Lyrics import no longer has the title tick box. The first slide, with the title and writer, is always kept.
+v3.0.1 - Fixed: the PowerPoint lyrics import was accidentally left out of v3.0.0 and is back. Lyrics import now also reads older .ppt files as well as .pptx. Imported lyrics keep their line breaks and blank lines between lines, with no slide or page numbers. Both groups is now called Adult/Ensemble.
 v3.0.0 - The Plan tab is now Songs for each Sunday. Coming up lists the next Sundays with the group that sings, the hymn and the selections, and the director can plan any Sunday weeks ahead (Plan or Edit button). A Past Sundays list fills itself: once a Sunday has passed, its songs move there with the group name, and it can be filtered by group. Each Sunday has its own group, a Hymn spot and Selections spots. Copy or text the coming Sundays to the choir.
 v2.9.2 - Lyrics import: slide numbers are no longer pulled in; when the first slide holds the title, writer and the first words, only the title and writer lines are left out (not the whole slide); lines inside a slide are kept on separate lines.
 v2.9.1 - Fixed lyrics importing from PowerPoint: line breaks inside a verse (soft returns) were being dropped, so words ran together. Tabs and stray spaces are cleaned up too. Re-import with Replace lyrics that are already saved ticked to fix songs already imported.
@@ -256,7 +259,7 @@ const colsStyle=n=>'grid-template-columns:minmax(0,1fr) repeat('+n+',44px)';
 const ORD=['1st','2nd','3rd','4th','5th','6th'];
 const CATS=[['hymn','Hymns'],['spiritual','Spirituals'],['choir','Choir Selections']];
 const MIN={y:2026,m:10};
-const MG={both:'Adult Choir and Ensemble',adult:'Adult Choir only',ensemble:'Ensemble only',womens:"Women's Choir",mens:"Men's Choir"};
+const MG={both:'Adult/Ensemble',adult:'Adult Choir only',ensemble:'Ensemble only',womens:"Women's Choir",mens:"Men's Choir"};
 const MGS={both:'Both',adult:'Adult only',ensemble:'Ensemble only',womens:"Women's Choir",mens:"Men's Choir"};
 const VPS=[['s','Soprano'],['a','Alto'],['t','Tenor'],['bt','Baritone'],['b','Bass']];
 const vpName=k=>(VPS.find(x=>x[0]===k)||[0,'No section set'])[1];
@@ -272,7 +275,7 @@ function groupChecks(sel,dis){return '<div id="m_gs" class="chkrow">'+Object.key
 const readGs=()=>[].slice.call(document.querySelectorAll('#m_gs input:checked')).map(x=>x.dataset.g);
 const GOPT=[['all','Everyone'],['adult','Adult Choir'],['ensemble','Ensemble'],['aw','Adult/Women'],['womens',"Women's Choir"],['mens',"Men's Choir"]];
 const GNAME={aw:'Adult/Women',all:'everyone',adult:'Adult Choir',ensemble:'Ensemble',womens:"Women's Choir",mens:"Men's Choir"};
-const DGS={adult:'Adult Choir',ensemble:'Ensemble',both:'Both groups',aw:'Adult/Women',womens:"Women's Choir",mens:"Men's Choir",none:'Did not sing'};
+const DGS={adult:'Adult Choir',ensemble:'Ensemble',both:'Adult/Ensemble',aw:'Adult/Women',womens:"Women's Choir",mens:"Men's Choir",none:'Did not sing'};
 const pad=n=>String(n).padStart(2,'0');
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
@@ -345,7 +348,7 @@ let S=loadData(),C=loadCloud(),pushTimer=null,pendingConfirm=null,lastPull=0;
 const SEED=["hAt the Cross", "hBecause He Lives", "hBlessed Assurance", "hGlory to His Name", "hGreat Is Thy Faithfulness", "hHigher Ground", "hHold to God's Unchanging Hand", "hHoly, Holy, Holy", "hHow Great Thou Art", "hI Am Thine O Lord", "hI Have Decided to Follow Jesus", "hI Surrender All", "hI'll Fly Away", "hJesus Loves Me", "hJoy to the World", "hJoyful, Joyful We Adore Thee", "hLeaning on the Everlasting Arms", "hLift Every Voice and Sing", "hLift the Savior Up", "cLord Keep Me Day by Day", "hLove Lifted Me", "hMarching to Zion", "hMust Jesus Bear the Cross Alone", "hNothing but the Blood", "hOh How I Love Jesus", "hPass Me Not", "hRevive Us Again", "hThere Is a Fountain", "hThere Is Power in the Blood", "hTo God Be the Glory", "hWe Have Come This Far by Faith", "hWe'll Understand It Better by and by", "sAmen (Jester Hairston)", "sFather I Stretch My Hands to Thee", "sGo Tell It on the Mountain", "sI Know It Was the Blood", "sI Sing Because I'm Happy", "sI Will Trust in the Lord", "sJust a Closer Walk with Thee", "sRide On, King Jesus", "cA Great Work", "cAgain I Say Rejoice", "cAll Around", "cAll Hail King Jesus", "cAll I Need", "cAll Night", "cAll the Way", "cAlpha and Omega", "cAlways", "cAmen", "cAnyday Now", "cAs Long as There's You", "cAwesome", "cAwesome God", "cAwesome God, He Is the Prince of Peace", "cBack to Eden", "cBe a Fence", "cBe Fruitful", "cBe Glorified", "cBeautiful", "cBest Praise", "cBetter", "cBetter Than That", "cBless the Lord Medley", "cBless the Lord, O My Soul", "cBlessed My Soul", "cBlessing Coming Through", "cBlood Medley", "cBow Down Christmas Medley", "cBreak Every Chain", "cBreathe", "cBreathe Into Me", "cBy Myself", "cCall on Jesus", "cCan Bear", "cChasing After You", "cChristmas Medley", "cChristmas Time", "cClose to You", "cCloser", "cCome Holy Spirit", "cCome in from the Outside", "cCome In", "cCreated to Worship", "cCry Out, O Zion", "cDays of Elijah", "cDon't Take Your Joy Away", "cDoo Wop Christmas", "cDown at the Altar", "cEmmanuel", "cEncourage Yourself", "cEnter In", "cEverlasting God", "cEvery Praise", "cFaithful Is Our God", "cFalling in Love with Jesus", "cFill Me Up", "cFor the Good of Them", "cFor the Rest of My Life", "cFree Worshipper", "cFreedom", "cFriend", "cFriend of God", "cGive Me You", "cGlorious", "cGod", "cGod Be Praised", "cGod Has Not Forgot", "cGod Has Smiled on Me", "cGod Is", "cGod Is Great", "cGod Is Here", "cGod Is My Everything", "cGod's Got a Blessing", "cGod's Grace", "cGoodness of God", "cGrateful", "cGreat Is Your Mercy", "cHallelujah", "cHallelujah Praise", "cHallelujah, The Well", "cHallelujah, You're Worthy to Be Praised", "cHang On", "cHang On in There", "cHappy", "cHe Could Have Let Me Drown", "cHe Deserves", "cHe Is Exalted", "cHe Is the King", "cHe Knows My Name", "cHe Loves Me (Medley)", "cHe Reigns", "cHe Reigns (Awesome God)", "cHe Reigns Forever (Kids)", "cHe Wants It All", "cHe Will Supply", "cHe'll Make It Alright", "cHe's Able", "cHe's Sweet, I Know", "cHealed", "cHere Is My Worship", "cHigh and Lifted Up", "cHigh Praise", "cHighly Exalted", "cHoly Is Our God", "cHoly Spirit Move in This Place", "cHow Great Is Our God", "cI Almost Let Go", "cI Believe", "cI Believe I'll Praise", "cI Do Worship", "cI Give Myself Away", "cI Just Say Yes", "cI Know the Plans", "cI Know What Prayer Can Do", "cI Know Who I Am", "cI Lift Up My Hands", "cI Love the Lord", "cI Love to Praise Him", "cI Love You Forever", "cI Need You to Survive", "cI Need Your Glory", "cI Will", "cI Will Always", "cI Will Bless the Lord", "cI Will Bless the Lord at All Times", "cI Won't Let You Fall", "cI'll Trust You", "cI'm a Soldier", "cI'm Available to You", "cI'm Free", "cI'm on My Way", "cIn the Sanctuary", "cIn Your Hands", "cIncrease My Capacity", "cIncredible God, Incredible Praise", "cIndescribable", "cIntentional", "cInvincible God", "cIt Ain't Over", "cIt Is for Me", "cJehovah", "cJesus", "cJesus I Love You", "cJesus I'll Never Forget", "cJesus Is Real", "cJesus Is the Reason", "cJesus Will", "cJesus, What a Beautiful Name", "cJoy", "cJoy Arise (Prayer of Jabez)", "cJust for Me", "cJust Want to Praise You", "cJust Want You", "cJust Wanna Say", "cLet Go", "cLet It Rain", "cLet It Rise", "cLet Me Touch You", "cLet Your Power Fall", "cLet's Just Praise the Lord", "cLife in the Atmosphere", "cLike the Dew", "cLord I Love You", "cLord, I Lift Your Name on High", "cLord, I Thank You", "cLord of All", "cLord Prepare Me", "cLord You Are Awesome", "cLord You Are Good", "cLord You Are Welcome in This Place", "cLord You've Been So Faithful", "cLove", "cMagnify", "cMedley", "cMelodies from Heaven", "cMore", "cMore Than Able", "cMore Than Anything", "cMore Than Anything and No Greater", "cMore Than Enough", "cMore Than This", "cMoving Forward", "cMy Help", "cMy Life Belongs to You", "cMy Life Is in Your Hands", "cMy Redeemer Lives", "cMy Response", "cMy Worship", "cNever Be Defeated", "cNever Would Have Made It", "cNew Season", "cNo Greater Love", "cNo Weapon", "cNobody Greater", "cNobody Like You (Christmas Version)", "cNot About Us", "cNothing Else Matters", "cNothing Without You", "cNow Behold the Lamb", "cO Give Thanks", "cOh How Wondrous", "cOh Lord, How Excellent", "cOh Lord, We Praise You", "cOn My Way, Status Is Changing, Just Want You", "cOne Day (Living He Loved Me)", "cOne Thing", "cOnly One Night Though", "cOpen the Eyes of My Heart", "cOur Father, You Are Holy", "cOur God", "cPeace and Favor Rest on Us", "cPraise", "cPraise Him", "cPraise Is What I Do", "cPraise Medley", "cPraise the Lord with Me", "cPress In Your Presence", "cPress Toward the Mark", "cPut a Praise on It", "cRain on Us", "cReady Aim", "cRight Now Praise", "cSavior", "cSay So", "cSeasons", "cSilver and Gold", "cSmile", "cSo You Would Know", "cSomething About the Name Jesus", "cSomething About Your Name", "cSouled Out", "cSpeak", "cSpirit Fall Down", "cStrong Finish", "cTake Me to the King", "cTestimony Medley", "cThank You Lord", "cThankful", "cThat Name", "cThat's Why We Praise Him", "cThe Anthem", "cThe Best Is Yet to Come", "cThe Blood Still Works", "cThe Blood Will Never Lose Its Power", "cThe Gift", "cThe Highest Praise", "cThe Lord Is Blessing Me", "cThe Lord Is High Above the Heavens", "cThe Majesty of God", "cThe Mention of Your Name", "cThe Prayer of Jabez", "cThe Presence of the Lord", "cThe Promise", "cThe Struggle Is Over", "cThere Is a Name", "cThere Is No Failure", "cThere's a Lifting of the Hands", "cThere's Something About That Name", "cThis Is the Day", "cThis Is the Way We Praise Him", "cTotal Praise", "cTrading My Sorrows", "cTrust in God", "cTurn It Around", "cVictory (Do It)", "cVictory Belongs to Jesus", "cWaging War", "cWalking in Victory", "cWay Maker", "cWe Acknowledge You", "cWe Fall Down", "cWe Love You", "cWe Offer Praise", "cWe Win", "cWe Worship Christ", "cWelcome into This Place", "cWhat He's Done for Me", "cWhat's Coming Is Better", "cWhen I Call Your Name", "cWhen I Think About the Lord", "cWhen Jesus Say Yes", "cWhen the Battle Is Over", "cWhile I'm Waiting", "cWho Is Like the Lord", "cWith All of My Might", "cWith Long Life", "cWithholding Nothing", "cWork It Out", "cWorship Medley", "cWorship Medley (Trey McLaughlin)", "cWorth", "cYahweh", "cYahweh, I Know Who I Am, My Life My Love My All", "cYes", "cYou Are Great", "cYou Are Holy", "cYou Are My Strength", "cYou Are the Living Word", "cYou Deserve It", "cYou Deserve the Glory", "cYou Fight On", "cYou Get the Glory", "cYou Kept Me", "cYou Know My Name", "cYou Lead, I'll Follow", "cYou Make Me Glad", "cYou Reign", "cYou're All I Need", "cYou've Been So Faithful", "cYour Latter Will Be Greater", "cYour Love", "cYour Name Is Great", "cYour Presence Is Here"];
 function seedId(t){let h=2166136261;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619);}return 'z'+(h>>>0).toString(36);}
 const STS=[['cur','Current Repertoire'],['dock','On the Docket'],['out','Back Catalog']];
-const GPS=[['a','Adult Choir'],['e','Ensemble'],['b','Adult Choir and Ensemble'],['aw','Adult/Women'],['w',"Women's Choir"],['m',"Men's Choir"]];
+const GPS=[['a','Adult Choir'],['e','Ensemble'],['b','Adult/Ensemble'],['aw','Adult/Women'],['w',"Women's Choir"],['m',"Men's Choir"]];
 const stOf=s=>s.st||'cur';
 const stName=k=>(STS.find(x=>x[0]===k)||STS[0])[1];
 const NL=["cac10,000 Reasons", "oacAdoration Medley", "cacHe Reigns Forever", "oacAll Is Well", "cacAll of My Help Cometh from the Lord", "cacAll the Way", "oacAll Night", "cacAlpha and Omega", "oacAmazing", "oacAwesome", "oacBecause of Who You Are", "oacBreathe", "oacBless the Lord Medley (With My Hands Lifted Up)", "cacBlessing Coming Through", "oacBow Down", "oacBroken But I'm Healed", "cbcBreak Every Chain", "oacCelebration Medley", "oacCommunion Medley", "oacCome Just As You Are", "oacCome Let Us Worship", "oacCome In", "cbcCreated to Worship", "cacDays of Elijah", "oacDeclaration of Praise", "oacDown at the Altar", "oacDoxology", "cacEnter In", "cbcEveryday Is a Day of Thanksgiving", "cbcEverything", "oacEvery Promise in the Book", "cbcFlow to You", "cbcFalling in Love with Jesus", "oacFriend Medley", "cbcFreedom", "oacGive Him Glory", "oacGlory and Honor", "cbcGod Is My Everything", "cacGod's Grace", "dbcGod's Got a Blessing", "oacGod Wants to Heal You", "oacGrace and Mercy", "oacHe Lives", "oacHear Our Prayer, Oh Lord", "oacHe Could Have Let Me Drown", "oacHighly Exalted", "oacHoly Is the Lord", "cbcHow Great Is Our God", "oacHow He Loves", "oacI Almost Let Go", "oacI Bless Your Name", "oacI Am Not Ashamed", "oacI Believe I'll Praise", "oacI Feel Your Spirit", "oacI Just Came to Magnify", "cbcI Know What Prayer Can Do", "oacI Lift Up My Hands", "oacI Love the Lord, He Heard My Cry", "oacI Call You Holy", "cacI'm Free", "oacI Need You to Survive", "oacI Never Lost My Praise", "oacI Pray We'll All Be Ready", "oacI Was Glad When They Said Unto Me", "oacI Worship Thee", "oacJesus", "oacJesus I Love You", "oacJesus, Lover of My Soul", "oacJesus, We Give You the Glory", "cacJesus, What a Beautiful Name", "oacJust for Me", "oacLet It Rise", "oacLet Us Break Bread Together", "cacLord, I Lift Your Name on High", "cbcLord You Are Good", "cacLord Keep Me Day by Day", "oacLove You So Much", "oacMy Life, My Love, My All", "oacMy Worship Is for Real", "oacOh Lord, We Bless Your Name", "oacOn Time God", "oacOrder My Steps", "oacPeace in the Midst of a Storm", "cacPraise Is What I Do", "oacPraise Medley", "oacPrecious Is the Blood", "cbcPress Toward the Mark", "cacPressed Down Shaken Together", "cacShout Hallelujah", "oacSo You Will Know", "oacSpirit Fall Down", "cacSpeak a Word", "oacStrengthen Me Where I'm Weak", "oacTake Me to the King", "oacTake Up Your Cross", "cacTaste and See", "oacThe Blood Will Never Lose Its Power", "cacThe Lord Is Blessing Me", "oacThe Presence of the Lord", "oacThere Is a Fountain", "oacThere Is a Name", "cacTill We're Together Again", "cacTotal Praise", "oacWalk in the Light", "oacWe Behold You", "oacWe Do This in Remembrance", "oacWe've Come This Far by Faith", "oacWhat a Mighty God We Serve", "cacWhen I Rise", "oacWorship Medley", "oacYes", "cacAll Day Long", "cacYou Are the Living Word", "cacI Thank God for Saving Me", "oacI Need You Lord Jesus", "oacHallelujah", "cbcWhat He's Done for Me", "cacI Will Bless the Lord", "cbcHe's Able", "cacWhen I Think About the Lord", "cacPsalm 34", "cacI Won't Let You Fall", "cacVictory Is Mine", "cacIn the Name of Jesus", "cbcLiving Testimony", "cacBlessed My Soul", "cbcYou Are My Strength", "cacGod Be Praised", "cbcThe Love of Jesus", "cbcPraise Him", "cacSo You Would Know", "cacI Love the Lord", "cacYou Deserve the Honor", "cacEzekiel Said He Saw Him", "cacIn This Army of the Lord", "cacThe Blood Still Works", "cecJesus Will", "cecAwe of You", "cecWay Maker", "cecRunning Over", "cecWalking in Victory", "cecArise", "cecMade a Way", "cecClose to You", "cecWithholding Nothing", "cecHow Excellent", "cecYou Deserve It", "cecI Give Myself Away", "cecIntentional", "cecYahweh", "cecFill Me Up", "cecGod Is Great", "cecLord You Are Awesome", "cecDon't Do It Without Me", "cecFriend of God", "cecThe Anthem", "cecBlessed", "cecOh How He Loves Us", "cecRun and Tell That", "cecI Just Want to Thank You", "cecWorship Smile", "cecYour Great Name", "cecHere's My Worship", "cecNever Be Defeated", "cecAll I Need", "cecRelease Your Power", "cecLord I Love You, I Really Love You", "cecOur God Medley", "cecI Love You Lord Today", "cecI Believe", "cecOh Lord, We Praise You", "cecYou Been Better Than Good to Me", "cecPsalm 23, I Am Not Alone", "cecTill I Die", "cecI Love to Praise Him", "cecIn My Life Be Glorified", "cecThankful", "cecWe Offer Praise", "cecYou Get the Glory", "cecFree Worshipper", "cecPraise the Lord with Me", "cecTrouble Don't Last Always", "cecBe Glorified", "cecAll Hail King Jesus", "cecNobody Greater", "cecEvery Praise", "cecGod Is Medley", "cecVictory Belongs to Jesus", "cecIn Your Hands", "cecHe Kept Me", "cecYou Lead, I'll Follow", "cecGod Is", "cecLord You've Been So Faithful", "cecManifestation", "cecNo Weapon Formed Against Me", "cecI Still Got Joy", "decSatisfied with You", "decBe a Fence", "decLiving Word", "obsRunning for My Life", "obsHow Did You Feel When You Come Out the Wilderness", "obsWhisper a Little Prayer", "obsGood Time in Zion", "obsI Sing Because I'm Happy", "obsDo You Know the Man from Galilee", "obsRedeemed", "obsMoving Up Zion Hill", "obsWhat Are They Doing Up in Heaven Today", "obsI'm So Glad Jesus Lifted Me", "obsRunning Trying to Make a Hundred", "obsWon't It Be a Time", "obsCall on Jesus, He's the One", "obsDay of Pentecost", "obsWe're Gonna Have a Good Time By and By", "obsFather I Stretch My Hands to Thee", "obsBury Me in the East", "obsThis Little Light of Mine", "obsThe Little Black Train", "obsLet the Words of My Mouth", "obsI Heard the Voice of Jesus Say", "obsRun Man Run", "obsWhat You Think About Jesus", "obsCount Your Many Blessings", "obsTrouble in My Way", "obsI Love the Lord", "obsBirds Have Nests", "obsHide Behind the Mountain", "obsTill I Die", "obsWalk in Jerusalem", "obsOld Ship of Zion", "obsI'll Fly Away", "obsI Have Another Building", "obsGonna Walk the Streets of the City", "obsWhen My Train Come Along", "obsIt's Another Day's Journey", "obsKeep Oil in Your Vessel", "obsGet Right with God", "obsI Wanna Take a Ride", "obsBe Ready When He Comes Again", "obsI Thank God for Saving Me", "obsJesus Is a Waymaker"];
@@ -612,7 +615,7 @@ function vSongs(){
   const GM={a:['a'],e:['e'],b:['a','e'],w:['w'],m:['m'],aw:['a','w']};
   const gOk=s=>ui.gpf==='all'||(GM[s.g||'b']||['a']).indexOf(ui.gpf)>=0;
   const cnt=k=>S.songs.filter(s=>stOf(s)===k&&gOk(s)).length;
-  let h='<div class="pills stpills">'+STS.map(x=>'<button class="pill'+(ui.stf===x[0]?' on':'')+'" data-act="stf" data-v="'+x[0]+'">'+x[1]+' ('+cnt(x[0])+')</button>').join('')+'</div><div class="pills gppills">'+[['all','Everyone'],['a','Adult Choir'],['e','Ensemble'],['w',"Women's Choir"],['m',"Men's Choir"]].map(x=>'<button class="pill sm'+(ui.gpf===x[0]?' on':'')+'" data-act="gpf" data-v="'+x[0]+'">'+x[1]+'</button>').join('')+'</div><div class="tools"><input id="q" type="search" placeholder="Search songs" value="'+esc(ui.q)+'" aria-label="Search songs"><div class="toolrow"><button class="pill'+(ui.onlyMonth?' on':'')+'" data-act="onlymonth" aria-pressed="'+(ui.onlyMonth?'true':'false')+'">Sung this month</button><button class="linkbtn" data-act="importsongs">Import song list</button>'+(can('songs')?'<button class="linkbtn" data-act="lypick">Import lyrics</button><input type="file" id="lyFile" class="hide" accept=".pptx" multiple data-chg="lyfiles">':'')+'</div></div>';
+  let h='<div class="pills stpills">'+STS.map(x=>'<button class="pill'+(ui.stf===x[0]?' on':'')+'" data-act="stf" data-v="'+x[0]+'">'+x[1]+' ('+cnt(x[0])+')</button>').join('')+'</div><div class="pills gppills">'+[['all','Everyone'],['a','Adult Choir'],['e','Ensemble'],['w',"Women's Choir"],['m',"Men's Choir"]].map(x=>'<button class="pill sm'+(ui.gpf===x[0]?' on':'')+'" data-act="gpf" data-v="'+x[0]+'">'+x[1]+'</button>').join('')+'</div><div class="tools"><input id="q" type="search" placeholder="Search songs" value="'+esc(ui.q)+'" aria-label="Search songs"><div class="toolrow"><button class="pill'+(ui.onlyMonth?' on':'')+'" data-act="onlymonth" aria-pressed="'+(ui.onlyMonth?'true':'false')+'">Sung this month</button><button class="linkbtn" data-act="importsongs">Import song list</button>'+(can('songs')?'<button class="linkbtn" data-act="lypick">Import lyrics</button><input type="file" id="lyFile" class="hide" accept=".pptx,.ppt" multiple data-chg="lyfiles">':'')+'</div></div>';
   CATS.forEach(c=>{
     const key=c[0],label=c[1];
     let list=S.songs.filter(s=>s.cat===key&&gOk(s)).sort(byTitle);
@@ -701,6 +704,135 @@ function vPlan(){
   h+='<div class="btns noprint"><button class="btn alt" data-act="pmore">Show more Sundays</button><button class="btn alt" data-act="plcopyall">Copy the list</button><button class="btn alt" data-act="plsmsall">Text the list</button></div>';
   return h;
 }
+let LYOPT={skip:false,over:false},LYMISS=[];
+function u16(b,o){return b[o]|(b[o+1]<<8);}
+function u32(b,o){return (b[o]|(b[o+1]<<8)|(b[o+2]<<16)|(b[o+3]<<24))>>>0;}
+async function zipRead(buf){
+  const b=new Uint8Array(buf);let e=-1;
+  for(let i=b.length-22;i>=Math.max(0,b.length-70000);i--){if(u32(b,i)===0x06054b50){e=i;break;}}
+  if(e<0)throw new Error('not a PowerPoint file');
+  const n=u16(b,e+10);let o=u32(b,e+16);const out={};const dec=new TextDecoder();
+  for(let i=0;i<n;i++){
+    if(u32(b,o)!==0x02014b50)break;
+    const meth=u16(b,o+10),csz=u32(b,o+20),nl=u16(b,o+28),xl=u16(b,o+30),cl=u16(b,o+32),lo=u32(b,o+42);
+    const name=dec.decode(b.subarray(o+46,o+46+nl));
+    out[name]={meth:meth,csz:csz,lo:lo};o+=46+nl+xl+cl;
+  }
+  const get=async nm=>{const f=out[nm];if(!f)return null;const ln=u16(b,f.lo+26),lx=u16(b,f.lo+28),s=f.lo+30+ln+lx,d=b.subarray(s,s+f.csz);
+    if(f.meth===0)return dec.decode(d);
+    const bs=new Response(d).body.pipeThrough(new DecompressionStream('deflate-raw'));return new Response(bs).text();};
+  return {names:Object.keys(out),get:get};
+}
+const xmlDec=t=>t.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&#(\d+);/g,(m,c)=>String.fromCharCode(+c)).replace(/&amp;/g,'&');
+function tidy(L){
+  const o=[];L.forEach(t=>{String(t).split('\n').forEach(s=>{s=s.replace(/\s+$/,'');if(!s&&(!o.length||o[o.length-1]===''))return;o.push(s);});});
+  while(o.length&&o[o.length-1]==='')o.pop();return o;
+}
+function slideLines(x){
+  x=x.replace(/<p:sp>(?:(?!<\/p:sp>)[\s\S])*?<p:ph [^>]*type="(?:sldNum|dt|ftr)"[\s\S]*?<\/p:sp>/g,'');
+  const lines=[];
+  (x.match(/<a:p[ >][\s\S]*?<\/a:p>/g)||[]).forEach(p=>{
+    p=p.replace(/<a:fld\b[^>]*type="(?:slidenum|datetime[^"]*)"[^>]*>[\s\S]*?<\/a:fld>/g,'');
+    let t='';const re=/<a:t(?:\s[^>]*)?>([\s\S]*?)<\/a:t>|<a:br[\s>\/]|<a:tab\s*\/>/g;let m;
+    while((m=re.exec(p))){t+=m[1]!==undefined?xmlDec(m[1]):(m[0].indexOf('<a:br')===0?'\n':' ');}
+    t=t.replace(/_x000B_/g,'\n').replace(/\u000b/g,'\n').replace(/[ \t]+\n/g,'\n').replace(/\n[ \t]+/g,'\n');
+    t=t.replace(/\s+$/,'');lines.push(t.trim()?t:'');
+  });
+  return lines;
+}
+function dropTop(L){
+  const ne=L.filter(s=>s).length;if(ne<=2)return [];
+  let k=0,n=0;while(k<L.length&&n<2){if(L[k])n++;k++;}return tidy(L.slice(k));
+}
+function oleRead(buf){
+  const b=new Uint8Array(buf);
+  if(u32(b,0)!==0xE011CFD0)throw new Error('not a PowerPoint file');
+  const ss=1<<u16(b,30),ms=1<<u16(b,32),dirS=u32(b,48),cut=u32(b,56),mfS=u32(b,60);
+  const sec=i=>b.subarray(512+i*ss,512+(i+1)*ss);
+  let dif=[];for(let i=0;i<109;i++){const v=u32(b,76+i*4);if(v<0xFFFFFFFA)dif.push(v);}
+  let dn=u32(b,68),dc=u32(b,72);while(dc>0&&dn<0xFFFFFFFA){const s=sec(dn);for(let i=0;i<ss/4-1;i++){const v=u32(s,i*4);if(v<0xFFFFFFFA)dif.push(v);}dn=u32(s,ss-4);dc--;}
+  const fat=[];dif.forEach(d=>{const s=sec(d);for(let i=0;i<ss/4;i++)fat.push(u32(s,i*4));});
+  const chain=(st,f)=>{const r=[];let c=st,g=0;while(c<0xFFFFFFFA&&g++<200000){r.push(c);c=f[c];}return r;};
+  const cat=(ch,get,sz)=>{const o=new Uint8Array(ch.length*sz);ch.forEach((c,i)=>o.set(get(c),i*sz));return o;};
+  const dir=cat(chain(dirS,fat),sec,ss);const ents=[];
+  for(let o=0;o+128<=dir.length;o+=128){const nl=u16(dir,o+64);let nm='';for(let i=0;i<nl/2-1;i++)nm+=String.fromCharCode(u16(dir,o+i*2));ents.push({nm:nm,type:dir[o+66],st:u32(dir,o+116),sz:u32(dir,o+120)});}
+  const root=ents[0],mini=cat(chain(root.st,fat),sec,ss);
+  const mf=[];
+  const mfb=cat(chain(mfS,fat),sec,ss);for(let i=0;i<mfb.length;i+=4)mf.push(u32(mfb,i));
+  const stream=nm=>{const e=ents.find(x=>x.nm===nm&&x.type===2);if(!e)return null;
+    if(e.sz<cut){return cat(chain(e.st,mf),c=>mini.subarray(c*ms,(c+1)*ms),ms).subarray(0,e.sz);}
+    return cat(chain(e.st,fat),sec,ss).subarray(0,e.sz);};
+  return stream;
+}
+function pptLyrics(buf,skip){
+  const d=oleRead(buf)('PowerPoint Document');if(!d)throw new Error('no slides found');
+  const cp=new TextDecoder('windows-1252'),u=new TextDecoder('utf-16le'),slides=[];
+  const lists=[],boxes=[];let cur=null;
+  const add=(arr,t)=>{if(t.replace(/\s/g,'').length<=1)return;arr.push(t.replace(/\r\n|\r|\v/g,'\n'));};
+  const walk=(s,e,mode)=>{
+    while(s+8<=e){const vi=u16(d,s),ty=u16(d,s+2),ln=u32(d,s+4),bs=s+8,be=Math.min(bs+ln,e);
+      if((vi&15)===15){
+        if(ty===0x03EE){const a=[];boxes.push(a);walk(bs,be,a);}
+        else if(ty===0x0FF0){const inst=vi>>4;cur=null;walk(bs,be,inst===0?'list':null);}
+        else if(ty===0x03F8||ty===0x03F0)/* masters and notes */;
+        else walk(bs,be,mode);
+      }else if(mode==='list'&&ty===0x03F3){cur=[];lists.push(cur);}
+      else if(ty===0x0FA0||ty===0x0FA8){
+        const t=ty===0x0FA0?u.decode(d.subarray(bs,be)):cp.decode(d.subarray(bs,be));
+        if(mode==='list'&&cur)add(cur,t);else if(Array.isArray(mode))add(mode,t);
+      }
+      s=be;}
+  };
+  walk(0,d.length,null);
+  const n=Math.max(lists.length,boxes.length);
+  for(let i=0;i<n;i++)slides.push((lists[i]||[]).concat(boxes[i]||[]));
+  const parts=[];
+  slides.forEach((sl,i)=>{let L=tidy(sl);if(skip&&i===0)L=dropTop(L);const t=L.join('\n');if(t)parts.push(t);});
+  return parts.join('\n\n');
+}
+async function pptxLyrics(file,skip){
+  const ab=await file.arrayBuffer();
+  if(new Uint8Array(ab,0,4)[0]===0xD0)return pptLyrics(ab,skip);
+  if(typeof DecompressionStream!=='function')throw new Error('this browser is too old');
+  const z=await zipRead(ab);
+  let order=[];
+  try{
+    const pr=await z.get('ppt/presentation.xml'),rl=await z.get('ppt/_rels/presentation.xml.rels');
+    const map={};(rl.match(/<Relationship [^>]*>/g)||[]).forEach(r=>{const i=/Id="([^"]+)"/.exec(r),t=/Target="([^"]+)"/.exec(r);if(i&&t)map[i[1]]=t[1];});
+    (pr.match(/<p:sldId [^>]*>/g)||[]).forEach(s=>{const m=/r:id="([^"]+)"/.exec(s);if(m&&map[m[1]])order.push('ppt/'+map[m[1]].replace(/^\/?(ppt\/)?/,''));});
+  }catch(e){order=[];}
+  if(!order.length)order=z.names.filter(n=>/^ppt\/slides\/slide\d+\.xml$/.test(n)).sort((a,b)=>parseInt(a.match(/(\d+)\.xml/)[1])-parseInt(b.match(/(\d+)\.xml/)[1]));
+  const parts=[];
+  for(let i=0;i<order.length;i++){const x=await z.get(order[i]);if(!x)continue;let L=tidy(slideLines(x));if(skip&&i===0)L=dropTop(L);const t=L.join('\n');if(t)parts.push(t);}
+  return parts.join('\n\n');
+}
+async function lyImport(files){
+  if(!files||!files.length)return;
+  toast('Reading '+files.length+' file'+(files.length===1?'':'s')+'...');
+  let ok=0,skipped=0;const miss=[],bad=[],matched=[];LYMISS=[];
+  for(const f of Array.from(files)){
+    const name=f.name.replace(/\.pptx?$/i,'');
+    try{
+      const text=await pptxLyrics(f,LYOPT.skip);
+      const clean=name.replace(/\s*\(.*?\)\s*/g,' ').replace(/^\s*\d+[\s.\-_]+/,'').trim();
+      const keys=[normT(name),normT(clean)];
+      let m=S.songs.filter(s=>keys.indexOf(normT(s.title))>=0);
+      if(!m.length){const c=S.songs.filter(s=>{const t=normT(s.title);return t.length>=4&&keys.some(k=>k.indexOf(t)===0||(k.length>=4&&t.indexOf(k)===0));}).sort((a,b)=>normT(b.title).length-normT(a.title).length);
+        if(c.length&&(c.length===1||normT(c[0].title).length>normT(c[1].title).length))m=[c[0]];}
+      m.forEach(s=>{matched.push(name+' to '+s.title);});
+      if(!text){bad.push(name+' (no text found)');continue;}
+      if(!m.length){miss.push(name);LYMISS.push({title:clean||name,text:text});continue;}
+      let got=false;m.forEach(s=>{if(LY[s.id]&&!LYOPT.over)return;LY[s.id]=text;got=true;});
+      if(got)ok++;else skipped++;
+    }catch(e){bad.push(name+' ('+e.message+')');}
+  }
+  saveLy();render();
+  openModal('<h3>Lyrics imported</h3><p><b>'+ok+'</b> song'+(ok===1?'':'s')+' updated'+(skipped?', '+skipped+' skipped because lyrics were already saved':'')+'.</p>'+
+    (matched.length?'<p class="muted">Matched:</p><div class="lylist">'+matched.map(esc).join('<br>')+'</div>':'')+(miss.length?'<p class="muted">No matching song for '+miss.length+' file'+(miss.length===1?'':'s')+':</p><div class="lylist">'+miss.map(esc).join('<br>')+'</div>':'')+
+    (bad.length?'<p class="muted">Could not read:</p><div class="lylist">'+bad.map(esc).join('<br>')+'</div>':'')+
+    '<div class="btns"><button class="btn alt" data-act="mclose">Close</button>'+(miss.length?'<button class="btn" data-act="lyadd">Add the '+miss.length+' as new songs</button>':'')+'</div>');
+}
+
 function stSelect(v){return '<select id="m_st">'+STS.map(x=>'<option value="'+x[0]+'"'+(x[0]===v?' selected':'')+'>'+x[1]+'</option>').join('')+'</select>';}
 function gpSelect(v,dis){return '<select id="m_gp"'+(dis||'')+'>'+GPS.map(x=>'<option value="'+x[0]+'"'+(x[0]===(v||'b')?' selected':'')+'>'+x[1]+'</option>').join('')+'</select>';}
 function addSongsModal(c){openModal('<h3>Add songs</h3><label>Category</label>'+catSelect(c)+'<label>Put them in</label>'+stSelect(ui.stf)+'<label>Sung by</label>'+gpSelect(ui.gpf==='all'?'b':ui.gpf)+'<label>Song titles, one per line</label><textarea id="m_txt" rows="8" placeholder="Type or paste titles, one on each line"></textarea><div class="btns"><button class="btn alt" data-act="mclose">Cancel</button><button class="btn" data-act="savesongs">Add</button></div>');}
@@ -775,7 +907,7 @@ function flagCard(){
 
 /* ---------- attendance view ---------- */
 function groupOpts(type,g){
-  const lab=type==='sun'?DGS:{adult:'Adult Choir rehearsal',ensemble:'Ensemble rehearsal',both:'Both groups rehearsal',aw:'Adult/Women rehearsal',womens:"Women's Choir rehearsal",mens:"Men's Choir rehearsal",none:'No rehearsal'};
+  const lab=type==='sun'?DGS:{adult:'Adult Choir rehearsal',ensemble:'Ensemble rehearsal',both:'Adult/Ensemble rehearsal',aw:'Adult/Women rehearsal',womens:"Women's Choir rehearsal",mens:"Men's Choir rehearsal",none:'No rehearsal'};
   return ['adult','ensemble','both','aw','womens','mens','none'].map(k=>'<option value="'+k+'"'+(k===g?' selected':'')+'>'+lab[k]+'</option>').join('');
 }
 function vAtt(){
@@ -1361,8 +1493,8 @@ document.addEventListener('click',e=>{
     case 'plcopy':{const t=planText(ui.planDate);if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>toast('Song list copied.'),()=>toast('Copy is not available here.'));else toast('Copy is not available here.');break;}
     case 'plsms':{const a=document.createElement('a');a.href='sms:'+digits(cfgSet('media',''))+'?&body='+encodeURIComponent(planText(ui.planDate));document.body.appendChild(a);a.click();a.remove();break;}
     case 'lyrics':lyricsModal(D.id);break;
-    case 'lypick':openModal('<h3>Import lyrics from PowerPoint</h3><p class="muted">Pick one or many .pptx files. Each file name should match the song title, for example Total Praise.pptx. The words on the slides become the lyrics. Lyrics are kept on this device.</p><label class="chk"><input type="checkbox" id="ly_skip" checked> The first slide is the title and writer, leave it out</label><label class="chk"><input type="checkbox" id="ly_over"> Replace lyrics that are already saved</label><div class="btns"><button class="btn alt" data-act="mclose">Cancel</button><button class="btn" data-act="lygo">Choose files</button></div>');break;
-    case 'lygo':{LYOPT={skip:document.getElementById('ly_skip').checked,over:document.getElementById('ly_over').checked};document.getElementById('lyFile').click();break;}
+    case 'lypick':openModal('<h3>Import lyrics from PowerPoint</h3><p class="muted">Pick one or many PowerPoint files (.pptx or .ppt). Each file name should match the song title, for example Total Praise.pptx. The words on the slides become the lyrics. Lyrics are kept on this device.</p><label class="chk"><input type="checkbox" id="ly_over"> Replace lyrics that are already saved</label><div class="btns"><button class="btn alt" data-act="mclose">Cancel</button><button class="btn" data-act="lygo">Choose files</button></div>');break;
+    case 'lygo':{LYOPT={skip:false,over:document.getElementById('ly_over').checked};document.getElementById('lyFile').click();break;}
     case 'lyadd':{let n=0;LYMISS.forEach(x=>{const id=uid();putSong({id:id,title:x.title,cat:'choir',st:'out',g:'b'});LY[id]=x.text;n++;});LYMISS=[];saveLy();persist();closeModal();render();toast('Added '+n+' songs to Back Catalog with their lyrics.');break;}
     case 'ytopen':{const s=S.songs.find(x=>x.id===D.id),u=s&&safeUrl(s.yt);if(u)window.open(u,'_blank','noopener');break;}
     case 'lysave':{const v=document.getElementById('m_ly').value;if(v.trim())LY[D.id]=v;else delete LY[D.id];saveLy();closeModal();render();toast('Lyrics saved on this device.');break;}
