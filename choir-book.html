@@ -1,4 +1,5 @@
 <!-- CHANGELOG
+v3.5.0 - Lyrics are now kept under the song title as well as the song, so they survive if a song is rebuilt from the cloud copy. The app asks the phone to keep its storage permanently. After every lyrics import the result window reminds you to Save lyrics file and has a button for it. Backup and export shows how many songs have lyrics on this device.
 v3.4.1 - The About screen now shows the version number in small print.
 v3.4.0 - Members who sign in with the Member PIN now see only Songs, Plan and More. The Attendance and Reports tabs are hidden for them; the Director and Assistant see everything as before.
 v3.3.1 - Help pop-ups mention how to share lyrics.
@@ -651,7 +652,11 @@ function vSongs(){
 }
 const LYK='mzChoirLyrics_v1';let LY={};try{LY=JSON.parse(localStorage.getItem(LYK)||'{}')||{};}catch(e){LY={};}
 let LYS={};
-const getLy=s=>(s&&(LY[s.id]||(LYS[normT(s.title)]||{}).x))||'';
+const LYTK='mzChoirLyricsT_v1';let LYT={};try{LYT=JSON.parse(localStorage.getItem(LYTK)||'{}')||{};}catch(e){LYT={};}
+const hasLocal=s=>!!(s&&(LY[s.id]||LYT[normT(s.title)]));
+const setLy=(s,t)=>{LY[s.id]=t;LYT[normT(s.title)]=t;};
+const getLy=s=>(s&&(LY[s.id]||LYT[normT(s.title)]||(LYS[normT(s.title)]||{}).x))||'';
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
 async function loadShared(){
   try{if(!/^https?:$/.test(location.protocol))return;
     const r=await fetch('choir-lyrics.json?v='+Date.now(),{cache:'no-store'});if(!r.ok)return;
@@ -661,10 +666,11 @@ async function loadShared(){
 function lyricsFileText(){
   const out={};
   Object.keys(LYS).forEach(k=>{out[k]=LYS[k];});
-  S.songs.forEach(s=>{if(LY[s.id])out[normT(s.title)]={t:s.title,x:LY[s.id]};});
+  Object.keys(LYT).forEach(k=>{out[k]={t:(out[k]&&out[k].t)||k,x:LYT[k]};});
+  S.songs.forEach(s=>{const x=LY[s.id]||LYT[normT(s.title)];if(x)out[normT(s.title)]={t:s.title,x:x};});
   return JSON.stringify({v:1,saved:new Date().toISOString(),lyrics:out});
 }
-function saveLy(){try{localStorage.setItem(LYK,JSON.stringify(LY));}catch(e){toast('Could not save lyrics on this device.');}}
+function saveLy(){try{localStorage.setItem(LYK,JSON.stringify(LY));localStorage.setItem(LYTK,JSON.stringify(LYT));}catch(e){toast('Could not save lyrics on this device.');}}
 function lyricsModal(id){
   const s=S.songs.find(x=>x.id===id);if(!s)return;const ed=can('songs');
   openModal('<h3>'+esc(s.title)+'</h3><p class="muted">'+(ed?'Paste the lyrics here, then tap Save. Tap Copy to copy them.':'Tap Copy to copy the lyrics.')+(getLy(s)?'':' No lyrics saved yet.')+'</p><textarea id="m_ly" rows="14"'+(ed?'':' readonly')+' placeholder="Lyrics">'+esc(getLy(s))+'</textarea><div class="btns"><button class="btn alt" data-act="mclose">Close</button>'+(ed?'<button class="btn alt" data-act="lysave" data-id="'+id+'">Save</button>':'')+'<button class="btn" data-act="lycopy">Copy lyrics</button></div>');
@@ -849,13 +855,13 @@ async function lyImport(files){
       m.forEach(s=>{matched.push(name+' to '+s.title);});
       if(!text){bad.push(name+' (no text found)');continue;}
       if(!m.length){miss.push(name);LYMISS.push({title:clean||name,text:text});continue;}
-      let got=false;m.forEach(s=>{if(LY[s.id]&&!LYOPT.over)return;LY[s.id]=text;got=true;});
+      let got=false;m.forEach(s=>{if(hasLocal(s)&&!LYOPT.over)return;setLy(s,text);got=true;});
       if(got)ok++;else skipped++;
     }catch(e){bad.push(name+' ('+e.message+')');}
   }
   saveLy();render();
   openModal('<h3>Lyrics imported</h3><p><b>'+ok+'</b> song'+(ok===1?'':'s')+' updated'+(skipped?', '+skipped+' skipped because lyrics were already saved':'')+'.</p>'+
-    (matched.length?'<p class="muted">Matched:</p><div class="lylist">'+matched.map(esc).join('<br>')+'</div>':'')+(miss.length?'<p class="muted">No matching song for '+miss.length+' file'+(miss.length===1?'':'s')+':</p><div class="lylist">'+miss.map(esc).join('<br>')+'</div>':'')+
+    '<div class="note"><b>Keep these safe.</b> Lyrics are saved on this phone only until you tap Save lyrics file and upload choir-lyrics.json to GitHub next to the app.'+(can('admin')?' <button class="btn alt" data-act="lyrfile">Save lyrics file now</button>':'')+'</div>'+(matched.length?'<p class="muted">Matched:</p><div class="lylist">'+matched.map(esc).join('<br>')+'</div>':'')+(miss.length?'<p class="muted">No matching song for '+miss.length+' file'+(miss.length===1?'':'s')+':</p><div class="lylist">'+miss.map(esc).join('<br>')+'</div>':'')+
     (bad.length?'<p class="muted">Could not read:</p><div class="lylist">'+bad.map(esc).join('<br>')+'</div>':'')+
     '<div class="btns"><button class="btn alt" data-act="mclose">Close</button>'+(miss.length?'<button class="btn" data-act="lyadd">Add the '+miss.length+' as new songs</button>':'')+'</div>');
 }
@@ -1389,7 +1395,7 @@ function vCloud(){
 }
 function vData(){
   return BACK+'<div class="card"><h3>Backup</h3><p class="muted">Save a copy of everything, or restore from a copy. Restoring puts the backup\'s members, songs and marks back; anything added later may remain.</p><div class="btns"><button class="btn" data-act="backup">Save backup file</button><button class="btn alt" data-act="restorepick">Restore from file</button></div><input type="file" id="restoreFile" class="hide" accept=".json,application/json" data-chg="restore"></div>'+
-  '<div class="card"><h3>Spreadsheets</h3><p class="muted">These open in Excel, Numbers and Google Sheets. Reports have their own spreadsheet button on the Reports tab.</p><div class="btns"><button class="btn alt" data-act="csvmembers">Members and contacts</button><button class="btn alt" data-act="csvatt">All attendance</button><button class="btn alt" data-act="csvsongs">Songs and details</button></div></div><div class="card"><h3>Share lyrics with the choir</h3><p class="muted">Tap Save lyrics file, then upload the file choir-lyrics.json to GitHub in the same folder as choir-book.html. Everyone then sees these lyrics in the app. Do this again whenever you add or change lyrics.</p><div class="btns"><button class="btn" data-act="lyrfile">Save lyrics file</button></div></div>'+
+  '<div class="card"><h3>Spreadsheets</h3><p class="muted">These open in Excel, Numbers and Google Sheets. Reports have their own spreadsheet button on the Reports tab.</p><div class="btns"><button class="btn alt" data-act="csvmembers">Members and contacts</button><button class="btn alt" data-act="csvatt">All attendance</button><button class="btn alt" data-act="csvsongs">Songs and details</button></div></div><div class="card"><h3>Share lyrics with the choir</h3><p class="muted">Songs with lyrics on this device: '+S.songs.filter(hasLocal).length+'. Tap Save lyrics file, then upload the file choir-lyrics.json to GitHub in the same folder as choir-book.html. Everyone then sees these lyrics in the app. Do this again whenever you add or change lyrics.</p><div class="btns"><button class="btn" data-act="lyrfile">Save lyrics file</button></div></div>'+
   '<div class="card"><h3>Reset and erase</h3><p class="muted">Save a backup first if you are unsure.</p><div class="btns"><button class="btn dng" data-act="clearsongs">Remove all songs</button><button class="btn dng" data-act="erasedev">Erase this device</button></div></div>';
 }
 function vInstall(){
@@ -1398,7 +1404,7 @@ function vInstall(){
   '<div class="card"><h4>Works without signal</h4><p class="muted">'+sw+' Marks you make without signal are kept on the phone and shared the next time you are online.</p></div>';
 }
 function vAbout(){
-  return BACK+'<div class="card"><h3>About Choir Book</h3><p class="muted">Choir Book is a tool for the Adult Choir and Ensemble at Mt. Zion Baptist Church. It keeps attendance, the song list, and each Sunday\'s order of service.</p><p class="fine">Conceived and created by Henry Gilmore III<br>Version 3.4.1</p></div>'+
+  return BACK+'<div class="card"><h3>About Choir Book</h3><p class="muted">Choir Book is a tool for the Adult Choir and Ensemble at Mt. Zion Baptist Church. It keeps attendance, the song list, and each Sunday\'s order of service.</p><p class="fine">Conceived and created by Henry Gilmore III<br>Version 3.5.0</p></div>'+
   '<div class="card report"><h3>Privacy</h3><h4>What it keeps</h4><p class="muted">Member names, optional phone numbers and email addresses, attendance marks, the song list and Sunday plans, and the sign-in settings (PINs are kept scrambled, never as plain numbers).</p>'+
   '<h4>Where it is kept</h4><p class="muted">On the phone or computer you are using. If the church turns on the shared cloud copy, the same information is also stored in the church\'s own JSONBin account so the others can see it. There is no other server, no advertising, no tracking and no outside analytics.</p>'+
   '<h4>Who can see it</h4><p class="muted">People who have the page and a PIN. Phone numbers and email addresses are shown only to the Director and Assistants. Please get each member\'s permission before adding a phone number or email.</p>'+
@@ -1626,9 +1632,9 @@ document.addEventListener('click',e=>{
     case 'lyrics':lyricsModal(D.id);break;
     case 'lypick':openModal('<h3>Import lyrics from PowerPoint</h3><p class="muted">Pick one or many PowerPoint files (.pptx or .ppt). Each file name should match the song title, for example Total Praise.pptx. The words on the slides become the lyrics. Lyrics are kept on this device.</p><label class="chk"><input type="checkbox" id="ly_over"> Replace lyrics that are already saved</label><div class="btns"><button class="btn alt" data-act="mclose">Cancel</button><button class="btn" data-act="lygo">Choose files</button></div>');break;
     case 'lygo':{LYOPT={skip:false,over:document.getElementById('ly_over').checked};document.getElementById('lyFile').click();break;}
-    case 'lyadd':{let n=0;LYMISS.forEach(x=>{const id=uid();putSong({id:id,title:x.title,cat:'choir',st:'out',g:'b'});LY[id]=x.text;n++;});LYMISS=[];saveLy();persist();closeModal();render();toast('Added '+n+' songs to Back Catalog with their lyrics.');break;}
+    case 'lyadd':{let n=0;LYMISS.forEach(x=>{const id=uid();putSong({id:id,title:x.title,cat:'choir',st:'out',g:'b'});LY[id]=x.text;LYT[normT(x.title)]=x.text;n++;});LYMISS=[];saveLy();persist();closeModal();render();toast('Added '+n+' songs to Back Catalog with their lyrics.');break;}
     case 'ytopen':{const s=S.songs.find(x=>x.id===D.id),u=s&&safeUrl(s.yt);if(u)window.open(u,'_blank','noopener');break;}
-    case 'lysave':{const v=document.getElementById('m_ly').value;if(v.trim())LY[D.id]=v;else delete LY[D.id];saveLy();closeModal();render();toast('Lyrics saved on this device. To share them with everyone, use Save lyrics file under Backup and export.');break;}
+    case 'lysave':{const v=document.getElementById('m_ly').value;{const sg=S.songs.find(x=>x.id===D.id);if(v.trim()){LY[D.id]=v;if(sg)LYT[normT(sg.title)]=v;}else{delete LY[D.id];if(sg)delete LYT[normT(sg.title)];}}saveLy();closeModal();render();toast('Lyrics saved on this device. To share them with everyone, use Save lyrics file under Backup and export.');break;}
     case 'lycopy':{const ta=document.getElementById('m_ly');if(!ta||!ta.value.trim()){toast('No lyrics to copy yet.');break;}const done=()=>toast('Lyrics copied.');if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ta.value).then(done,()=>{ta.select();toast('Press and hold, then tap Copy.');});}else{ta.select();try{document.execCommand('copy');done();}catch(e){toast('Press and hold, then tap Copy.');}}break;}
     case 'movesong':{const s=S.songs.find(x=>x.id===D.id);if(!s)break;if(stOf(s)!==D.v){putSong(Object.assign({},s,{st:D.v}));persist();}closeModal();render();toast('Moved to '+stName(D.v)+'.');break;}
     case 'stf':ui.stf=D.v;render();break;
