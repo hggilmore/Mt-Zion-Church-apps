@@ -1,4 +1,5 @@
 <!-- CHANGELOG
+v3.0.0 - The Plan tab is now Songs for each Sunday. Coming up lists the next Sundays with the group that sings, the hymn and the selections, and the director can plan any Sunday weeks ahead (Plan or Edit button). A Past Sundays list fills itself: once a Sunday has passed, its songs move there with the group name, and it can be filtered by group. Each Sunday has its own group, a Hymn spot and Selections spots. Copy or text the coming Sundays to the choir.
 v2.9.2 - Lyrics import: slide numbers are no longer pulled in; when the first slide holds the title, writer and the first words, only the title and writer lines are left out (not the whole slide); lines inside a slide are kept on separate lines.
 v2.9.1 - Fixed lyrics importing from PowerPoint: line breaks inside a verse (soft returns) were being dropped, so words ran together. Tabs and stray spaces are cleaned up too. Re-import with Replace lyrics that are already saved ticked to fix songs already imported.
 v2.9.0 - Import lyrics from PowerPoint: on the Songs tab, tap Import lyrics and pick one or many .pptx files. Each file is matched to a song by its file name, the slide text becomes the lyrics (the title slide can be left out), and files with no matching song can be added as new songs. Lyrics stay on the device.
@@ -137,6 +138,10 @@ nav button.on .ic{background:var(--lav)}
 .seg .sA.on{background:var(--copper);border-color:var(--copper);color:#fff}
 .seg .sE.on{background:var(--gray);border-color:var(--gray);color:#fff}
 .lylist{max-height:160px;overflow:auto;font-size:14px;padding:8px;border:1px solid var(--line);border-radius:8px;margin:4px 0}
+.sunhead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.sunrow{display:grid;grid-template-columns:58px 1fr;gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+.sunlab{font-size:12px;font-weight:700;color:var(--copper);padding-top:3px}
+.plmode{margin-bottom:6px}
 .lyrow{display:flex;gap:6px;margin-top:3px}
 .lybtn.yt{background:var(--copper);border-color:var(--copper);color:#fff}
 .lybtn{display:block;padding:2px 10px;border-radius:999px;border:1px solid var(--edge);background:#fff;color:var(--mute);font-size:12px;font-weight:600}
@@ -283,13 +288,13 @@ function importMsg(r){return 'Added '+r.add+', moved '+r.moved+', already correc
 const ROLES={director:'Director',assistant:'Assistant',member:'Member (view only)'};
 const PERMS={director:['check','att','plan','songs','roster','msg','admin'],assistant:['check','att','plan','songs','roster','msg'],member:[]};
 const NEED={tog:'check',mark:'att',allp:'att',clearday:'att',cpush:'check',
-  pmove:'plan',prem:'plan',padd:'plan',pnote:'plan',pnotesave:'plan',pickadd:'plan',
+  pmove:'plan',pedit:'plan',paddh:'plan',padds:'plan',prem:'plan',padd:'plan',pnote:'plan',pnotesave:'plan',pickadd:'plan',
   addsongs:'songs',savesongs:'songs',savesong:'songs',movesong:'songs',lysave:'songs',
   importsongs:'admin',runimport:'admin',clearsongs:'admin',delsong:'admin',
   addmembers:'roster',savemembers:'roster',savemem:'roster',delmem:'admin',
   backup:'admin',restorepick:'admin',cnew:'admin',cpull:'admin',csvmembers:'admin',csvatt:'admin',csvsongs:'admin',
   erasedev:'admin',invite:'admin',setpin:'admin',savepin:'admin',rmpin:'admin',pinsoff:'admin',msgcopy:'msg',msgflag:'msg'};
-const NEEDCHG={grp:'att',note:'att',theme:'plan',restore:'admin',lyfiles:'songs',msg:'msg',msgset:'msg'};
+const NEEDCHG={plgrp:'plan',grp:'att',note:'att',theme:'plan',restore:'admin',lyfiles:'songs',msg:'msg',msgset:'msg'};
 const KEEPSHOWN={tog:1,mark:1};
 function importList(text){
   let cur=null,add=0,moved=0,same=0,removed=0;
@@ -526,7 +531,7 @@ function eligible(g,r){
 
 /* ---------- ui state ---------- */
 const now0=new Date();
-const ui={collapsed:{},pickY:0,tab:'songs',y:now0.getFullYear(),m:now0.getMonth()+1,selDate:null,onlyMonth:false,q:'',cloudMsg:'',rep:{vp:'all',type:'att',period:'month',svc:'all',grp:'all',weeks:'12',never:false},planDate:null,stf:'cur',gpf:'all',pk:{cat:'all',st:'cur',sort:'az',q:''},msg:{vp:'all',aud:'all',flag:false,tpl:'reh',text:null}};
+const ui={collapsed:{},pickY:0,tab:'songs',y:now0.getFullYear(),m:now0.getMonth()+1,selDate:null,onlyMonth:false,q:'',cloudMsg:'',rep:{vp:'all',type:'att',period:'month',svc:'all',grp:'all',weeks:'12',never:false},pmode:'up',upN:8,archG:'all',planDate:null,stf:'cur',gpf:'all',pk:{cat:'all',st:'cur',sort:'az',q:''},msg:{vp:'all',aud:'all',flag:false,tpl:'reh',text:null}};
 if(ui.y<MIN.y||(ui.y===MIN.y&&ui.m<MIN.m)){ui.y=MIN.y;ui.m=MIN.m;}
 const modal=document.getElementById('modal');
 function openModal(html){modal.innerHTML='<div class="sheet">'+html+'</div>';modal.classList.add('show');}
@@ -556,7 +561,7 @@ function pickerHtml(){
 function centerChip(){const c=document.querySelector('.chips'),x=c&&c.querySelector('.chip.sel');if(c&&x)c.scrollLeft=x.offsetLeft-(c.clientWidth-x.offsetWidth)/2;}
 function updRefresh(){const rb=document.getElementById('refreshBtn');if(rb)rb.classList.toggle('hide',!(C.binId&&C.key));}
 function showMonthBar(){
-  if(ui.tab==='songs'||ui.tab==='att'||ui.tab==='plan')return true;
+  if(ui.tab==='songs'||ui.tab==='att'||(ui.tab==='plan'&&ui.pmode==='edit'))return true;
   if(ui.tab==='rep'){const R=ui.rep;if(R.type==='grid'||R.type==='sheet')return true;if(R.type==='att'||R.type==='songs'||R.type==='most')return R.period!=='all';}
   return false;
 }
@@ -646,80 +651,55 @@ function occCard(k){
       if(m.am===mo&&m.ad===dy)out.push(esc(m.name)+', anniversary '+MN[mo-1]+' '+dy);});}
   return out.length?'<div class="card noprint occ"><h4>This week</h4><p class="muted">'+out.join('<br>')+'</p></div>':'';
 }
-function planText(k){
-  const r=S.days[k],list=ordered(r);
-  let t='Mt. Zion Baptist Church, Sunday, '+fmtLong(k)+(r&&r.theme?'. '+r.theme:'')+'\n';
-  if(!list.length)return t+'No songs planned yet.';
-  list.forEach((s,i)=>{const n=r.sn&&r.sn[s.id],d=planLine(s,r);t+=(i+1)+'. '+s.title+(d?' ('+d+')':'')+(n?'. '+n:'')+'\n';});
+function planBody(k){
+  const r=S.days[k],list=ordered(r),hy=list.filter(s=>s.cat==='hymn'),se=list.filter(s=>s.cat!=='hymn');
+  const grp=r&&r.group&&r.group!=='none'?DGS[r.group]:'';
+  const ln=s=>{const n=r.sn&&r.sn[s.id],d=planLine(s,r);return s.title+(d?' ('+d+')':'')+(n?'. '+n:'');};
+  let t=WDL[0]+', '+MN[pk(k).getMonth()]+' '+pk(k).getDate()+(grp?', '+grp:'')+(r&&r.theme?'. '+r.theme:'')+'\n';
+  if(!list.length)return t+'Songs not chosen yet.';
+  hy.forEach(s=>{t+='Hymn: '+ln(s)+'\n';});
+  se.forEach((s,i)=>{t+=(i+1)+'. '+ln(s)+'\n';});
   return t.trim();
 }
-let LYOPT={skip:true,over:false},LYMISS=[];
-function u16(b,o){return b[o]|(b[o+1]<<8);}
-function u32(b,o){return (b[o]|(b[o+1]<<8)|(b[o+2]<<16)|(b[o+3]<<24))>>>0;}
-async function zipRead(buf){
-  const b=new Uint8Array(buf);let e=-1;
-  for(let i=b.length-22;i>=Math.max(0,b.length-70000);i--){if(u32(b,i)===0x06054b50){e=i;break;}}
-  if(e<0)throw new Error('not a PowerPoint file');
-  const n=u16(b,e+10);let o=u32(b,e+16);const out={};const dec=new TextDecoder();
-  for(let i=0;i<n;i++){
-    if(u32(b,o)!==0x02014b50)break;
-    const meth=u16(b,o+10),csz=u32(b,o+20),nl=u16(b,o+28),xl=u16(b,o+30),cl=u16(b,o+32),lo=u32(b,o+42);
-    const name=dec.decode(b.subarray(o+46,o+46+nl));
-    out[name]={meth:meth,csz:csz,lo:lo};o+=46+nl+xl+cl;
+function planText(k){return 'Mt. Zion Baptist Church\n'+planBody(k);}
+function planAllText(ks){
+  const L=ks.filter(k=>S.days[k]&&(S.days[k].songs||[]).length);
+  if(!L.length)return 'No songs have been chosen yet.';
+  return 'Mt. Zion Choir, songs for the coming Sundays\n\n'+L.map(planBody).join('\n\n');
+}
+function sundaysFrom(k,n){
+  const d=pk(k),x=new Date(d.getFullYear(),d.getMonth(),d.getDate()),out=[];
+  while(x.getDay()!==0)x.setDate(x.getDate()+1);
+  for(let i=0;i<n;i++){out.push(dkey(x.getFullYear(),x.getMonth()+1,x.getDate()));x.setDate(x.getDate()+7);}
+  return out;
+}
+function sunBlock(k,ed){
+  const r=S.days[k],list=ordered(r),hy=list.filter(s=>s.cat==='hymn'),se=list.filter(s=>s.cat!=='hymn');
+  const d=pk(k),grp=r&&r.group==='none'?'No choir this Sunday':(r&&r.group?DGS[r.group]:'');
+  const lk=s=>{const l=linkBtn(s.yt,'YouTube')+linkBtn(s.aud,'Audio');return l?'<div class="plinks">'+l+'</div>':'';};
+  let h='<div class="card sun"><div class="sunhead"><div><h3 class="dayhead">Sunday, '+MN[d.getMonth()]+' '+d.getDate()+(d.getFullYear()!==new Date().getFullYear()?', '+d.getFullYear():'')+'</h3><p class="muted">'+(grp?'<b>'+esc(grp)+'</b>':'Group not chosen yet')+(r&&r.theme?'. '+esc(r.theme):'')+'</p></div>'+(ed?'<button class="btn alt sm" data-act="pedit" data-k="'+k+'">'+(list.length?'Edit':'Plan')+'</button>':'')+'</div>';
+  if(!list.length)return h+'<p class="muted">No songs chosen yet.</p></div>';
+  hy.forEach(s=>{h+='<div class="sunrow"><span class="sunlab">Hymn</span><div><div class="pltitle">'+esc(s.title)+'</div>'+lk(s)+'</div></div>';});
+  se.forEach((s,i)=>{const n=r.sn&&r.sn[s.id];h+='<div class="sunrow"><span class="sunlab">Song '+(i+1)+'</span><div><div class="pltitle">'+esc(s.title)+'</div>'+(n?'<div class="plnote">'+esc(n)+'</div>':'')+lk(s)+'</div></div>';});
+  return h+'</div>';
+}
+function vPlan(){
+  if(ui.pmode==='edit')return vPlanEdit();
+  const tk=todayKey(),ed=can('plan');
+  let h='<div class="pills plmode"><button class="pill'+(ui.pmode==='arch'?'':' on')+'" data-act="pmode" data-v="up">Coming up</button><button class="pill'+(ui.pmode==='arch'?' on':'')+'" data-act="pmode" data-v="arch">Past Sundays</button></div>';
+  if(ui.pmode==='arch'){
+    const ks=Object.keys(S.days).filter(k=>k<tk&&S.days[k].type==='sun'&&(S.days[k].songs||[]).length&&(ui.archG==='all'||S.days[k].group===ui.archG)).sort().reverse();
+    h+='<div class="pills gppills">'+[['all','All groups']].concat(Object.keys(DGS).filter(k=>k!=='none').map(k=>[k,DGS[k]])).map(x=>'<button class="pill sm'+(ui.archG===x[0]?' on':'')+'" data-act="archg" data-v="'+x[0]+'">'+esc(x[1])+'</button>').join('')+'</div>';
+    if(!ks.length)return h+'<div class="card"><p class="muted">Nothing here yet. After a Sunday has passed, its songs move here by themselves, with the name of the group that sang.</p></div>';
+    ks.forEach(k=>{h+=sunBlock(k,ed);});
+    return h;
   }
-  const get=async nm=>{const f=out[nm];if(!f)return null;const ln=u16(b,f.lo+26),lx=u16(b,f.lo+28),s=f.lo+30+ln+lx,d=b.subarray(s,s+f.csz);
-    if(f.meth===0)return dec.decode(d);
-    const bs=new Response(d).body.pipeThrough(new DecompressionStream('deflate-raw'));return new Response(bs).text();};
-  return {names:Object.keys(out),get:get};
-}
-const xmlDec=t=>t.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&#(\d+);/g,(m,c)=>String.fromCharCode(+c)).replace(/&amp;/g,'&');
-function slideLines(x){
-  const lines=[];
-  (x.match(/<a:p[ >][\s\S]*?<\/a:p>/g)||[]).forEach(p=>{
-    p=p.replace(/<a:fld\b[^>]*type="(?:slidenum|datetime[^"]*)"[^>]*>[\s\S]*?<\/a:fld>/g,'');
-    let t='';const re=/<a:t(?:\s[^>]*)?>([\s\S]*?)<\/a:t>|<a:br[\s>\/]|<a:tab\s*\/>/g;let m;
-    while((m=re.exec(p))){t+=m[1]!==undefined?xmlDec(m[1]):(m[0].indexOf('<a:br')===0?'\n':' ');}
-    t=t.replace(/_x000B_/g,'\n').replace(/\u000b/g,'\n').replace(/[ \t]+\n/g,'\n').replace(/\n[ \t]+/g,'\n');
-    t=t.replace(/\s+$/,'');if(t.trim())lines.push(t);
-  });
-  return lines;
-}
-async function pptxLyrics(file,skip){
-  const z=await zipRead(await file.arrayBuffer());
-  let order=[];
-  try{
-    const pr=await z.get('ppt/presentation.xml'),rl=await z.get('ppt/_rels/presentation.xml.rels');
-    const map={};(rl.match(/<Relationship [^>]*>/g)||[]).forEach(r=>{const i=/Id="([^"]+)"/.exec(r),t=/Target="([^"]+)"/.exec(r);if(i&&t)map[i[1]]=t[1];});
-    (pr.match(/<p:sldId [^>]*>/g)||[]).forEach(s=>{const m=/r:id="([^"]+)"/.exec(s);if(m&&map[m[1]])order.push('ppt/'+map[m[1]].replace(/^\/?(ppt\/)?/,''));});
-  }catch(e){order=[];}
-  if(!order.length)order=z.names.filter(n=>/^ppt\/slides\/slide\d+\.xml$/.test(n)).sort((a,b)=>parseInt(a.match(/(\d+)\.xml/)[1])-parseInt(b.match(/(\d+)\.xml/)[1]));
-  const parts=[];
-  for(let i=0;i<order.length;i++){const x=await z.get(order[i]);if(!x)continue;let L=slideLines(x);if(skip&&i===0)L=L.length>2?L.slice(2):[];const t=L.join('\n');if(t)parts.push(t);}
-  return parts.join('\n\n');
-}
-async function lyImport(files){
-  if(!files||!files.length)return;
-  if(typeof DecompressionStream!=='function'){openModal('<h3>Cannot read PowerPoint here</h3><p class="muted">This browser is too old to open PowerPoint files. Update your phone or try Safari or Chrome.</p><div class="btns"><button class="btn" data-act="mclose">Close</button></div>');return;}
-  toast('Reading '+files.length+' file'+(files.length===1?'':'s')+'...');
-  let ok=0,skipped=0;const miss=[],bad=[];LYMISS=[];
-  for(const f of Array.from(files)){
-    const name=f.name.replace(/\.pptx$/i,'');
-    try{
-      const text=await pptxLyrics(f,LYOPT.skip);
-      const clean=name.replace(/\s*\(.*?\)\s*/g,' ').replace(/^\s*\d+[\s.\-_]+/,'').trim();
-      const keys=[normT(name),normT(clean)];
-      const m=S.songs.filter(s=>keys.indexOf(normT(s.title))>=0);
-      if(!text){bad.push(name+' (no text found)');continue;}
-      if(!m.length){miss.push(name);LYMISS.push({title:clean||name,text:text});continue;}
-      let got=false;m.forEach(s=>{if(LY[s.id]&&!LYOPT.over)return;LY[s.id]=text;got=true;});
-      if(got)ok++;else skipped++;
-    }catch(e){bad.push(name+' ('+e.message+')');}
-  }
-  saveLy();render();
-  openModal('<h3>Lyrics imported</h3><p><b>'+ok+'</b> song'+(ok===1?'':'s')+' updated'+(skipped?', '+skipped+' skipped because lyrics were already saved':'')+'.</p>'+
-    (miss.length?'<p class="muted">No matching song for '+miss.length+' file'+(miss.length===1?'':'s')+':</p><div class="lylist">'+miss.map(esc).join('<br>')+'</div>':'')+
-    (bad.length?'<p class="muted">Could not read:</p><div class="lylist">'+bad.map(esc).join('<br>')+'</div>':'')+
-    '<div class="btns"><button class="btn alt" data-act="mclose">Close</button>'+(miss.length?'<button class="btn" data-act="lyadd">Add the '+miss.length+' as new songs</button>':'')+'</div>');
+  const all=sundaysFrom(tk,ui.upN),ks=all.filter(k=>ed||(S.days[k]&&(S.days[k].songs||[]).length));
+  h+='<p class="muted">'+(ed?'Tap Plan to choose the group, the hymn and the selections for any Sunday, even weeks ahead.':'Songs the choir is singing on the coming Sundays.')+'</p>';
+  if(!ks.length)h+='<div class="card"><p class="muted">No songs have been chosen for the coming Sundays yet.</p></div>';
+  ks.forEach(k=>{h+=sunBlock(k,ed);});
+  h+='<div class="btns noprint"><button class="btn alt" data-act="pmore">Show more Sundays</button><button class="btn alt" data-act="plcopyall">Copy the list</button><button class="btn alt" data-act="plsmsall">Text the list</button></div>';
+  return h;
 }
 function stSelect(v){return '<select id="m_st">'+STS.map(x=>'<option value="'+x[0]+'"'+(x[0]===v?' selected':'')+'>'+x[1]+'</option>').join('')+'</select>';}
 function gpSelect(v,dis){return '<select id="m_gp"'+(dis||'')+'>'+GPS.map(x=>'<option value="'+x[0]+'"'+(x[0]===(v||'b')?' selected':'')+'>'+x[1]+'</option>').join('')+'</select>';}
@@ -1066,23 +1046,26 @@ function planText(k){
   list.forEach((s,i)=>{const n=r.sn&&r.sn[s.id];t+=(i+1)+'. '+s.title+' ('+planLine(s,r)+')'+(n?' - '+n:'')+'\n';});
   return t;
 }
-function vPlan(){
+function vPlanEdit(){
   const suns=daysOf(ui.y,ui.m,0),tk=todayKey();
   if(suns.indexOf(ui.planDate)<0)ui.planDate=suns.find(x=>x>=tk)||suns[suns.length-1];
   const k=ui.planDate,r=S.days[k],list=ordered(r);
-  let h='<div class="chips">'+suns.map((x,i)=>'<button class="chip'+(x===k?' sel':'')+(x===tk?' today':'')+'" data-act="plandate" data-k="'+x+'" aria-label="'+ORD[i]+' Sunday, '+fmt(x)+'"><span>'+ORD[i]+'</span><b>'+fmt(x)+'</b></button>').join('')+'</div>';
+  let h='<div class="btns noprint"><button class="btn alt sm" data-act="pmode" data-v="up">Back to coming up</button></div><div class="chips">'+suns.map((x,i)=>'<button class="chip'+(x===k?' sel':'')+(x===tk?' today':'')+'" data-act="plandate" data-k="'+x+'" aria-label="'+ORD[i]+' Sunday, '+fmt(x)+'"><span>'+ORD[i]+'</span><b>'+fmt(x)+'</b></button>').join('')+'</div>';
   h+=occCard(k);
-  h+='<div class="card noprint"><h3 class="dayhead">Sunday, '+MN[pk(k).getMonth()]+' '+pk(k).getDate()+'</h3><p class="muted">'+esc(DGS[(r&&r.group)||'adult'])+(list.length?', '+list.length+(list.length===1?' song':' songs'):'')+'</p><label>Theme or occasion</label><input data-chg="theme" value="'+esc((r&&r.theme)||'')+'" placeholder="Example: Family and Friends Day">';
-  if(!list.length)h+='<p class="muted">No songs yet. Tap Add song, or check songs off on the Songs tab.</p>';
-  list.forEach((s,i)=>{
-    const n=r.sn&&r.sn[s.id],d=planLine(s,r),lk=linkBtn(s.yt,'YouTube')+linkBtn(s.lyr,'Lyrics')+linkBtn(s.aud,'Audio');
-    h+='<div class="plitem"><div class="plno">'+(i+1)+'</div><div><div class="pltitle">'+esc(s.title)+'</div><div class="plmeta">'+esc(d)+'</div>'+(n?'<div class="plnote">'+esc(n)+'</div>':'')+(lk?'<div class="plinks">'+lk+'</div>':'')+'</div><div class="plbtns">'+
-      '<button class="sq" data-act="pmove" data-i="'+i+'" data-d="-1" aria-label="Move '+esc(s.title)+' up"'+(i===0?' disabled':'')+'>'+IC.up+'</button>'+
-      '<button class="sq" data-act="pmove" data-i="'+i+'" data-d="1" aria-label="Move '+esc(s.title)+' down"'+(i===list.length-1?' disabled':'')+'>'+IC.down+'</button>'+
+  h+='<div class="card noprint"><h3 class="dayhead">Sunday, '+MN[pk(k).getMonth()]+' '+pk(k).getDate()+'</h3><label>Which group sings</label><select data-chg="plgrp">'+(r?'':'<option value="">Choose a group</option>')+Object.keys(DGS).map(k=>'<option value="'+k+'"'+(r&&r.group===k?' selected':'')+'>'+(k==='none'?'No choir this Sunday':DGS[k])+'</option>').join('')+'</select><label>Theme or occasion</label><input data-chg="theme" value="'+esc((r&&r.theme)||'')+'" placeholder="Example: Family and Friends Day">';
+  const isHy=s=>s.cat==='hymn',same=(x,y)=>list[x]&&list[y]&&isHy(list[x])===isHy(list[y]);
+  const item=(s)=>{
+    const i=list.indexOf(s),n=r.sn&&r.sn[s.id],d=planLine(s,r),lk=linkBtn(s.yt,'YouTube')+linkBtn(s.lyr,'Lyrics')+linkBtn(s.aud,'Audio');
+    return '<div class="plitem"><div class="plno">'+(isHy(s)?'H':(list.filter(x=>!isHy(x)).indexOf(s)+1))+'</div><div><div class="pltitle">'+esc(s.title)+'</div><div class="plmeta">'+esc(d)+'</div>'+(n?'<div class="plnote">'+esc(n)+'</div>':'')+(lk?'<div class="plinks">'+lk+'</div>':'')+'</div><div class="plbtns">'+
+      '<button class="sq" data-act="pmove" data-i="'+i+'" data-d="-1" aria-label="Move '+esc(s.title)+' up"'+(same(i,i-1)?'':' disabled')+'>'+IC.up+'</button>'+
+      '<button class="sq" data-act="pmove" data-i="'+i+'" data-d="1" aria-label="Move '+esc(s.title)+' down"'+(same(i,i+1)?'':' disabled')+'>'+IC.down+'</button>'+
       '<button class="sq" data-act="pnote" data-id="'+s.id+'" aria-label="Note for '+esc(s.title)+'">'+IC.note+'</button>'+
       '<button class="sq" data-act="prem" data-id="'+s.id+'" aria-label="Remove '+esc(s.title)+'">'+IC.x+'</button></div></div>';
-  });
-  h+='<div class="btns"><button class="btn" data-act="padd">Add song</button><button class="btn alt" data-act="print">Print</button><button class="btn alt" data-act="share" data-src="planOut">Share as text</button></div><div class="btns"><button class="btn alt" data-act="plcopy">Copy song list</button><button class="btn alt" data-act="plsms">Text to media team</button></div></div>';
+  };
+  const hy=list.filter(isHy),se=list.filter(s=>!isHy(s));
+  h+='<h4 class="sechead">Hymn</h4>'+(hy.length?hy.map(item).join(''):'<p class="muted">No hymn chosen yet.</p>');
+  h+='<h4 class="sechead">Selections</h4>'+(se.length?se.map(item).join(''):'<p class="muted">No selections chosen yet.</p>');
+  h+='<div class="btns"><button class="btn" data-act="paddh">Add hymn</button><button class="btn" data-act="padds">Add selection</button></div><div class="btns"><button class="btn alt" data-act="print">Print</button><button class="btn alt" data-act="share" data-src="planOut">Share as text</button></div><div class="btns"><button class="btn alt" data-act="plcopy">Copy song list</button><button class="btn alt" data-act="plsms">Text to media team</button></div></div>';
   h+='<div class="card report" id="planOut"><h2>Mt. Zion Baptist Church</h2><h3>Order of service</h3><p class="muted">'+esc(WDL[0]+', '+fmtLong(k))+(r&&r.theme?'. '+esc(r.theme):'')+(r&&r.group&&r.group!=='none'?'. '+esc(DGS[r.group]):'')+'</p>';
   if(!list.length)h+='<p class="muted">No songs planned yet.</p>';
   else{h+='<table class="plprint"><tr><th>#</th><th>Song</th><th>Details</th></tr>';list.forEach((s,i)=>{const n=r.sn&&r.sn[s.id];h+='<tr><td>'+(i+1)+'</td><td><b>'+esc(s.title)+'</b></td><td>'+esc(planLine(s,r))+(n?'<br>'+esc(n):'')+'</td></tr>';});h+='</table>';}
@@ -1348,7 +1331,7 @@ document.addEventListener('click',e=>{
     case 'tab':
       if(D.tab==='msg'&&!can('msg')){toast('Messages are for the director and assistants.');break;}
       if((D.tab==='access'||D.tab==='data')&&!can('admin')){toast('Only the director can open this.');break;}
-      ui.tab=D.tab;render();window.scrollTo(0,0);break;
+      ui.tab=D.tab;if(D.tab==='plan')ui.pmode='up';render();window.scrollTo(0,0);break;
     case 'pickmonth':ui.pickY=ui.y;openModal(pickerHtml());break;
     case 'pyear':ui.pickY+=Number(D.d);openModal(pickerHtml());break;
     case 'setmonth':ui.y=ui.pickY;ui.m=Number(D.m);ui.selDate=null;closeModal();render();break;
@@ -1412,11 +1395,22 @@ document.addEventListener('click',e=>{
     case 'clearday':{confirmBox('Clear all attendance marks for this date?','Clear',()=>{const r=getDay(ui.selDate,selType());Object.keys(r.att).forEach(id=>dayPut(ui.selDate,selType(),'a:'+id,undefined));persist();render();});break;}
     case 'plandate':ui.planDate=D.k;render();break;
     case 'padd':openModal(pickHtml());applyPick();break;
+    case 'paddh':ui.pk.cat='hymn';ui.pk.st='all';openModal(pickHtml());applyPick();break;
+    case 'padds':ui.pk.cat='all';ui.pk.st='cur';openModal(pickHtml());applyPick();break;
+    case 'pmode':ui.pmode=D.v;render();window.scrollTo(0,0);break;
+    case 'pedit':{ui.planDate=D.k;const d=pk(D.k);ui.y=d.getFullYear();ui.m=d.getMonth()+1;ui.pmode='edit';render();window.scrollTo(0,0);break;}
+    case 'pmore':ui.upN+=8;render();break;
+    case 'archg':ui.archG=D.v;render();break;
+    case 'plcopyall':{const t=planAllText(sundaysFrom(todayKey(),ui.upN));if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>toast('Copied. Paste it into a text or email.'),()=>toast('Copy is not available here.'));else toast('Copy is not available here.');break;}
+    case 'plsmsall':{const a=document.createElement('a');a.href='sms:?&body='+encodeURIComponent(planAllText(sundaysFrom(todayKey(),ui.upN)));document.body.appendChild(a);a.click();a.remove();break;}
     case 'pickcat':ui.pk.cat=D.v;openModal(pickHtml());applyPick();break;
     case 'picksort':ui.pk.sort=D.v;openModal(pickHtml());applyPick();break;
     case 'pickadd':{
-      const r=getDay(ui.planDate,'sun'),ids=ordered(r).map(s=>s.id);
-      setSongOn(ui.planDate,D.id,true);ids.push(D.id);r.order=ids;r.T.o=tick();
+      const r=getDay(ui.planDate,'sun');let ids=ordered(r).map(s=>s.id);
+      setSongOn(ui.planDate,D.id,true);
+      const sg=S.songs.find(x=>x.id===D.id),isH=x=>{const q=S.songs.find(y=>y.id===x);return q&&q.cat==='hymn';};
+      if(sg&&sg.cat==='hymn'){const hn=ids.filter(isH);ids=hn.concat([D.id],ids.filter(x=>hn.indexOf(x)<0));}else ids.push(D.id);
+      r.order=ids;r.T.o=tick();
       persist();t.remove();render();toast('Added.');break;}
     case 'pmove':{const r=getDay(ui.planDate,'sun'),ids=ordered(r).map(s=>s.id),i=+D.i,j=i+(+D.d);if(j<0||j>=ids.length)break;const x=ids[i];ids[i]=ids[j];ids[j]=x;dayPut(ui.planDate,'sun','o',ids);persist();render();break;}
     case 'prem':setSongOn(ui.planDate,D.id,false);persist();render();break;
@@ -1473,6 +1467,7 @@ document.addEventListener('change',e=>{
   switch(t.dataset.chg){
     case 'grp':dayPut(ui.selDate,selType(),'g',t.value);persist();render();break;
     case 'note':dayPut(ui.selDate,selType(),'n',t.value.trim());persist();break;
+    case 'plgrp':if(t.value){dayPut(ui.planDate,'sun','g',t.value);persist();render();}break;
     case 'theme':dayPut(ui.planDate,'sun','th',t.value.trim());persist();break;
     case 'rep':ui.rep[t.dataset.f]=t.type==='checkbox'?t.checked:t.value;render();break;
     case 'cfg':if(t.type==='checkbox')C[t.dataset.f]=t.checked;else{C[t.dataset.f]=t.value.trim();if(t.dataset.f==='binId')C.base=0;}saveCloudCfg();updRefresh();break;
