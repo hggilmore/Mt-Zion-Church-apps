@@ -1,5 +1,5 @@
 /* Choir Book offline helper. Keep this file in the same folder as choir-book.html. */
-const CACHE='mz-choir-v3.5.0';
+const CACHE='mz-choir-v3.6.2';
 const PRE=['./','manifest.webmanifest','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>{
   e.waitUntil(caches.open(CACHE).then(c=>Promise.all(PRE.map(u=>c.add(u).catch(()=>{})))).then(()=>self.skipWaiting()));

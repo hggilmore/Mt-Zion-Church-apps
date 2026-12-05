@@ -1,4 +1,7 @@
 <!-- CHANGELOG
+v2.0.0 - Member manual only. Director and Assistant instructions moved to a separate Director's Guide (choir-book-director-guide.html). Covers install, Songs, Plan and Rehearsal, More and troubleshooting.
+v1.4.1 - Added how to delete a rehearsal or remove one group.
+v1.4.0 - Added Rehearsal songs (Plan tab) to the Plan section, Quick Start and step by step jobs.
 v1.3.1 - Added a troubleshooting row for lyrics that disappear from a phone.
 v1.3.0 - Members now see only Songs, Plan and More; Attendance and Reports are for the Director and Assistant.
 v1.2.0 - Sharing lyrics with everyone (choir-lyrics.json), updated how often the app refreshes, and a lyrics troubleshooting row.
@@ -11,7 +14,7 @@ v1.0.0 - First manual for Choir Book v3.1.0: what the app is, how to install it,
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Choir Book Manual</title>
+<title>Choir Book Member Manual</title>
 <style>
 :root{--blue:#0086FF;--purple:#410942;--copper:#A95D4D;--lav:#E9BFF5;--navy:#10152B;--gray:#3F3F3F;--bg:#FAF7F5;--line:#E4DAD6}
 *{box-sizing:border-box}
@@ -49,72 +52,26 @@ footer{text-align:center;color:#777;font-size:14px;padding:0 16px 40px}
 </style>
 </head>
 <body>
-<header><div class="in"><h1>Choir Book Manual</h1><p>Mt. Zion Baptist Church, Adult Choir, Ensemble, Women's Choir and Men's Choir</p></div></header>
+<header><div class="in"><h1>Choir Book Member Manual</h1><p>Mt. Zion Baptist Church, Adult Choir, Ensemble, Women's Choir and Men's Choir</p></div></header>
 <div class="printbar"><button onclick="window.print()">Print or save as PDF</button></div>
-<nav class="toc"><div class="box"><h2>In this manual</h2><p style="margin:0 0 8px"><a href="#quick"><b>Quick Start Guide</b></a> (one page)</p><ol>
-<li><a href="#what">What Choir Book is</a></li>
-<li><a href="#roles">Who can do what</a></li>
-<li><a href="#install">Installing it on your phone</a></li>
-<li><a href="#cloud">The shared cloud copy (Director setup)</a></li>
-<li><a href="#songs">Songs tab</a></li>
-<li><a href="#att">Attendance tab</a></li>
-<li><a href="#plan">Plan tab, songs for each Sunday</a></li>
-<li><a href="#rep">Reports tab</a></li>
-<li><a href="#more">More tab</a></li>
-<li><a href="#tasks">Step by step: common jobs</a></li>
-<li><a href="#help">When something goes wrong</a></li>
-</ol></div></nav>
+<nav class="toc"><div class="box"><h2>In this manual</h2><p style="margin:0 0 8px"><a href="#quick"><b>Quick Start Guide</b></a> (one page)</p><ol><li><a href="#what">1. What Choir Book is</a></li><li><a href="#install">2. Installing it on your phone</a></li><li><a href="#songs">3. Songs tab</a></li><li><a href="#plan">4. Plan tab, songs for each Sunday and rehearsals</a></li><li><a href="#more">5. More tab</a></li><li><a href="#help">6. When something goes wrong</a></li></ol></div></nav>
 <main>
-
 <h2 class="sec" id="quick" style="margin-top:28px">Quick Start Guide</h2>
-<h3>For choir members</h3>
 <div class="card">
 <ol>
 <li><b>Open the link</b> you were sent, in Safari on iPhone or Chrome on Android.</li>
 <li><b>Put it on your home screen.</b> iPhone: tap the Share button, then Add to Home Screen. Android: tap the three dots, then Add to Home screen.</li>
 <li><b>Sign in</b> with the Member PIN the Director gave you.</li>
+<li><b>See what we are rehearsing.</b> Tap <b>Plan</b>, then <b>Rehearsal</b> for the songs your group should practice before the next rehearsal.</li>
 <li><b>See what we are singing.</b> Tap <b>Plan</b>. Coming up lists each Sunday with the group, the hymn and the selections.</li>
 <li><b>Learn the songs.</b> Tap <b>Songs</b>. Tap <b>YouTube</b> to hear a song, or <b>Lyrics</b> to read the words.</li>
 </ol>
 <p>That is all you need. You can look but you cannot change anything, so you cannot break it.</p>
 </div>
-<h3>For the Director and Assistant, first day checklist</h3>
-<div class="card">
-<ol>
-<li><b>Connect the shared copy.</b> More, then Shared cloud copy. Paste the Bin ID and key, then tap Sync now. Do this from your github.io address (section 4).</li>
-<li><b>Add the choir.</b> More, then Members. Use Import CSV file or Add members. Set each person's groups and voice part.</li>
-<li><b>Turn on sign-in.</b> More, then Sign-in and roles. Set the Director, Assistant and Member PINs.</li>
-<li><b>Plan the next Sundays.</b> Plan tab, then Plan beside a Sunday. Pick the group, the hymn and the selections.</li>
-<li><b>Send the invitation.</b> Shared cloud copy, then Copy invitation link, and text it to the choir.</li>
-<li><b>Each week:</b> mark attendance on the Attendance tab, tap the boxes on the Songs tab for what was sung, and plan the next Sundays on the Plan tab.</li>
-</ol>
-</div>
-
 <h2 class="sec" id="what">1. What Choir Book is</h2>
-<p>Choir Book is one app that keeps everything the choirs need in one place: who is in each choir, who came to rehearsal and Sunday service, every song we sing, and what we are singing each Sunday. It works for the Adult Choir, the Ensemble, the Women's Choir and the Men's Choir. A person can belong to more than one group.</p>
-<div class="card">
-<h3>What it does for you</h3>
-<ul>
-<li><b>Songs:</b> the full song list, sorted into Current Repertoire, On the Docket and Back Catalog, with YouTube links and lyrics.</li>
-<li><b>Attendance:</b> mark each person Present, Absent or Excused for Sunday services and Thursday rehearsals.</li>
-<li><b>Plan:</b> choose the hymn and selections for any Sunday, even weeks ahead, so everyone knows what we are singing. Past Sundays file themselves into an archive.</li>
-<li><b>Reports:</b> attendance, songs sung, songs to bring back, sign-in sheets, birthdays and a roster, all printable.</li>
-<li><b>Messages:</b> reminders and "we have missed you" notes that open in your own Messages or Mail app.</li>
-</ul>
-</div>
-<p>It is a web page, not a store app. There is nothing to download from the App Store. You open a link, and you can put an icon on your home screen.</p>
-
-<h2 class="sec" id="roles">2. Who can do what</h2>
-<p>Each person signs in with a PIN that matches their role. The Director sets the PINs.</p>
-<table>
-<tr><th>Role</th><th>What they can do</th></tr>
-<tr><td>Director</td><td>Everything, including PINs, backups, importing, erasing and deleting.</td></tr>
-<tr><td>Assistant</td><td>Take attendance, check off songs, plan Sundays, add songs and members, change song status, and send messages. Cannot change PINs or erase data.</td></tr>
-<tr><td>Member (view only)</td><td>Sees the Songs, Plan and More tabs: songs, lyrics, YouTube links, the coming Sundays and past Sundays. Cannot change anything. The Attendance and Reports tabs are hidden, and phone numbers and emails are not shown.</td></tr>
-</table>
-<div class="note"><b>Good to know.</b> PINs keep honest mistakes out. They are not bank level security, so do not store anything private in the app that you would not want a trusted choir member to see.</div>
-
-<h2 class="sec" id="install">3. Installing it on your phone</h2>
+<p>Choir Book is the choir's home on your phone. It shows the songs we sing, the words and a recording to learn each one, what we are singing each Sunday, and what to practice before the next rehearsal. It works for the Adult Choir, the Ensemble, the Women's Choir and the Men's Choir.</p>
+<p>It is a web page, not a store app. You open a link, and you can put an icon on your home screen. You can look at everything but you cannot change anything, so you cannot break it.</p>
+<h2 class="sec" id="install">2. Installing it on your phone</h2>
 <p>You will receive a link that ends in <b>choir-book.html</b>. Open that link, then put an icon on your home screen so it opens like an app.</p>
 <h3>iPhone or iPad</h3>
 <ol>
@@ -131,190 +88,36 @@ footer{text-align:center;color:#777;font-size:14px;padding:0 16px 40px}
 </ol>
 <h3>Computer</h3>
 <p>Open the link in any browser and bookmark it. Nothing to install.</p>
-<div class="tip"><b>Pick one way to open it.</b> The Safari tab and the home screen icon keep separate copies of the data on the phone. Choose one and always use that one. If the shared cloud copy is connected (next section), both stay current anyway.</div>
-<h3>Working without signal</h3>
-<p>If the Director uploaded the small file <b>sw.js</b> next to the page, the app opens even with no signal. Marks you make offline stay on your phone and are shared the next time you are online.</p>
-
-<h2 class="sec" id="cloud">4. The shared cloud copy (Director setup)</h2>
-<p>This is what lets everyone see the same song plans. You set it up once. Choir members just open the invitation link.</p>
-<div class="note"><b>Important.</b> Do this from your github.io address in your own browser. It does not work inside a preview window.</div>
-<h3>One time setup</h3>
-<ol>
-<li>Go to <b>jsonbin.io</b> and sign in. Copy your <b>Master Key</b> from the API Keys page.</li>
-<li>In Choir Book, go to <b>More</b>, then <b>Shared cloud copy</b>.</li>
-<li>Tap <span class="btn">Create new bin</span>, or create a bin on jsonbin.io and paste its <b>Bin ID</b>.</li>
-<li>Set the key type to <b>Master Key</b> and paste the key.</li>
-<li>Tick <b>Save to the cloud automatically after changes</b>.</li>
-<li>Tap <span class="btn">Sync now</span>. It should say it worked.</li>
-</ol>
-<h3>Sending it to the choir</h3>
-<ol>
-<li>On the same screen, find <b>Invitation link</b> and tap <span class="btn">Copy invitation link</span>.</li>
-<li>Text or email that link to your choir members. When they open it, the app connects by itself. They never type a Bin ID or key.</li>
-<li>For people who should only look, first create a read only <b>Access Key</b> in JSONBin, choose key type <b>Access Key</b>, paste it, and then copy the link.</li>
-</ol>
-<div class="tip"><b>Send the invitation only to people you trust.</b> The link carries the key.</div>
-<h3>How often it saves and refreshes</h3>
-<p>The app loads the cloud copy when it opens. After you make a change it saves to the cloud about 15 seconds later. It does not refresh by itself while it is open, so tap <b>Refresh</b> (top right, next to Help) to get the newest plans. Tap <b>Sync now</b> on the cloud screen to save right away. The free JSONBin plan allows a limited number of requests in total, so do not tap Sync repeatedly.</p>
-
-<h2 class="sec" id="songs">5. Songs tab</h2>
-<p>This is the choir library. Every song lives in one of three lists, and you can switch between them at the top.</p>
-<table>
-<tr><th>List</th><th>Meaning</th></tr>
-<tr><td>Current Repertoire</td><td>Songs the choir is singing now.</td></tr>
-<tr><td>On the Docket</td><td>Songs coming up that we are learning or considering.</td></tr>
-<tr><td>Back Catalog</td><td>Everything else we know but are not singing right now, including hymns.</td></tr>
-</table>
-<p>Songs are also grouped by kind: Hymns, Spirituals and Choir Selections. Tap a heading to open or close it.</p>
-<h3>What is on the screen</h3>
+<div class="tip"><b>Pick one way to open it.</b> The Safari tab and the home screen icon keep separate copies on the phone. Choose one and always use that one.</div>
+<h2 class="sec" id="songs">3. Songs tab</h2>
+<p>This is the choir library. Songs are in three lists at the top: Current Repertoire (singing now), On the Docket (coming up) and Back Catalog (everything else, including hymns).</p>
 <ul>
-<li><b>Group buttons:</b> Everyone, Adult Choir, Ensemble, Women's Choir, Men's Choir, to see the songs for one group.</li>
+<li><b>Group buttons:</b> choose Everyone or your own choir to see its songs.</li>
 <li><b>Search:</b> type part of a title.</li>
-<li><b>Sung this month:</b> shows only the songs checked off in the month shown.</li>
-<li><b>Lyrics button:</b> opens the words. Tap <b>Copy</b> to copy them for slides or texts. A purple Lyrics button means lyrics are saved.</li>
-<li><b>YouTube button:</b> opens the recording for that song so singers can learn it.</li>
-<li><b>Boxes on the right:</b> one box for each Sunday of the month. Tap a box to mark that the song was sung that Sunday. The song then shows how many times it has been sung and when it was last sung.</li>
+<li><b>Lyrics button:</b> opens the words. Tap <b>Copy</b> to copy them. A purple Lyrics button means words are available.</li>
+<li><b>YouTube button:</b> opens a recording so you can learn the song.</li>
 </ul>
-<h3>Song details (tap a song title)</h3>
-<ul>
-<li>Change the title, kind, which group sings it, key, tempo and solo.</li>
-<li><b>Move to:</b> one tap moves the song between Current Repertoire, On the Docket and Back Catalog.</li>
-<li>Paste a <b>YouTube link</b>, or tap Search YouTube to find one.</li>
-<li>Add a note and a PowerPoint file name for your own reference.</li>
-</ul>
-<h3>Adding and importing</h3>
-<ul>
-<li><b>Add songs</b> (on each heading): type or paste titles, one per line.</li>
-<li><b>Import song list</b> (Director): paste a whole list with section lines such as == HYMNS ==.</li>
-<li><b>Import lyrics</b>: pick PowerPoint files (.pptx or the older .ppt). The file name should match the song title. The words come in with the same line breaks, including the title and writer on the first slide, with no slide numbers. Lyrics stay on the device you imported them on until the Director shares them (see Backup and export in section 9).</li>
-</ul>
-<div class="tip"><b>Pasting lyrics.</b> Open a song's Lyrics, paste, and tap Save. Line breaks and blank lines are kept exactly as you paste them.</div>
-
-<h2 class="sec" id="att">6. Attendance tab (Director and Assistant only)</h2>
-<p>Use this for Sunday services and Thursday rehearsals.</p>
-<ol>
-<li>Use the arrows at the top to pick the month.</li>
-<li>Tap a date chip. Sundays and Thursdays are listed.</li>
-<li>Under <b>Who sang</b> (Sunday) or <b>Who rehearsed</b> (Thursday), choose the group. Members of that group appear, sorted by voice part.</li>
-<li>For each person tap <b>Present</b>, <b>Absent</b> or <b>Excused</b>. Tap the same one again to clear it.</li>
-<li>Tap <b>Mark all unmarked Present</b> to save time, then change the exceptions.</li>
-<li>Add a <b>Note</b> if you want, such as "Anniversary Sunday."</li>
-</ol>
-<p>A bar at the top of the list shows how many are present, absent, excused and not yet marked. The app also flags members who have missed several weeks in a row (you choose how many under Messages), and shows birthdays and anniversaries for the week.</p>
-
-<h2 class="sec" id="plan">7. Plan tab, songs for each Sunday</h2>
-<p>This is the window the whole choir looks at to see what we are singing.</p>
+<div class="tip"><b>No lyrics showing?</b> Tap <b>Refresh</b> at the top. If a song still has none, the Director has not added them yet.</div>
+<h2 class="sec" id="plan">4. Plan tab, songs for each Sunday and rehearsals</h2>
+<p>Three buttons at the top: <b>Coming up</b>, <b>Rehearsal</b> and <b>Past Sundays</b>.</p>
+<h3>Rehearsal</h3>
+<p>Shows the songs to practice before each coming rehearsal. Each group has its own list, so find your choir's name under the date. Rehearsals can be on a Thursday, a Sunday or another night. Tap <b>Lyrics</b> or <b>YouTube</b> under a song to practice it.</p>
 <h3>Coming up</h3>
-<p>Shows the next Sundays, each with the group that sings, the hymn, and the selections. Tap <b>Show more Sundays</b> to look further ahead. Anyone can look. <b>Copy the list</b> and <b>Text the list</b> send the whole schedule to the choir.</p>
-<h3>Planning a Sunday (Director and Assistant)</h3>
-<ol>
-<li>On <b>Coming up</b>, tap <b>Plan</b> beside the Sunday. It can be next week or three months away.</li>
-<li>Choose <b>Which group sings</b>. Different groups sing on different Sundays.</li>
-<li>Optional: type a <b>Theme or occasion</b>.</li>
-<li>Tap <b>Add hymn</b> and pick the hymn. The hymn list opens with all hymns shown.</li>
-<li>Tap <b>Add selection</b> for each of the two or three selections. Songs from Current Repertoire show first.</li>
-<li>Use the up and down arrows to set the order, the note button for a note, and the X to remove a song.</li>
-<li>Tap <b>Back to coming up</b> when you are done.</li>
-</ol>
-<p>You can also <b>Print</b>, <b>Share as text</b>, <b>Copy song list</b> or <b>Text to media team</b> for that Sunday.</p>
-<h3>Past Sundays (the archive)</h3>
-<p>You never move anything by hand. Once a Sunday has passed, its songs move into <b>Past Sundays</b> by themselves, with the name of the group that sang. Use the group buttons to look at one group's history. A planned song only counts as "last sung" after its Sunday passes.</p>
-
-<h2 class="sec" id="rep">8. Reports tab (Director and Assistant only)</h2>
-<p>Pick a report, set the choices that appear, and then print it or save it as a PDF, share it as text, or download a spreadsheet.</p>
-<table>
-<tr><th>Report</th><th>What it shows</th></tr>
-<tr><td>Attendance summary</td><td>Present, absent and excused counts for each member.</td></tr>
-<tr><td>Attendance by date</td><td>A grid of the selected month, one column per date.</td></tr>
-<tr><td>Attendance trend by month</td><td>How turnout changes over the months.</td></tr>
-<tr><td>Songs sung</td><td>Songs checked off for the period.</td></tr>
-<tr><td>Most sung songs</td><td>Ranking by number of times sung.</td></tr>
-<tr><td>Songs to bring back</td><td>Songs not sung in the last 4 weeks to a year, with an option for songs never sung.</td></tr>
-<tr><td>Monthly song sheet</td><td>A printable sheet of the month's songs.</td></tr>
-<tr><td>Rehearsal sign-in sheet</td><td>A printable paper sign-in list.</td></tr>
-<tr><td>Birthdays and anniversaries</td><td>Dates by month.</td></tr>
-<tr><td>Lyrics needed</td><td>Current and docket songs with no lyrics saved yet.</td></tr>
-<tr><td>Choir roster with phone numbers</td><td>For the Director and Assistant only.</td></tr>
-</table>
-
-<h2 class="sec" id="more">9. More tab</h2>
-<p>The top shows your role and whether you are signed in. Tap <b>Sign out</b> if you share a device.</p>
-<h3>Members</h3>
-<ul>
-<li>See everyone with their groups, grouped by voice part. Tap a name to open the details.</li>
-<li><b>Add members:</b> choose the groups and section, then type or paste names one per line. You can add a phone number and email on the same line, separated by commas.</li>
-<li><b>Import CSV file:</b> bring in a spreadsheet of names, phone numbers and emails. See the steps in section 10.</li>
-<li>In a member's details you can set groups (tick as many as apply), section, birthday, wedding anniversary, phone, email, and whether the person is Active. Mark someone <b>Inactive</b> instead of deleting them to keep their history.</li>
-</ul>
-<h3>Messages</h3>
-<p>Pick who to write to (a group, a voice part, or only members who missed several in a row), pick a message such as Rehearsal reminder, Sunday reminder or We have missed you, and edit the words if you like. Each person gets their own <b>Text</b> and <b>Email</b> button that opens your own Messages or Mail app. You tap Send. Nothing is sent without you.</p>
-<h3>Sign-in and roles (Director)</h3>
-<p>Set a Director PIN to turn on sign-in. Then set an Assistant PIN and a Member PIN. A PIN is 4 to 8 digits. Once someone signs in, the app stays open on that device for 30 days.</p>
-<h3>Shared cloud copy</h3>
-<p>See section 4.</p>
-<h3>Backup and export (Director)</h3>
-<ul>
-<li><b>Save backup file:</b> a complete copy of everything. Do this before any big change.</li>
-<li><b>Restore from file:</b> puts a backup back.</li>
-<li><b>Save lyrics file:</b> makes <b>choir-lyrics.json</b>. Upload it to GitHub in the same folder as choir-book.html, and everyone sees those lyrics in the app. Repeat whenever lyrics change.</li>
-<li><b>Spreadsheets:</b> members and contacts, all attendance, and songs, ready for Excel, Numbers or Google Sheets.</li>
-<li><b>Reset and erase:</b> removes all songs or erases this device. Back up first.</li>
-</ul>
-<h3>Install on your iPhone and About and privacy</h3>
-<p>The install steps and a plain explanation of what the app keeps and who can see it.</p>
-
-<h2 class="sec" id="tasks">10. Step by step: common jobs</h2>
-<div class="card">
-<h3>Plan the hymn and selections for a future Sunday</h3>
-<ol><li>Plan tab, then <b>Coming up</b>.</li><li>Find the Sunday and tap <b>Plan</b>. Use Show more Sundays if it is far off.</li><li>Choose the group, then Add hymn and Add selection.</li><li>Back to coming up. Tap <b>Text the list</b> to send it to the choir.</li></ol>
-</div>
-<div class="card">
-<h3>Take attendance at rehearsal</h3>
-<ol><li>Attendance tab, tap the Thursday.</li><li>Choose the group that rehearsed.</li><li>Tap <b>Mark all unmarked Present</b>, then mark the absent and excused.</li></ol>
-</div>
-<div class="card">
-<h3>Move a song from the docket to the current list</h3>
-<ol><li>Songs tab, tap the song title.</li><li>Under <b>Move to</b>, tap <b>Current Repertoire</b>.</li></ol>
-</div>
-<div class="card">
-<h3>Add a YouTube link to a song</h3>
-<ol><li>Tap the song title.</li><li>Paste the address in <b>YouTube link</b>, or tap Search YouTube, find the video and copy its address.</li><li>Tap <b>Save</b>. A YouTube button now shows under the song.</li></ol>
-</div>
-<div class="card">
-<h3>Import lyrics from PowerPoint</h3>
-<ol><li>Name each file like the song, for example <b>Total Praise.pptx</b>.</li><li>Songs tab, tap <b>Import lyrics</b>.</li><li>Tick <b>Replace lyrics that are already saved</b> only if you want to overwrite.</li><li>Tap <b>Choose files</b> and pick one or many files.</li><li>Read the result window. It lists which file went to which song and which files had no match. Tap <b>Add as new songs</b> for the unmatched ones.</li></ol>
-</div>
-<div class="card">
-<h3>Import members from a CSV file</h3>
-<ol><li>In your spreadsheet, put headings in the first row: <b>Name</b> (or First Name and Last Name), <b>Phone</b> and <b>Email</b>. Optional extra columns: Group, Section, Birthday, Anniversary.</li><li>Save it as <b>CSV</b>.</li><li>More, then Members, then <b>Import CSV file</b>.</li><li>Read the preview. Choose the group and section for new people if the file does not have them.</li><li>Leave <b>Replace phone and email</b> unticked unless you want the file to overwrite what is saved. Tap <b>Import</b>.</li></ol>
-<p>People already in the app are matched by name, and only blank fields are filled in.</p>
-</div>
-<div class="card">
-<h3>Send a rehearsal reminder</h3>
-<ol><li>More, then <b>Messages</b>.</li><li>Choose who, then <b>Rehearsal reminder</b>.</li><li>Tap <b>Text</b> beside each name, then Send in your Messages app.</li></ol>
-</div>
-<div class="card">
-<h3>Print a sign-in sheet</h3>
-<ol><li>Reports tab, choose <b>Rehearsal sign-in sheet</b>.</li><li>Choose the group and section.</li><li>Tap <b>Print or save as PDF</b>.</li></ol>
-</div>
-<div class="card">
-<h3>Keep a safety copy</h3>
-<ol><li>More, then <b>Backup and export</b>.</li><li>Tap <b>Save backup file</b> and keep the file somewhere safe, such as your email or Drive.</li></ol>
-</div>
-
-<h2 class="sec" id="help">11. When something goes wrong</h2>
+<p>Shows the next Sundays, each with the group that sings, the hymn and the selections. Tap <b>Show more Sundays</b> to look further ahead.</p>
+<h3>Past Sundays</h3>
+<p>Once a Sunday has passed, its songs move here by themselves, with the name of the group that sang.</p>
+<p>Tap <b>Refresh</b> (top right, next to Help) to see the newest plans.</p>
+<h2 class="sec" id="more">5. More tab</h2>
+<p>The top shows that you are signed in. Tap <b>Sign out</b> if you share a device. You will also find the install steps and a plain explanation of what the app keeps and who can see it (About and privacy).</p>
+<h2 class="sec" id="help">6. When something goes wrong</h2>
 <table>
 <tr><th>Problem</th><th>What to try</th></tr>
-<tr><td>"Could not reach the cloud"</td><td>Open the app from your github.io address, not from a preview or a saved file. Check the Bin ID and key for extra spaces.</td></tr>
-<tr><td>Cannot change anything</td><td>You are signed in as Member (view only). Ask the Director for the Assistant PIN if you need to edit.</td></tr>
-<tr><td>"Set the Director PIN first" on another phone</td><td>That phone does not have the sign-in settings yet. On the Director's phone tap Sync now, then on the other phone open the invitation link again and tap Sync now.</td></tr>
-<tr><td>Lyrics did not appear after import</td><td>The file name did not match a song. Read the result window; use Add as new songs, or rename the file to match the song title. Lyrics are saved on the device where you imported them.</td></tr>
-<tr><td>Members do not see lyrics</td><td>Lyrics are private to a device until the Director taps Save lyrics file (More, Backup and export) and uploads choir-lyrics.json to GitHub next to the app. Then tap Refresh.</td></tr>
-<tr><td>Lyrics I imported disappeared</td><td>Lyrics are stored in the phone browser, and a phone can clear that storage, or you may be using a different copy of the app (Safari, the home screen icon, or a link opened inside Messages). The safe fix is to tap <b>Save lyrics file</b> after every import and upload choir-lyrics.json to GitHub. The shared file never disappears.</td></tr>
-<tr><td>A song or member shows twice</td><td>Open the extra one and delete it (Director), or mark a member Inactive.</td></tr>
-<tr><td>Two phones show different things</td><td>Tap Sync now on both. The app merges changes from several people at once.</td></tr>
-<tr><td>Data seems missing on the home screen icon</td><td>You were using Safari before. The icon and Safari keep separate copies. Connect the cloud copy, or use only one.</td></tr>
-<tr><td>No signal</td><td>Keep working. Your marks stay on the phone and share when you are back online, if sw.js was uploaded.</td></tr>
+<tr><td>Cannot change anything</td><td>That is normal. Members can look but not change. Ask the Director if something needs to be corrected.</td></tr>
+<tr><td>Plans or songs look old</td><td>Tap <b>Refresh</b> at the top right, next to Help.</td></tr>
+<tr><td>I do not see lyrics</td><td>Tap <b>Refresh</b>. If a song still has none, the Director has not added them yet.</td></tr>
+<tr><td>The PIN does not work</td><td>Check with the Director that you have the Member PIN, and type it again carefully.</td></tr>
+<tr><td>My data seems missing on the home screen icon</td><td>The Safari tab and the home screen icon are separate copies. Open the invitation link again from the icon you use, then tap Refresh.</td></tr>
+<tr><td>No signal</td><td>The app may still open. Tap Refresh when you are back online.</td></tr>
 </table>
 <p>If you are stuck, take a screenshot and send it to the media director.</p>
 </main>
