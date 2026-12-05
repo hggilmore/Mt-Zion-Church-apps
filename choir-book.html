@@ -1,4 +1,5 @@
 <!-- CHANGELOG
+v3.7.0 - Times. Each Sunday has a service time and each rehearsal group has a rehearsal time, shown with the date on Coming up, Rehearsal, the order of service and the copied or texted lists. The Plan tab is now called Planning.
 v3.6.2 - Director and Assistant instructions now live in a separate Director's Guide (choir-book-director-guide.html). The Help window shows a Director's Guide button only to the Director and Assistant; members see the Member Manual only.
 v3.6.1 - Rehearsals can be deleted. A Delete this rehearsal button (with a confirmation) clears every group for that night, and each group has a Remove group button.
 v3.6.0 - Rehearsal songs. Plan tab, Rehearsal: choose songs for the next rehearsal on any date (Thursday, Sunday or another night), with separate song lists for each group, so several groups can rehearse the same night with different songs. Everyone can see the coming rehearsals; the Director and Assistant plan them. Copy or text the rehearsal list.
@@ -255,7 +256,7 @@ tr{page-break-inside:avoid}
 <nav aria-label="Main">
 <button data-act="tab" data-tab="songs"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></span><span>Songs</span></button>
 <button data-act="tab" data-tab="att"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9z"/><path d="M9 14l2 2 4-4"/></svg></span><span>Attendance</span></button>
-<button data-act="tab" data-tab="plan"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h2M4 12h2M4 18h2M9 6h11M9 12h11M9 18h11"/></svg></span><span>Plan</span></button>
+<button data-act="tab" data-tab="plan"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h2M4 12h2M4 18h2M9 6h11M9 12h11M9 18h11"/></svg></span><span>Planning</span></button>
 <button data-act="tab" data-tab="rep"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M9.5 12h6M9.5 16h6"/></svg></span><span>Reports</span></button>
 <button data-act="tab" data-tab="more"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/></svg></span><span>More</span></button>
 </nav>
@@ -314,7 +315,7 @@ const NEED={tog:'check',mark:'att',allp:'att',clearday:'att',cpush:'check',
   addmembers:'roster',memcsvpick:'roster',memcsvgo:'roster',savemembers:'roster',savemem:'roster',delmem:'admin',
   backup:'admin',restorepick:'admin',cnew:'admin',cpull:'admin',csvmembers:'admin',csvatt:'admin',csvsongs:'admin',lyrfile:'admin',
   erasedev:'admin',invite:'admin',setpin:'admin',savepin:'admin',rmpin:'admin',pinsoff:'admin',msgcopy:'msg',msgflag:'msg'};
-const NEEDCHG={memcsv:'roster',rhdate:'plan',rhgrp:'plan',rhnote:'plan',plgrp:'plan',grp:'att',note:'att',theme:'plan',restore:'admin',lyfiles:'songs',msg:'msg',msgset:'msg'};
+const NEEDCHG={memcsv:'roster',rhtime:'plan',sntime:'plan',rhdate:'plan',rhgrp:'plan',rhnote:'plan',plgrp:'plan',grp:'att',note:'att',theme:'plan',restore:'admin',lyfiles:'songs',msg:'msg',msgset:'msg'};
 const KEEPSHOWN={tog:1,mark:1};
 function importList(text){
   let cur=null,add=0,moved=0,same=0,removed=0;
@@ -341,7 +342,7 @@ let lastT=0;
 function tick(){lastT=Math.max(Date.now(),lastT+1);return lastT;}
 function blank(){return {v:2,members:[],songs:[],days:{},dm:{},ds:{},cfg:{pins:{t:0},set:{t:0}},updated:0};}
 function upDay(r,base){
-  r.att=r.att||{};r.songs=r.songs||[];r.order=r.order||[];r.sn=r.sn||{};r.theme=r.theme||'';r.note=r.note||'';
+  r.att=r.att||{};r.songs=r.songs||[];r.order=r.order||[];r.sn=r.sn||{};r.theme=r.theme||'';r.time=r.time||'';r.note=r.note||'';
   if(!r.group)r.group=r.type==='sun'?'adult':'none';
   if(!r.T){r.T={g:base};if(r.note)r.T.n=base;Object.keys(r.att).forEach(i=>{r.T['a:'+i]=base;});r.songs.forEach(i=>{r.T['s:'+i]=base;});}
   r.songs.sort();
@@ -416,19 +417,20 @@ function persist(){
 const typeOf=k=>pk(k).getDay()===0?'sun':'thu';
 function getDay(k,type){
   let r=S.days[k];
-  if(!r)r=S.days[k]={type:type||typeOf(k),group:(type||typeOf(k))==='sun'?'adult':'none',att:{},songs:[],order:[],sn:{},theme:'',note:'',T:{}};
+  if(!r)r=S.days[k]={type:type||typeOf(k),group:(type||typeOf(k))==='sun'?'adult':'none',att:{},songs:[],order:[],sn:{},theme:'',time:'',note:'',T:{}};
   return r;
 }
 const RGS=['adult','ensemble','both','womens','mens','aw'];
-const isRh=p=>p.indexOf('rs:')===0||p.indexOf('ro:')===0||p.indexOf('rn:')===0;
-function rhX(r,g){return (r&&r.rh&&r.rh[g])||{songs:[],order:[],note:''};}
-function rhEnsure(r,g){r.rh=r.rh||{};return r.rh[g]=r.rh[g]||{songs:[],order:[],note:''};}
+const isRh=p=>p.indexOf('rs:')===0||p.indexOf('ro:')===0||p.indexOf('rn:')===0||p.indexOf('rt:')===0;
+function rhX(r,g){return (r&&r.rh&&r.rh[g])||{songs:[],order:[],note:'',time:''};}
+function rhEnsure(r,g){r.rh=r.rh||{};return r.rh[g]=r.rh[g]||{songs:[],order:[],note:'',time:''};}
 function rhGet(r,p){const k=p.slice(0,2),rest=p.slice(3);
-  if(k==='ro')return rhX(r,rest).order;if(k==='rn')return rhX(r,rest).note;
+  if(k==='ro')return rhX(r,rest).order;if(k==='rn')return rhX(r,rest).note;if(k==='rt')return rhX(r,rest).time||'';
   const i=rest.indexOf(':'),g=rest.slice(0,i),id=rest.slice(i+1);return rhX(r,g).songs.indexOf(id)>=0?1:undefined;}
 function rhSet(r,p,v){const k=p.slice(0,2),rest=p.slice(3);
   if(k==='ro'){rhEnsure(r,rest).order=Array.isArray(v)?v.slice():[];return;}
   if(k==='rn'){rhEnsure(r,rest).note=v||'';return;}
+  if(k==='rt'){rhEnsure(r,rest).time=v||'';return;}
   const i=rest.indexOf(':'),g=rest.slice(0,i),id=rest.slice(i+1),x=rhEnsure(r,g),j=x.songs.indexOf(id);
   if(v&&j<0){x.songs.push(id);x.songs.sort();}if(!v&&j>=0)x.songs.splice(j,1);}
 function rhOrdered(r,g){
@@ -439,7 +441,7 @@ function rhOrdered(r,g){
 const rhGroups=r=>RGS.filter(g=>rhX(r,g).songs.length);
 function dget(r,p){
   if(isRh(p))return rhGet(r,p);
-  if(p==='g')return r.group;if(p==='n')return r.note;if(p==='th')return r.theme;if(p==='o')return r.order;
+  if(p==='g')return r.group;if(p==='n')return r.note;if(p==='th')return r.theme;if(p==='tm')return r.time;if(p==='o')return r.order;
   const i=p.indexOf(':'),k=p.slice(0,i),id=p.slice(i+1);
   if(k==='a')return r.att[id];
   if(k==='s')return r.songs.indexOf(id)>=0?1:undefined;
@@ -450,6 +452,7 @@ function dset(r,p,v){
   if(p==='g'){r.group=v===undefined?'none':v;return;}
   if(p==='n'){r.note=v||'';return;}
   if(p==='th'){r.theme=v||'';return;}
+  if(p==='tm'){r.time=v||'';return;}
   if(p==='o'){r.order=Array.isArray(v)?v.slice():[];return;}
   const i=p.indexOf(':'),k=p.slice(0,i),id=p.slice(i+1);
   if(k==='a'){if(v===undefined)delete r.att[id];else r.att[id]=v;}
@@ -716,7 +719,7 @@ function planBody(k){
   const r=S.days[k],list=ordered(r),hy=list.filter(s=>s.cat==='hymn'),se=list.filter(s=>s.cat!=='hymn');
   const grp=r&&r.group&&r.group!=='none'?DGS[r.group]:'';
   const ln=s=>{const n=r.sn&&r.sn[s.id],d=planLine(s,r);return s.title+(d?' ('+d+')':'')+(n?'. '+n:'');};
-  let t=WDL[0]+', '+MN[pk(k).getMonth()]+' '+pk(k).getDate()+(grp?', '+grp:'')+(r&&r.theme?'. '+r.theme:'')+'\n';
+  let t=WDL[0]+', '+MN[pk(k).getMonth()]+' '+pk(k).getDate()+(r&&r.time?', '+fmtTime(r.time):'')+(grp?', '+grp:'')+(r&&r.theme?'. '+r.theme:'')+'\n';
   if(!list.length)return t+'Songs not chosen yet.';
   hy.forEach(s=>{t+='Hymn: '+ln(s)+'\n';});
   se.forEach((s,i)=>{t+=(i+1)+'. '+ln(s)+'\n';});
@@ -738,19 +741,20 @@ function sunBlock(k,ed){
   const r=S.days[k],list=ordered(r),hy=list.filter(s=>s.cat==='hymn'),se=list.filter(s=>s.cat!=='hymn');
   const d=pk(k),grp=r&&r.group==='none'?'No choir this Sunday':(r&&r.group?DGS[r.group]:'');
   const lk=s=>{const l=linkBtn(s.yt,'YouTube')+linkBtn(s.aud,'Audio');return l?'<div class="plinks">'+l+'</div>':'';};
-  let h='<div class="card sun"><div class="sunhead"><div><h3 class="dayhead">Sunday, '+MN[d.getMonth()]+' '+d.getDate()+(d.getFullYear()!==new Date().getFullYear()?', '+d.getFullYear():'')+'</h3><p class="muted">'+(grp?'<b>'+esc(grp)+'</b>':'Group not chosen yet')+(r&&r.theme?'. '+esc(r.theme):'')+'</p></div>'+(ed?'<button class="btn alt sm" data-act="pedit" data-k="'+k+'">'+(list.length?'Edit':'Plan')+'</button>':'')+'</div>';
+  let h='<div class="card sun"><div class="sunhead"><div><h3 class="dayhead">Sunday, '+MN[d.getMonth()]+' '+d.getDate()+(d.getFullYear()!==new Date().getFullYear()?', '+d.getFullYear():'')+'</h3><p class="muted">'+(grp?'<b>'+esc(grp)+'</b>':'Group not chosen yet')+(r&&r.time?'. '+esc(fmtTime(r.time)):'')+(r&&r.theme?'. '+esc(r.theme):'')+'</p></div>'+(ed?'<button class="btn alt sm" data-act="pedit" data-k="'+k+'">'+(list.length?'Edit':'Plan')+'</button>':'')+'</div>';
   if(!list.length)return h+'<p class="muted">No songs chosen yet.</p></div>';
   hy.forEach(s=>{h+='<div class="sunrow"><span class="sunlab">Hymn</span><div><div class="pltitle">'+esc(s.title)+'</div>'+lk(s)+'</div></div>';});
   se.forEach((s,i)=>{const n=r.sn&&r.sn[s.id];h+='<div class="sunrow"><span class="sunlab">Song '+(i+1)+'</span><div><div class="pltitle">'+esc(s.title)+'</div>'+(n?'<div class="plnote">'+esc(n)+'</div>':'')+lk(s)+'</div></div>';});
   return h+'</div>';
 }
 function rhClear(k,g){const r=getDay(k);const gs=g?[g]:rhGroups(r);
-  gs.forEach(x=>{rhX(r,x).songs.slice().forEach(id=>dayPut(k,r.type,'rs:'+x+':'+id,0));dayPut(k,r.type,'ro:'+x,[]);dayPut(k,r.type,'rn:'+x,'');});}
+  gs.forEach(x=>{rhX(r,x).songs.slice().forEach(id=>dayPut(k,r.type,'rs:'+x+':'+id,0));dayPut(k,r.type,'ro:'+x,[]);dayPut(k,r.type,'rn:'+x,'');dayPut(k,r.type,'rt:'+x,'');});}
+function fmtTime(v){const m=/^(\d{1,2}):(\d{2})$/.exec(v||'');if(!m)return '';let hh=+m[1];const ap=hh>=12?'PM':'AM';hh=hh%12||12;return hh+':'+m[2]+' '+ap;}
 function nextDow(dow){const d=pk(todayKey());while(d.getDay()!==dow)d.setDate(d.getDate()+1);return dkey(d.getFullYear(),d.getMonth()+1,d.getDate());}
 function rhDate(k){const d=pk(k);return WDL[d.getDay()]+', '+MN[d.getMonth()]+' '+d.getDate()+(d.getFullYear()!==new Date().getFullYear()?', '+d.getFullYear():'');}
 function rhBody(k){
   const r=S.days[k],gs=rhGroups(r);let t='Rehearsal, '+rhDate(k)+'\n';
-  gs.forEach(g=>{const x=rhX(r,g);t+=DGS[g]+(x.note?' ('+x.note+')':'')+'\n';rhOrdered(r,g).forEach((s,i)=>{t+=(i+1)+'. '+s.title+'\n';});});
+  gs.forEach(g=>{const x=rhX(r,g);t+=DGS[g]+(x.time?', '+fmtTime(x.time):'')+(x.note?' ('+x.note+')':'')+'\n';rhOrdered(r,g).forEach((s,i)=>{t+=(i+1)+'. '+s.title+'\n';});});
   return t.trim();
 }
 function rhUpcoming(){const tk=todayKey();return Object.keys(S.days).filter(k=>k>=tk&&rhGroups(S.days[k]).length).sort();}
@@ -758,7 +762,7 @@ function rhBlock(k,ed){
   const r=S.days[k],gs=rhGroups(r);
   let h='<div class="card sun"><div class="sunhead"><div><h3 class="dayhead">'+esc(rhDate(k))+'</h3>'+(k===todayKey()?'<p class="muted">Today</p>':'')+'</div>'+(ed?'<button class="btn alt sm" data-act="rhedit" data-k="'+k+'">Edit</button>':'')+'</div>';
   gs.forEach(g=>{const x=rhX(r,g);
-    h+='<div class="rhgrp"><div class="rhname">'+esc(DGS[g])+'</div>'+(x.note?'<div class="plnote">'+esc(x.note)+'</div>':'');
+    h+='<div class="rhgrp"><div class="rhname">'+esc(DGS[g])+(x.time?', '+esc(fmtTime(x.time)):'')+'</div>'+(x.note?'<div class="plnote">'+esc(x.note)+'</div>':'');
     rhOrdered(r,g).forEach((s,i)=>{h+='<div class="sunrow"><span class="sunlab">'+(i+1)+'</span><div><div class="pltitle">'+esc(s.title)+'</div><div class="plinks">'+(getLy(s)?'<button class="lybtn has" data-act="lyrics" data-id="'+s.id+'">Lyrics</button>':'')+linkBtn(s.yt,'YouTube')+linkBtn(s.aud,'Audio')+'</div></div></div>';});
     h+='</div>';});
   return h+'</div>';
@@ -779,7 +783,7 @@ function vRehEdit(){
   const k=ui.planDate,r=S.days[k],gs=rhGroups(r),open=RGS.filter(g=>gs.indexOf(g)<0);
   let h='<div class="btns noprint"><button class="btn alt sm" data-act="pmode" data-v="reh">Back to rehearsals</button></div><div class="card"><h3 class="dayhead">Rehearsal, '+esc(rhDate(k))+'</h3><p class="muted">Choose songs for each group. Groups that rehearse together on this night can each have their own list.</p></div>';
   gs.forEach(g=>{const x=rhX(r,g),list=rhOrdered(r,g);
-    h+='<div class="card"><h3>'+esc(DGS[g])+'</h3><label>Note for this group</label><input type="text" data-chg="rhnote" data-g="'+g+'" value="'+esc(x.note)+'" placeholder="Example: Sopranos first">';
+    h+='<div class="card"><h3>'+esc(DGS[g])+'</h3><label>Rehearsal time</label><input type="time" data-chg="rhtime" data-g="'+g+'" value="'+esc(x.time||'')+'"><label>Note for this group</label><input type="text" data-chg="rhnote" data-g="'+g+'" value="'+esc(x.note)+'" placeholder="Example: Sopranos first">';
     list.forEach((s,i)=>{h+='<div class="plitem"><div class="plno">'+(i+1)+'</div><div><div class="pltitle">'+esc(s.title)+'</div></div><div class="plbtns">'+
       '<button class="sq" data-act="rmove" data-g="'+g+'" data-i="'+i+'" data-d="-1" aria-label="Move up"'+(i?'':' disabled')+'>'+IC.up+'</button>'+
       '<button class="sq" data-act="rmove" data-g="'+g+'" data-i="'+i+'" data-d="1" aria-label="Move down"'+(i<list.length-1?'':' disabled')+'>'+IC.down+'</button>'+
@@ -1000,7 +1004,7 @@ function helpFor(t){
   const H={
    songs:['Songs',['Tap Current Repertoire, On the Docket or Back Catalog at the top to switch lists.','Use the group buttons and the search box to find a song.','Tap Lyrics to read or copy the words. Tap YouTube to hear the song.','Tap a song title to see its details'+(can('songs')?', change them, or move it to another list.':'.'),'The boxes on the right are the Sundays of the month. '+(can('check')?'Tap a box to mark the song as sung that Sunday.':'A filled box means it was sung that Sunday.'),can('songs')?'Add songs with the Add songs button on each heading. Import lyrics reads PowerPoint files (.pptx or .ppt). To share them with everyone, see Backup and export.':'']],
    att:['Attendance',can('att')?['Use the arrows to pick the month, then tap a date.','Choose which group sang or rehearsed.','Tap Present, Absent or Excused for each person. Tap again to clear.','Mark all unmarked Present saves time; then fix the exceptions.','Add a note if you like, such as Anniversary Sunday.']:['You can look at attendance here, but only the Director and Assistant can change it.']],
-   plan:['Songs for each Sunday',ui.pmode==='reh'?['Rehearsal shows the songs for each coming rehearsal, by group.',ed?'Tap Next Thursday, Next Sunday, or pick Another night to plan a rehearsal on any date.':'Only the Director and Assistant plan rehearsals.','Tap Lyrics or YouTube under a song to practice it.','Copy the list or Text the list sends the rehearsal schedule to the choir.']:ui.pmode==='redit'?['Pick a group, then tap Add song. Each group has its own list.','To add another group the same night, use the Add another group box.','Use the arrows to set the order and the X to remove a song.','Tap Back to rehearsals when you are done.']:ui.pmode==='edit'?['Choose which group sings that Sunday.','Add hymn picks the hymn. Add selection picks each of the two or three selections.','Use the arrows to set the order, the note button to add a note, and the X to remove a song.','Tap Back to coming up when you are done.']:(ui.pmode==='arch'?['Past Sundays fills itself. After a Sunday has passed, its songs move here with the group that sang.','Use the group buttons to see one group.']:['Coming up shows the next Sundays with the group, the hymn and the selections.','Tap Show more Sundays to look further ahead.',ed?'Tap Plan beside any Sunday, even months away, to choose the group, hymn and selections.':'Only the Director and Assistant can plan Sundays.','Copy the list or Text the list sends the schedule to the choir.','Past Sundays holds the archive.'])],
+   plan:['Planning',ui.pmode==='reh'?['Rehearsal shows the songs for each coming rehearsal, by group.',ed?'Tap Next Thursday, Next Sunday, or pick Another night to plan a rehearsal on any date.':'Only the Director and Assistant plan rehearsals.','Tap Lyrics or YouTube under a song to practice it.','Copy the list or Text the list sends the rehearsal schedule to the choir.']:ui.pmode==='redit'?['Pick a group, then tap Add song. Each group has its own list.','To add another group the same night, use the Add another group box.','Use the arrows to set the order and the X to remove a song.','Tap Back to rehearsals when you are done.']:ui.pmode==='edit'?['Choose which group sings that Sunday.','Add hymn picks the hymn. Add selection picks each of the two or three selections.','Use the arrows to set the order, the note button to add a note, and the X to remove a song.','Tap Back to coming up when you are done.']:(ui.pmode==='arch'?['Past Sundays fills itself. After a Sunday has passed, its songs move here with the group that sang.','Use the group buttons to see one group.']:['Coming up shows the next Sundays with the group, the hymn and the selections.','Tap Show more Sundays to look further ahead.',ed?'Tap Plan beside any Sunday, even months away, to choose the group, hymn and selections.':'Only the Director and Assistant can plan Sundays.','Copy the list or Text the list sends the schedule to the choir.','Past Sundays holds the archive.'])],
    rep:['Reports',['Pick a report at the top, then set the choices that appear.','Tap Print or save as PDF, Share as text, or Download spreadsheet.','Use the month arrows for reports that cover a month.']],
    more:['More',['Members, Messages, sign-in, the shared cloud copy, backups and install steps are all here.','Tap any line to open it. Tap the arrow at the top left to come back.']],
    mem:['Members',can('roster')?['Tap a name to change groups, voice part, phone, email, birthday and anniversary.','Add members types or pastes names, one per line.','Import CSV file brings in a spreadsheet of names, phone numbers and emails. The first row needs headings such as Name, Phone and Email.','Mark someone Inactive instead of deleting them to keep their history.']:['Tap a name to see their groups and voice part.']],
@@ -1380,7 +1384,7 @@ function planLine(s,r){
 }
 function planText(k){
   const r=S.days[k],list=ordered(r);
-  let t='Mt. Zion Baptist Church\nOrder of service, '+WDL[0]+', '+fmtLong(k)+'\n';
+  let t='Mt. Zion Baptist Church\nOrder of service, '+WDL[0]+', '+fmtLong(k)+(r&&r.time?', '+fmtTime(r.time):'')+'\n';
   if(r&&r.theme)t+=r.theme+'\n';
   t+='\n';
   if(!list.length)t+='No songs planned yet.\n';
@@ -1393,7 +1397,7 @@ function vPlanEdit(){
   const k=ui.planDate,r=S.days[k],list=ordered(r);
   let h='<div class="btns noprint"><button class="btn alt sm" data-act="pmode" data-v="up">Back to coming up</button></div><div class="chips">'+suns.map((x,i)=>'<button class="chip'+(x===k?' sel':'')+(x===tk?' today':'')+'" data-act="plandate" data-k="'+x+'" aria-label="'+ORD[i]+' Sunday, '+fmt(x)+'"><span>'+ORD[i]+'</span><b>'+fmt(x)+'</b></button>').join('')+'</div>';
   h+=occCard(k);
-  h+='<div class="card noprint"><h3 class="dayhead">Sunday, '+MN[pk(k).getMonth()]+' '+pk(k).getDate()+'</h3><label>Which group sings</label><select data-chg="plgrp">'+(r?'':'<option value="">Choose a group</option>')+Object.keys(DGS).map(k=>'<option value="'+k+'"'+(r&&r.group===k?' selected':'')+'>'+(k==='none'?'No choir this Sunday':DGS[k])+'</option>').join('')+'</select><label>Theme or occasion</label><input data-chg="theme" value="'+esc((r&&r.theme)||'')+'" placeholder="Example: Family and Friends Day">';
+  h+='<div class="card noprint"><h3 class="dayhead">Sunday, '+MN[pk(k).getMonth()]+' '+pk(k).getDate()+'</h3><label>Which group sings</label><select data-chg="plgrp">'+(r?'':'<option value="">Choose a group</option>')+Object.keys(DGS).map(k=>'<option value="'+k+'"'+(r&&r.group===k?' selected':'')+'>'+(k==='none'?'No choir this Sunday':DGS[k])+'</option>').join('')+'</select><label>Service time</label><input type="time" data-chg="sntime" value="'+esc((r&&r.time)||'')+'"><label>Theme or occasion</label><input data-chg="theme" value="'+esc((r&&r.theme)||'')+'" placeholder="Example: Family and Friends Day">';
   const isHy=s=>s.cat==='hymn',same=(x,y)=>list[x]&&list[y]&&isHy(list[x])===isHy(list[y]);
   const item=(s)=>{
     const i=list.indexOf(s),n=r.sn&&r.sn[s.id],d=planLine(s,r),lk=linkBtn(s.yt,'YouTube')+linkBtn(s.lyr,'Lyrics')+linkBtn(s.aud,'Audio');
@@ -1407,7 +1411,7 @@ function vPlanEdit(){
   h+='<h4 class="sechead">Hymn</h4>'+(hy.length?hy.map(item).join(''):'<p class="muted">No hymn chosen yet.</p>');
   h+='<h4 class="sechead">Selections</h4>'+(se.length?se.map(item).join(''):'<p class="muted">No selections chosen yet.</p>');
   h+='<div class="btns"><button class="btn" data-act="paddh">Add hymn</button><button class="btn" data-act="padds">Add selection</button></div><div class="btns"><button class="btn alt" data-act="print">Print</button><button class="btn alt" data-act="share" data-src="planOut">Share as text</button></div><div class="btns"><button class="btn alt" data-act="plcopy">Copy song list</button><button class="btn alt" data-act="plsms">Text to media team</button></div></div>';
-  h+='<div class="card report" id="planOut"><h2>Mt. Zion Baptist Church</h2><h3>Order of service</h3><p class="muted">'+esc(WDL[0]+', '+fmtLong(k))+(r&&r.theme?'. '+esc(r.theme):'')+(r&&r.group&&r.group!=='none'?'. '+esc(DGS[r.group]):'')+'</p>';
+  h+='<div class="card report" id="planOut"><h2>Mt. Zion Baptist Church</h2><h3>Order of service</h3><p class="muted">'+esc(WDL[0]+', '+fmtLong(k)+(r&&r.time?', '+fmtTime(r.time):''))+(r&&r.theme?'. '+esc(r.theme):'')+(r&&r.group&&r.group!=='none'?'. '+esc(DGS[r.group]):'')+'</p>';
   if(!list.length)h+='<p class="muted">No songs planned yet.</p>';
   else{h+='<table class="plprint"><tr><th>#</th><th>Song</th><th>Details</th></tr>';list.forEach((s,i)=>{const n=r.sn&&r.sn[s.id];h+='<tr><td>'+(i+1)+'</td><td><b>'+esc(s.title)+'</b></td><td>'+esc(planLine(s,r))+(n?'<br>'+esc(n):'')+'</td></tr>';});h+='</table>';}
   return h+'</div>';
@@ -1476,7 +1480,7 @@ function vInstall(){
   '<div class="card"><h4>Works without signal</h4><p class="muted">'+sw+' Marks you make without signal are kept on the phone and shared the next time you are online.</p></div>';
 }
 function vAbout(){
-  return BACK+'<div class="card"><h3>About Choir Book</h3><p class="muted">Choir Book is a tool for the Adult Choir and Ensemble at Mt. Zion Baptist Church. It keeps attendance, the song list, and each Sunday\'s order of service.</p><p class="fine">Conceived and created by Henry Gilmore III<br>Version 3.6.2</p></div>'+
+  return BACK+'<div class="card"><h3>About Choir Book</h3><p class="muted">Choir Book is a tool for the Adult Choir and Ensemble at Mt. Zion Baptist Church. It keeps attendance, the song list, and each Sunday\'s order of service.</p><p class="fine">Conceived and created by Henry Gilmore III<br>Version 3.7.0</p></div>'+
   '<div class="card report"><h3>Privacy</h3><h4>What it keeps</h4><p class="muted">Member names, optional phone numbers and email addresses, attendance marks, the song list and Sunday plans, and the sign-in settings (PINs are kept scrambled, never as plain numbers).</p>'+
   '<h4>Where it is kept</h4><p class="muted">On the phone or computer you are using. If the church turns on the shared cloud copy, the same information is also stored in the church\'s own JSONBin account so the others can see it. There is no other server, no advertising, no tracking and no outside analytics.</p>'+
   '<h4>Who can see it</h4><p class="muted">People who have the page and a PIN. Phone numbers and email addresses are shown only to the Director and Assistants. Please get each member\'s permission before adding a phone number or email.</p>'+
@@ -1513,7 +1517,7 @@ function vMsg(){
    '<label><input type="checkbox" data-chg="msg" data-f="flag"'+(M.flag?' checked':'')+'> Only members who missed '+N+' or more in a row ('+fl.length+')</label>'+
    '<label>Message</label><select data-chg="msg" data-f="tpl">'+opt([['reh','Rehearsal reminder'],['sun','Sunday reminder'],['miss','We have missed you'],['custom','My own message']],M.tpl)+'</select>'+
    '<textarea id="msgtext" rows="5" aria-label="Message text">'+esc(M.text)+'</textarea><p class="muted">{name} becomes each person\'s first name.</p>'+
-   '<label>Media team phone number (for the Plan tab text)</label><input type="tel" data-chg="msgset" data-f="media" value="'+esc(cfgSet('media',''))+'" placeholder="Optional. Leave blank to choose who to text">'+
+   '<label>Media team phone number (for the Planning tab text)</label><input type="tel" data-chg="msgset" data-f="media" value="'+esc(cfgSet('media',''))+'" placeholder="Optional. Leave blank to choose who to text">'+
    '<label>Sign my messages as</label><input data-chg="msgset" data-f="sign" value="'+esc(cfgSet('sign',''))+'" placeholder="Example: Henry, choir director">'+
    '<label>Flag members who missed</label><select data-chg="msgset" data-f="missN">'+opt([['2','2 in a row'],['3','3 in a row'],['4','4 in a row'],['5','5 in a row']],String(N))+'</select></div>';
   h+='<div class="card"><h4>'+list.length+(list.length===1?' person':' people')+'</h4>';
@@ -1848,6 +1852,8 @@ document.addEventListener('change',e=>{
     case 'note':dayPut(ui.selDate,selType(),'n',t.value.trim());persist();break;
     case 'rhdate':if(t.value){ui.planDate=t.value;ui.pmode='redit';render();window.scrollTo(0,0);}break;
     case 'rhgrp':if(t.value){ui.pickFor={k:ui.planDate,g:t.value};ui.pk.cat='all';ui.pk.st='cur';openModal(pickHtml());applyPick();}break;
+    case 'rhtime':{const r=getDay(ui.planDate);dayPut(ui.planDate,r.type,'rt:'+t.dataset.g,t.value);persist();break;}
+    case 'sntime':dayPut(ui.planDate,'sun','tm',t.value);persist();break;
     case 'rhnote':{const r=getDay(ui.planDate);dayPut(ui.planDate,r.type,'rn:'+t.dataset.g,t.value.trim());persist();break;}
     case 'plgrp':if(t.value){dayPut(ui.planDate,'sun','g',t.value);persist();render();}break;
     case 'theme':dayPut(ui.planDate,'sun','th',t.value.trim());persist();break;
