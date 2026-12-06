@@ -1,4 +1,6 @@
 <!-- CHANGELOG
+v3.9.0 - New Home screen (the Planning tab is now Home). Shows this Sunday with its songs, the next rehearsal by group with times, an optional note from the Director, shortcuts (Song Library, Future Sundays, Rehearsals, Past Sundays), and a Director only box with reminders. Rehearsal dates and times can be read from the church Google Calendar through a small Apps Script link (More, Google Calendar link). Coming up is now called Future Sundays.
+v3.8.1 - The app now opens on the Planning tab (Coming up) instead of Songs.
 v3.8.0 - Visual polish. Richer header with a copper and lavender rule, softer card shadows, a copper edge on Sunday cards, firmer buttons and pills, a floating rounded tab bar, smoother pop-up sheets and toasts, and clearer focus on input boxes. Colors and layout are unchanged; printing is unchanged.
 v3.7.0 - Times. Each Sunday has a service time and each rehearsal group has a rehearsal time, shown with the date on Coming up, Rehearsal, the order of service and the copied or texted lists. The Plan tab is now called Planning.
 v3.6.2 - Director and Assistant instructions now live in a separate Director's Guide (choir-book-director-guide.html). The Help window shows a Director's Guide button only to the Director and Assistant; members see the Member Manual only.
@@ -240,6 +242,35 @@ a.btn{text-decoration:none;display:inline-block;text-align:center}
 .bartrack{height:10px;background:var(--tint);border-radius:5px;overflow:hidden}
 .barfill{height:100%;background:var(--blue);border-radius:0 5px 5px 0}
 
+@media screen{
+.hero{background:linear-gradient(150deg,#10152B 0%,#2a1146 70%,#410942 130%);color:#fff;border-radius:22px;padding:18px 18px 12px;margin:12px 0;box-shadow:0 10px 28px rgba(16,21,43,.3)}
+.herok{font-size:12px;letter-spacing:.07em;color:var(--lav);font-weight:700}
+.hero h2{font-family:var(--serif);font-size:28px;line-height:1.12;margin:6px 0 2px;letter-spacing:-.012em}
+.herometa{color:#d9cee4;font-size:15px}
+.herotheme{margin:10px 0 4px;padding:8px 12px;background:rgba(233,191,245,.14);border-radius:12px;font-size:14.5px}
+.heroempty{margin:12px 0;color:#d9cee4}
+.herosong{display:flex;align-items:center;gap:10px;padding:11px 0;border-top:1px solid rgba(255,255,255,.14)}
+.herosong b{font:600 18px var(--serif);flex:1;min-width:0}
+.heron{width:28px;height:28px;border-radius:50%;background:var(--lav);color:var(--deep);display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
+.hb{border:1.5px solid rgba(233,191,245,.7);background:transparent;color:#fff;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:600;text-decoration:none;flex:none;line-height:1.2}
+.hb.f{background:var(--lav);color:var(--deep);border-color:var(--lav)}
+.herolinks{padding-top:8px;border-top:1px solid rgba(255,255,255,.14)}
+.homek{font-size:12px;letter-spacing:.07em;color:var(--copper);font-weight:700;margin-bottom:4px}
+.dayhead.sm{font-size:20px}
+.hgrp{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.hgrp:first-of-type{border-top:0}
+.hsongs{font-size:14px;color:var(--gray);margin-top:2px}
+.htime{background:#F3EAE6;border-radius:999px;padding:5px 11px;font-weight:700;font-size:13px;color:var(--deep);white-space:nowrap}
+.hnote{box-shadow:inset 5px 0 0 var(--copper),var(--shadow1);padding-left:18px}
+.hnote p{margin:4px 0;font-size:15px;line-height:1.45;color:var(--gray)}
+.htiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.htile{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;text-align:left;box-shadow:var(--shadow1);display:flex;flex-direction:column;gap:2px;color:var(--navy)}
+.htile b{font:700 16px var(--serif)}.htile small{font-size:12.5px;color:var(--mute)}
+.htile:active{transform:scale(.98)}
+.hdir{background:#FBF4F1;border:1.5px dashed #D5B8AE;box-shadow:none}
+.hdir p{margin:6px 0;font-size:14.5px;line-height:1.45}
+.hdir .linkbtn{padding:0 4px;font-size:14px}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @page{margin:16mm}
 @media print{
@@ -310,7 +341,7 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
 <nav aria-label="Main">
 <button data-act="tab" data-tab="songs"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></span><span>Songs</span></button>
 <button data-act="tab" data-tab="att"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9z"/><path d="M9 14l2 2 4-4"/></svg></span><span>Attendance</span></button>
-<button data-act="tab" data-tab="plan"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h2M4 12h2M4 18h2M9 6h11M9 12h11M9 18h11"/></svg></span><span>Planning</span></button>
+<button data-act="tab" data-tab="plan"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7M6 10v10h12V10M10 20v-6h4v6"/></svg></span><span>Home</span></button>
 <button data-act="tab" data-tab="rep"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M9.5 12h6M9.5 16h6"/></svg></span><span>Reports</span></button>
 <button data-act="tab" data-tab="more"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/></svg></span><span>More</span></button>
 </nav>
@@ -363,7 +394,7 @@ function importMsg(r){return 'Added '+r.add+', moved '+r.moved+', already correc
 const ROLES={director:'Director',assistant:'Assistant',member:'Member (view only)'};
 const PERMS={director:['check','att','plan','songs','roster','msg','admin'],assistant:['check','att','plan','songs','roster','msg'],member:[]};
 const NEED={tog:'check',mark:'att',allp:'att',clearday:'att',cpush:'check',
-  pmove:'plan',pedit:'plan',rhedit:'plan',rhdel:'plan',rgdel:'plan',radd:'plan',rmove:'plan',rrem:'plan',paddh:'plan',padds:'plan',prem:'plan',padd:'plan',pnote:'plan',pnotesave:'plan',pickadd:'plan',
+  pmove:'plan',pedit:'plan',rhedit:'plan',dnote:'plan',dnotesave:'plan',dnoteclear:'plan',calmodal:'admin',calsave:'admin',rhdel:'plan',rgdel:'plan',radd:'plan',rmove:'plan',rrem:'plan',paddh:'plan',padds:'plan',prem:'plan',padd:'plan',pnote:'plan',pnotesave:'plan',pickadd:'plan',
   addsongs:'songs',savesongs:'songs',savesong:'songs',movesong:'songs',lysave:'songs',
   importsongs:'admin',runimport:'admin',clearsongs:'admin',delsong:'admin',
   addmembers:'roster',memcsvpick:'roster',memcsvgo:'roster',savemembers:'roster',savemem:'roster',delmem:'admin',
@@ -628,7 +659,7 @@ function eligible(g,r){
 
 /* ---------- ui state ---------- */
 const now0=new Date();
-const ui={collapsed:{},pickY:0,tab:'songs',y:now0.getFullYear(),m:now0.getMonth()+1,selDate:null,onlyMonth:false,q:'',cloudMsg:'',rep:{vp:'all',type:'att',period:'month',svc:'all',grp:'all',weeks:'12',never:false},pmode:'up',upN:8,archG:'all',planDate:null,stf:'cur',gpf:'all',pk:{cat:'all',st:'cur',sort:'az',q:''},msg:{vp:'all',aud:'all',flag:false,tpl:'reh',text:null}};
+const ui={collapsed:{},pickY:0,tab:'plan',y:now0.getFullYear(),m:now0.getMonth()+1,selDate:null,onlyMonth:false,q:'',cloudMsg:'',rep:{vp:'all',type:'att',period:'month',svc:'all',grp:'all',weeks:'12',never:false},pmode:'home',upN:8,archG:'all',planDate:null,stf:'cur',gpf:'all',pk:{cat:'all',st:'cur',sort:'az',q:''},msg:{vp:'all',aud:'all',flag:false,tpl:'reh',text:null}};
 if(ui.y<MIN.y||(ui.y===MIN.y&&ui.m<MIN.m)){ui.y=MIN.y;ui.m=MIN.m;}
 const modal=document.getElementById('modal');
 function openModal(html){modal.innerHTML='<div class="sheet">'+html+'</div>';modal.classList.add('show');}
@@ -681,7 +712,7 @@ function render(){
   const sy=window.scrollY;
   updRefresh();
   if(!role)return;
-  if((ui.tab==='att'||ui.tab==='rep')&&!can('att'))ui.tab='songs';
+  if((ui.tab==='att'||ui.tab==='rep')&&!can('att'))ui.tab='plan';
   document.querySelectorAll('nav button[data-tab="att"],nav button[data-tab="rep"]').forEach(b=>{b.style.display=can('att')?'':'none';});
   if(ui.tab==='msg'&&!can('msg'))ui.tab='more';
   if((ui.tab==='access'||ui.tab==='data')&&!can('admin'))ui.tab='more';
@@ -801,6 +832,66 @@ function sunBlock(k,ed){
   se.forEach((s,i)=>{const n=r.sn&&r.sn[s.id];h+='<div class="sunrow"><span class="sunlab">Song '+(i+1)+'</span><div><div class="pltitle">'+esc(s.title)+'</div>'+(n?'<div class="plnote">'+esc(n)+'</div>':'')+lk(s)+'</div></div>';});
   return h+'</div>';
 }
+
+const CALK='mzChoirCal_v1';let CAL=(()=>{try{return JSON.parse(localStorage.getItem(CALK))||{ev:[]};}catch(e){return {ev:[]};}})();
+async function calFetch(manual){
+  const u=cfgSet('calUrl','');if(!u||!/^https?:/i.test(u)){if(manual)toast('Add the calendar link first.');return -1;}
+  try{const r=await fetch(u,{cache:'no-store'});const j=await r.json();if(!j||!j.ok||!Array.isArray(j.events))throw new Error('bad');
+    CAL={ts:Date.now(),ev:j.events.filter(e=>e&&typeof e.s==='number'&&typeof e.t==='string'&&!e.a).map(e=>({t:e.t.slice(0,80),s:e.s,l:String(e.l||'').slice(0,60)}))};
+    try{localStorage.setItem(CALK,JSON.stringify(CAL));}catch(x){}
+    render();return CAL.ev.length;}
+  catch(err){if(manual)toast('Could not read the calendar link. Check it and try again.');return -2;}
+}
+function calGroups(t){const L=String(t||'').toLowerCase(),gs=[],ad=/adult/.test(L),en=/ensemble/.test(L);
+  if(ad&&en)gs.push('both');else{if(ad)gs.push('adult');if(en)gs.push('ensemble');}
+  if(/women/.test(L))gs.push('womens');if(/(^|[^o])men/.test(L))gs.push('mens');
+  if(!gs.length&&/choir/.test(L))gs.push('both');return gs;}
+function calMap(){const m={},tk=todayKey();
+  (CAL.ev||[]).forEach(e=>{if(!/rehears/i.test(e.t))return;const d=new Date(e.s),k=dkey(d.getFullYear(),d.getMonth()+1,d.getDate());if(k<tk)return;
+    const tm=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+    calGroups(e.t).forEach(g=>{(m[k]=m[k]||{})[g]=tm;});});return m;}
+function rhAgendaGroups(k){const r=S.days[k],pl=rhGroups(r),cm=calMap()[k]||{},gs=pl.slice();
+  Object.keys(cm).forEach(g=>{if(gs.indexOf(g)>=0)return;const ov=g==='both'?(gs.indexOf('adult')>=0||gs.indexOf('ensemble')>=0):((g==='adult'||g==='ensemble')&&gs.indexOf('both')>=0);if(!ov)gs.push(g);});
+  return RGS.filter(g=>gs.indexOf(g)>=0);}
+function rhTimeFor(k,g){const x=rhX(S.days[k],g);if(x.time)return x.time;const cm=calMap()[k]||{};if(cm[g])return cm[g];
+  if(g==='both')return cm.adult||cm.ensemble||'';if(g==='adult'||g==='ensemble')return cm.both||'';return '';}
+function rhAgenda(){const tk=todayKey(),cm=calMap(),ks={};rhUpcoming().forEach(k=>{ks[k]=1;});Object.keys(cm).forEach(k=>{if(k>=tk)ks[k]=1;});
+  return Object.keys(ks).sort().map(k=>({k:k,groups:rhAgendaGroups(k)})).filter(a=>a.groups.length);}
+function vHome(){
+  const tk=todayKey(),ed=can('plan'),dir=can('att');
+  const k=sundaysFrom(tk,1)[0],r=S.days[k],list=ordered(r),d=pk(k);
+  const none=r&&r.group==='none',grp=none?'No choir this Sunday':(r&&r.group?DGS[r.group]:'');
+  const sub=[r&&r.time?fmtTime(r.time):'',grp].filter(Boolean).join(', ');
+  let h='<div class="hero"><div class="herok">'+(k===tk?'TODAY':'THIS SUNDAY')+'</div><h2>Sunday, '+MN[d.getMonth()]+' '+d.getDate()+'</h2>'+(sub?'<div class="herometa">'+esc(sub)+'</div>':'')+(r&&r.theme?'<div class="herotheme">'+esc(r.theme)+'</div>':'');
+  if(!list.length&&!none)h+='<p class="heroempty">'+(ed?'Songs have not been chosen yet.':'The songs for this Sunday have not been chosen yet.')+'</p>'+(ed?'<div class="btns"><button class="btn alt" data-act="pedit" data-k="'+k+'">Plan this Sunday</button></div>':'');
+  else{let hn=0,sn=0;list.forEach(s=>{const lab=s.cat==='hymn'?'H':String(++sn);const u=safeUrl(s.yt);
+    h+='<div class="herosong"><span class="heron">'+lab+'</span><b>'+esc(s.title)+'</b>'+(getLy(s)?'<button class="hb f" data-act="lyrics" data-id="'+s.id+'">Lyrics</button>':'')+(u?'<a class="hb" href="'+esc(u)+'" target="_blank" rel="noopener">Listen</a>':'')+'</div>';});
+    if(ed)h+='<div class="herolinks"><button class="hb" data-act="pedit" data-k="'+k+'">Edit this Sunday</button></div>';}
+  h+='</div>';
+  const ag=rhAgenda()[0];
+  if(ag){h+='<div class="card"><div class="homek">NEXT REHEARSAL</div><div class="row"><h3 class="dayhead sm">'+esc(rhDate(ag.k))+'</h3>'+(ed?'<button class="btn alt sm" data-act="rhedit" data-k="'+ag.k+'">'+(rhGroups(S.days[ag.k]).length?'Edit':'Plan songs')+'</button>':'')+'</div>';
+    ag.groups.forEach(g=>{const rr=S.days[ag.k],ti=rhOrdered(rr,g).map(s=>s.title),tm=rhTimeFor(ag.k,g),x=rhX(rr,g);
+      h+='<div class="hgrp"><div><b>'+esc(DGS[g])+'</b><div class="hsongs">'+(ti.length?esc(ti.join(', ')):'Songs not chosen yet')+'</div>'+(x.note?'<div class="plnote">'+esc(x.note)+'</div>':'')+'</div>'+(tm?'<span class="htime">'+esc(fmtTime(tm))+'</span>':'')+'</div>';});
+    h+='</div>';}
+  else if(ed)h+='<div class="card"><div class="homek">NEXT REHEARSAL</div><p class="muted">No rehearsal is scheduled yet.</p><div class="btns"><button class="btn alt" data-act="pmode" data-v="reh">Plan a rehearsal</button></div></div>';
+  const nt=cfgSet('dnote','');
+  if(nt)h+='<div class="card hnote"><div class="homek">FROM THE DIRECTOR</div><p>'+esc(nt).replace(/\n/g,'<br>')+'</p>'+(ed?'<button class="linkbtn" data-act="dnote">Edit note</button>':'')+'</div>';
+  else if(ed)h+='<div class="btns noprint"><button class="btn alt" data-act="dnote">Add a note for the choir</button></div>';
+  h+='<div class="htiles"><button class="htile" data-act="tab" data-tab="songs"><b>Song Library</b><small>Words and recordings</small></button><button class="htile" data-act="pmode" data-v="up"><b>Future Sundays</b><small>What is planned ahead</small></button><button class="htile" data-act="pmode" data-v="reh"><b>Rehearsals</b><small>Songs by group</small></button><button class="htile" data-act="pmode" data-v="arch"><b>Past Sundays</b><small>What we sang</small></button></div>';
+  if(dir){const L=[];
+    const days=Object.keys(S.days).filter(x=>x<=tk&&S.days[x].type==='thu'&&S.days[x].att&&Object.keys(S.days[x].att).length).sort();
+    if(days.length){const lk=days[days.length-1],a=S.days[lk].att;let P=0,A=0,E=0;Object.keys(a).forEach(id=>{if(a[id]==='P')P++;else if(a[id]==='A')A++;else if(a[id]==='E')E++;});L.push('Last rehearsal ('+rhDate(lk)+'): <b>'+P+' present</b>, '+A+' absent'+(E?', '+E+' excused':''));}
+    const ns=sundaysFrom(tk,4).filter(x=>{const q=S.days[x];return !(q&&q.group==='none')&&!(q&&(q.songs||[]).length);});
+    if(ns.length)L.push('<b>No songs chosen</b> for '+ns.map(x=>MS[pk(x).getMonth()]+' '+pk(x).getDate()).join(', ')+' <button class="linkbtn" data-act="pedit" data-k="'+ns[0]+'">Plan</button>');
+    const nr=rhAgenda().filter(a=>a.groups.some(g=>!rhX(S.days[a.k],g).songs.length)).slice(0,2);
+    if(nr.length)L.push('Rehearsal with <b>no songs</b>: '+nr.map(a=>MS[pk(a.k).getMonth()]+' '+pk(a.k).getDate()).join(', ')+' <button class="linkbtn" data-act="rhedit" data-k="'+nr[0].k+'">Plan</button>');
+    const nl=S.songs.filter(s=>s.st==='cur'&&!getLy(s)).length;
+    if(nl)L.push('<b>'+nl+' current '+(nl===1?'song has':'songs have')+'</b> no lyrics yet');
+    h+='<div class="card hdir"><div class="homek">DIRECTOR ONLY</div>'+(L.length?L.map(x=>'<p>'+x+'</p>').join(''):'<p class="muted">Everything is set for the coming weeks.</p>')+'</div>';}
+  return h;
+}
+function dnoteModal(){openModal('<h3>Note for the choir</h3><p class="muted">Everyone sees this on Home. Clear it when you do not need it.</p><textarea id="m_dn" rows="4" maxlength="400" placeholder="Example: Learn the alto line on Total Praise before Thursday.">'+esc(cfgSet('dnote',''))+'</textarea><div class="btns"><button class="btn" data-act="dnotesave">Save</button>'+(cfgSet('dnote','')?'<button class="btn dng" data-act="dnoteclear">Clear note</button>':'')+'<button class="btn alt" data-act="mclose">Cancel</button></div>');}
+function calModal(){openModal('<h3>Google Calendar link</h3><p class="muted">Paste the web address from the calendar link script (see the Director\'s Guide). Rehearsal dates and times then show on Home. Leave it empty to turn it off.</p><label>Calendar link</label><input id="m_cal" type="url" inputmode="url" autocomplete="off" placeholder="https://script.google.com/macros/s/.../exec" value="'+esc(cfgSet('calUrl',''))+'"><div class="btns"><button class="btn" data-act="calsave">Save and test</button><button class="btn alt" data-act="mclose">Cancel</button></div>');}
 function rhClear(k,g){const r=getDay(k);const gs=g?[g]:rhGroups(r);
   gs.forEach(x=>{rhX(r,x).songs.slice().forEach(id=>dayPut(k,r.type,'rs:'+x+':'+id,0));dayPut(k,r.type,'ro:'+x,[]);dayPut(k,r.type,'rn:'+x,'');dayPut(k,r.type,'rt:'+x,'');});}
 function fmtTime(v){const m=/^(\d{1,2}):(\d{2})$/.exec(v||'');if(!m)return '';let hh=+m[1];const ap=hh>=12?'PM':'AM';hh=hh%12||12;return hh+':'+m[2]+' '+ap;}
@@ -808,21 +899,22 @@ function nextDow(dow){const d=pk(todayKey());while(d.getDay()!==dow)d.setDate(d.
 function rhDate(k){const d=pk(k);return WDL[d.getDay()]+', '+MN[d.getMonth()]+' '+d.getDate()+(d.getFullYear()!==new Date().getFullYear()?', '+d.getFullYear():'');}
 function rhBody(k){
   const r=S.days[k],gs=rhGroups(r);let t='Rehearsal, '+rhDate(k)+'\n';
-  gs.forEach(g=>{const x=rhX(r,g);t+=DGS[g]+(x.time?', '+fmtTime(x.time):'')+(x.note?' ('+x.note+')':'')+'\n';rhOrdered(r,g).forEach((s,i)=>{t+=(i+1)+'. '+s.title+'\n';});});
+  gs.forEach(g=>{const x=rhX(r,g);t+=DGS[g]+(rhTimeFor(k,g)?', '+fmtTime(rhTimeFor(k,g)):'')+(x.note?' ('+x.note+')':'')+'\n';rhOrdered(r,g).forEach((s,i)=>{t+=(i+1)+'. '+s.title+'\n';});});
   return t.trim();
 }
 function rhUpcoming(){const tk=todayKey();return Object.keys(S.days).filter(k=>k>=tk&&rhGroups(S.days[k]).length).sort();}
 function rhBlock(k,ed){
-  const r=S.days[k],gs=rhGroups(r);
-  let h='<div class="card sun"><div class="sunhead"><div><h3 class="dayhead">'+esc(rhDate(k))+'</h3>'+(k===todayKey()?'<p class="muted">Today</p>':'')+'</div>'+(ed?'<button class="btn alt sm" data-act="rhedit" data-k="'+k+'">Edit</button>':'')+'</div>';
+  const r=S.days[k],gs=rhAgendaGroups(k);
+  let h='<div class="card sun"><div class="sunhead"><div><h3 class="dayhead">'+esc(rhDate(k))+'</h3>'+(k===todayKey()?'<p class="muted">Today</p>':'')+'</div>'+(ed?'<button class="btn alt sm" data-act="rhedit" data-k="'+k+'">'+(rhGroups(r).length?'Edit':'Plan songs')+'</button>':'')+'</div>';
   gs.forEach(g=>{const x=rhX(r,g);
-    h+='<div class="rhgrp"><div class="rhname">'+esc(DGS[g])+(x.time?', '+esc(fmtTime(x.time)):'')+'</div>'+(x.note?'<div class="plnote">'+esc(x.note)+'</div>':'');
+    h+='<div class="rhgrp"><div class="rhname">'+esc(DGS[g])+(rhTimeFor(k,g)?', '+esc(fmtTime(rhTimeFor(k,g))):'')+'</div>'+(x.note?'<div class="plnote">'+esc(x.note)+'</div>':'');
+    if(!x.songs.length)h+='<p class="muted">Songs not chosen yet.</p>';
     rhOrdered(r,g).forEach((s,i)=>{h+='<div class="sunrow"><span class="sunlab">'+(i+1)+'</span><div><div class="pltitle">'+esc(s.title)+'</div><div class="plinks">'+(getLy(s)?'<button class="lybtn has" data-act="lyrics" data-id="'+s.id+'">Lyrics</button>':'')+linkBtn(s.yt,'YouTube')+linkBtn(s.aud,'Audio')+'</div></div></div>';});
     h+='</div>';});
   return h+'</div>';
 }
 function vReh(){
-  const ed=can('plan'),ks=rhUpcoming();
+  const ed=can('plan'),ks=rhAgenda().map(a=>a.k);
   let h='<p class="muted">Songs to rehearse, by group. Each group has its own list, so more than one group can rehearse the same night.</p>';
   if(ed){
     const th=nextDow(4),su=nextDow(0);
@@ -848,10 +940,11 @@ function vRehEdit(){
   return h;
 }
 function vPlan(){
+  if(ui.pmode==='home')return vHome();
   if(ui.pmode==='edit')return vPlanEdit();
   if(ui.pmode==='redit')return vRehEdit();
   const tk=todayKey(),ed=can('plan'),pm=ui.pmode;
-  let h='<div class="pills plmode"><button class="pill'+(pm==='up'?' on':'')+'" data-act="pmode" data-v="up">Coming up</button><button class="pill'+(pm==='reh'?' on':'')+'" data-act="pmode" data-v="reh">Rehearsal</button><button class="pill'+(pm==='arch'?' on':'')+'" data-act="pmode" data-v="arch">Past Sundays</button></div>';
+  let h='<div class="pills plmode"><button class="pill'+(pm==='home'?' on':'')+'" data-act="pmode" data-v="home">Home</button><button class="pill'+(pm==='up'?' on':'')+'" data-act="pmode" data-v="up">Future Sundays</button><button class="pill'+(pm==='reh'?' on':'')+'" data-act="pmode" data-v="reh">Rehearsal</button><button class="pill'+(pm==='arch'?' on':'')+'" data-act="pmode" data-v="arch">Past Sundays</button></div>';
   if(pm==='reh')return h+vReh();
   if(ui.pmode==='arch'){
     const ks=Object.keys(S.days).filter(k=>k<tk&&S.days[k].type==='sun'&&(S.days[k].songs||[]).length&&(ui.archG==='all'||S.days[k].group===ui.archG)).sort().reverse();
@@ -1058,7 +1151,7 @@ function helpFor(t){
   const H={
    songs:['Songs',['Tap Current Repertoire, On the Docket or Back Catalog at the top to switch lists.','Use the group buttons and the search box to find a song.','Tap Lyrics to read or copy the words. Tap YouTube to hear the song.','Tap a song title to see its details'+(can('songs')?', change them, or move it to another list.':'.'),'The boxes on the right are the Sundays of the month. '+(can('check')?'Tap a box to mark the song as sung that Sunday.':'A filled box means it was sung that Sunday.'),can('songs')?'Add songs with the Add songs button on each heading. Import lyrics reads PowerPoint files (.pptx or .ppt). To share them with everyone, see Backup and export.':'']],
    att:['Attendance',can('att')?['Use the arrows to pick the month, then tap a date.','Choose which group sang or rehearsed.','Tap Present, Absent or Excused for each person. Tap again to clear.','Mark all unmarked Present saves time; then fix the exceptions.','Add a note if you like, such as Anniversary Sunday.']:['You can look at attendance here, but only the Director and Assistant can change it.']],
-   plan:['Planning',ui.pmode==='reh'?['Rehearsal shows the songs for each coming rehearsal, by group.',ed?'Tap Next Thursday, Next Sunday, or pick Another night to plan a rehearsal on any date.':'Only the Director and Assistant plan rehearsals.','Tap Lyrics or YouTube under a song to practice it.','Copy the list or Text the list sends the rehearsal schedule to the choir.']:ui.pmode==='redit'?['Pick a group, then tap Add song. Each group has its own list.','To add another group the same night, use the Add another group box.','Use the arrows to set the order and the X to remove a song.','Tap Back to rehearsals when you are done.']:ui.pmode==='edit'?['Choose which group sings that Sunday.','Add hymn picks the hymn. Add selection picks each of the two or three selections.','Use the arrows to set the order, the note button to add a note, and the X to remove a song.','Tap Back to coming up when you are done.']:(ui.pmode==='arch'?['Past Sundays fills itself. After a Sunday has passed, its songs move here with the group that sang.','Use the group buttons to see one group.']:['Coming up shows the next Sundays with the group, the hymn and the selections.','Tap Show more Sundays to look further ahead.',ed?'Tap Plan beside any Sunday, even months away, to choose the group, hymn and selections.':'Only the Director and Assistant can plan Sundays.','Copy the list or Text the list sends the schedule to the choir.','Past Sundays holds the archive.'])],
+   plan:[ui.pmode==='home'?'Home':'Planning',ui.pmode==='home'?['Home shows this Sunday, the next rehearsal and any note from the Director.','Tap Lyrics to read the words and Listen to hear the recording.',ed?'Tap Add a note to leave a message for the choir. Leave it empty and members see nothing.':'The tiles below take you to the song library, future Sundays, rehearsals and past Sundays.',ed?'The Director only box lists things that still need attention.':'Tap Refresh at the top to see the newest plans.']:ui.pmode==='reh'?['Rehearsal shows the songs for each coming rehearsal, by group.',ed?'Tap Next Thursday, Next Sunday, or pick Another night to plan a rehearsal on any date.':'Only the Director and Assistant plan rehearsals.','Tap Lyrics or YouTube under a song to practice it.','Copy the list or Text the list sends the rehearsal schedule to the choir.']:ui.pmode==='redit'?['Pick a group, then tap Add song. Each group has its own list.','To add another group the same night, use the Add another group box.','Use the arrows to set the order and the X to remove a song.','Tap Back to rehearsals when you are done.']:ui.pmode==='edit'?['Choose which group sings that Sunday.','Add hymn picks the hymn. Add selection picks each of the two or three selections.','Use the arrows to set the order, the note button to add a note, and the X to remove a song.','Tap Back to coming up when you are done.']:(ui.pmode==='arch'?['Past Sundays fills itself. After a Sunday has passed, its songs move here with the group that sang.','Use the group buttons to see one group.']:['Coming up shows the next Sundays with the group, the hymn and the selections.','Tap Show more Sundays to look further ahead.',ed?'Tap Plan beside any Sunday, even months away, to choose the group, hymn and selections.':'Only the Director and Assistant can plan Sundays.','Copy the list or Text the list sends the schedule to the choir.','Past Sundays holds the archive.'])],
    rep:['Reports',['Pick a report at the top, then set the choices that appear.','Tap Print or save as PDF, Share as text, or Download spreadsheet.','Use the month arrows for reports that cover a month.']],
    more:['More',['Members, Messages, sign-in, the shared cloud copy, backups and install steps are all here.','Tap any line to open it. Tap the arrow at the top left to come back.']],
    mem:['Members',can('roster')?['Tap a name to change groups, voice part, phone, email, birthday and anniversary.','Add members types or pastes names, one per line.','Import CSV file brings in a spreadsheet of names, phone numbers and emails. The first row needs headings such as Name, Phone and Email.','Mark someone Inactive instead of deleting them to keep their history.']:['Tap a name to see their groups and voice part.']],
@@ -1449,7 +1542,7 @@ function vPlanEdit(){
   const suns=daysOf(ui.y,ui.m,0),tk=todayKey();
   if(suns.indexOf(ui.planDate)<0)ui.planDate=suns.find(x=>x>=tk)||suns[suns.length-1];
   const k=ui.planDate,r=S.days[k],list=ordered(r);
-  let h='<div class="btns noprint"><button class="btn alt sm" data-act="pmode" data-v="up">Back to coming up</button></div><div class="chips">'+suns.map((x,i)=>'<button class="chip'+(x===k?' sel':'')+(x===tk?' today':'')+'" data-act="plandate" data-k="'+x+'" aria-label="'+ORD[i]+' Sunday, '+fmt(x)+'"><span>'+ORD[i]+'</span><b>'+fmt(x)+'</b></button>').join('')+'</div>';
+  let h='<div class="btns noprint"><button class="btn alt sm" data-act="pmode" data-v="up">Back to Future Sundays</button></div><div class="chips">'+suns.map((x,i)=>'<button class="chip'+(x===k?' sel':'')+(x===tk?' today':'')+'" data-act="plandate" data-k="'+x+'" aria-label="'+ORD[i]+' Sunday, '+fmt(x)+'"><span>'+ORD[i]+'</span><b>'+fmt(x)+'</b></button>').join('')+'</div>';
   h+=occCard(k);
   h+='<div class="card noprint"><h3 class="dayhead">Sunday, '+MN[pk(k).getMonth()]+' '+pk(k).getDate()+'</h3><label>Which group sings</label><select data-chg="plgrp">'+(r?'':'<option value="">Choose a group</option>')+Object.keys(DGS).map(k=>'<option value="'+k+'"'+(r&&r.group===k?' selected':'')+'>'+(k==='none'?'No choir this Sunday':DGS[k])+'</option>').join('')+'</select><label>Service time</label><input type="time" data-chg="sntime" value="'+esc((r&&r.time)||'')+'"><label>Theme or occasion</label><input data-chg="theme" value="'+esc((r&&r.theme)||'')+'" placeholder="Example: Family and Friends Day">';
   const isHy=s=>s.cat==='hymn',same=(x,y)=>list[x]&&list[y]&&isHy(list[x])===isHy(list[y]);
@@ -1497,6 +1590,7 @@ function vMore(){
   if(can('msg'))h+=item('msg','Messages',fl?fl+' to check on':'Reminders and notes');
   if(can('admin'))h+=item('access','Sign-in and roles',accessOn()?'Sign-in is on':'Turn on sign-in');
   h+=item('cloud','Shared cloud copy',cloudOn()?(C.auto?'Connected, saves automatically':'Connected'):'Not connected');
+  if(can('admin'))h+='<div class="mrow" data-act="calmodal"><span>Google Calendar link<small>'+(cfgSet('calUrl','')?'Connected, rehearsal times from the calendar':'Not connected')+'</small></span><span class="chev go"></span></div>';
   if(can('admin'))h+=item('data','Backup and export','Backup, spreadsheets, erase');
   h+=item('install','Install on your iPhone','Home screen and offline use')+item('about','About and privacy','What this app keeps and who sees it');
   return h+'</div><p class="fine ctr">Conceived and created by Henry Gilmore III</p>';
@@ -1534,7 +1628,7 @@ function vInstall(){
   '<div class="card"><h4>Works without signal</h4><p class="muted">'+sw+' Marks you make without signal are kept on the phone and shared the next time you are online.</p></div>';
 }
 function vAbout(){
-  return BACK+'<div class="card"><h3>About Choir Book</h3><p class="muted">Choir Book is a tool for the Adult Choir and Ensemble at Mt. Zion Baptist Church. It keeps attendance, the song list, and each Sunday\'s order of service.</p><p class="fine">Conceived and created by Henry Gilmore III<br>Version 3.8.0</p></div>'+
+  return BACK+'<div class="card"><h3>About Choir Book</h3><p class="muted">Choir Book is a tool for the Adult Choir and Ensemble at Mt. Zion Baptist Church. It keeps attendance, the song list, and each Sunday\'s order of service.</p><p class="fine">Conceived and created by Henry Gilmore III<br>Version 3.9.0</p></div>'+
   '<div class="card report"><h3>Privacy</h3><h4>What it keeps</h4><p class="muted">Member names, optional phone numbers and email addresses, attendance marks, the song list and Sunday plans, and the sign-in settings (PINs are kept scrambled, never as plain numbers).</p>'+
   '<h4>Where it is kept</h4><p class="muted">On the phone or computer you are using. If the church turns on the shared cloud copy, the same information is also stored in the church\'s own JSONBin account so the others can see it. There is no other server, no advertising, no tracking and no outside analytics.</p>'+
   '<h4>Who can see it</h4><p class="muted">People who have the page and a PIN. Phone numbers and email addresses are shown only to the Director and Assistants. Please get each member\'s permission before adding a phone number or email.</p>'+
@@ -1730,7 +1824,7 @@ document.addEventListener('click',e=>{
     case 'tab':
       if(D.tab==='msg'&&!can('msg')){toast('Messages are for the director and assistants.');break;}
       if((D.tab==='access'||D.tab==='data')&&!can('admin')){toast('Only the director can open this.');break;}
-      ui.tab=D.tab;if(D.tab==='plan')ui.pmode='up';render();window.scrollTo(0,0);break;
+      ui.tab=D.tab;if(D.tab==='plan')ui.pmode='home';render();window.scrollTo(0,0);break;
     case 'pickmonth':ui.pickY=ui.y;openModal(pickerHtml());break;
     case 'pyear':ui.pickY+=Number(D.d);openModal(pickerHtml());break;
     case 'setmonth':ui.y=ui.pickY;ui.m=Number(D.m);ui.selDate=null;closeModal();render();break;
@@ -1823,6 +1917,13 @@ document.addEventListener('click',e=>{
     case 'rhedit':ui.planDate=D.k;ui.pmode='redit';render();window.scrollTo(0,0);break;
     case 'radd':ui.pickFor={k:ui.planDate,g:D.g};ui.pk.cat='all';ui.pk.st='cur';openModal(pickHtml());applyPick();break;
     case 'rmove':{const r=getDay(ui.planDate),ids=rhOrdered(r,D.g).map(s=>s.id),i=+D.i,j=i+(+D.d);if(j<0||j>=ids.length)break;const x=ids[i];ids[i]=ids[j];ids[j]=x;dayPut(ui.planDate,r.type,'ro:'+D.g,ids);persist();render();break;}
+    case 'dnote':dnoteModal();break;
+    case 'dnotesave':{setSet('dnote',(document.getElementById('m_dn').value||'').trim().slice(0,400));persist();closeAndFlush();render();toast('Saved.');break;}
+    case 'dnoteclear':setSet('dnote','');persist();closeAndFlush();render();toast('Note cleared.');break;
+    case 'calmodal':calModal();break;
+    case 'calsave':{const v=(document.getElementById('m_cal').value||'').trim();if(v&&!/^https:\/\/script\.google\.com\//i.test(v)){toast('That does not look like a Google Apps Script link.');break;}
+      setSet('calUrl',v);persist();closeAndFlush();if(!v){CAL={ev:[]};try{localStorage.removeItem(CALK);}catch(e){}render();toast('Calendar link removed.');break;}
+      calFetch(true).then(n=>{if(n>=0)toast('Connected. Found '+n+' event'+(n===1?'':'s')+'.');});break;}
     case 'rhdel':confirmBox('Delete the rehearsal on '+rhDate(D.k)+'? All groups and songs for that night will be removed.','Delete rehearsal',()=>{rhClear(D.k);persist();ui.pmode='reh';render();toast('Rehearsal deleted.');});break;
     case 'rgdel':confirmBox('Remove '+DGS[D.g]+' from this rehearsal?','Remove group',()=>{rhClear(ui.planDate,D.g);persist();render();toast('Group removed.');});break;
     case 'rrem':{const r=getDay(ui.planDate);dayPut(ui.planDate,r.type,'rs:'+D.g+':'+D.id,0);persist();render();break;}
@@ -1869,7 +1970,7 @@ document.addEventListener('click',e=>{
     case 'erasedev':confirmBox('Erase everything stored on this device, including the cloud settings? The shared cloud copy is not touched.','Erase',()=>{try{localStorage.removeItem(KEY);localStorage.removeItem(CKEY);localStorage.removeItem(SKEY);}catch(e){}location.reload();});break;
     case 'invite':{const u=inviteLink();if(navigator.share){navigator.share({title:'Choir Book',url:u}).catch(()=>{});}else if(navigator.clipboard){navigator.clipboard.writeText(u).then(()=>toast('Invitation link copied.'));}else toast('Copy is not available here.');break;}
     case 'sync':cloudSync('manual');break;
-    case 'refresh':cloudSync('refresh');loadShared();break;
+    case 'refresh':cloudSync('refresh');loadShared();calFetch();break;
     case 'cnew':cloudNew();break;
     case 'cpull':cloudReplace();break;
     case 'setpin':
@@ -1947,7 +2048,7 @@ setSync(S.updated?'Saved on this device':'');
 ensureAuth();
 render();
 try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});}catch(e){}
-loadShared();
+loadShared();calFetch();
 if(cloudOn())cloudSync('auto');
 window.addEventListener('online',()=>{if(cloudOn()&&C.dirty)cloudSync('push');});
 })();

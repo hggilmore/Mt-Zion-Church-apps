@@ -1,4 +1,5 @@
 <!-- CHANGELOG
+v1.2.0 - Home screen, the Director note, the Director only box, Future Sundays, and the optional Google Calendar link with step by step setup.
 v1.1.0 - The Planning tab is now called Planning. How to set a service time for each Sunday and a rehearsal time for each group.
 v1.0.0 - New. Director and Assistant instructions moved out of the member manual: first day checklist, roles, cloud setup, Songs, Attendance, Plan and Rehearsal, Reports, More, step by step jobs and troubleshooting.
 -->
@@ -47,7 +48,7 @@ footer{text-align:center;color:#777;font-size:14px;padding:0 16px 40px}
 <body>
 <header><div class="in"><h1>Choir Book Director's Guide</h1><p>For the Director and Assistant only. Mt. Zion Baptist Church Choir Ministry</p></div></header>
 <div class="printbar"><button onclick="window.print()">Print or save as PDF</button></div>
-<nav class="toc"><div class="box"><h2>In this guide</h2><p style="margin:0 0 8px"><a href="#quick"><b>First day checklist</b></a> (start here)</p><ol><li><a href="#roles">1. Who can do what</a></li><li><a href="#cloud">2. The shared cloud copy (Director setup)</a></li><li><a href="#songs">3. Songs tab</a></li><li><a href="#att">4. Attendance tab</a></li><li><a href="#plan">5. Planning tab, songs for each Sunday and rehearsals</a></li><li><a href="#rep">6. Reports tab</a></li><li><a href="#more">7. More tab</a></li><li><a href="#tasks">8. Step by step: common jobs</a></li><li><a href="#help">9. When something goes wrong</a></li></ol></div></nav>
+<nav class="toc"><div class="box"><h2>In this guide</h2><p style="margin:0 0 8px"><a href="#quick"><b>First day checklist</b></a> (start here)</p><ol><li><a href="#roles">1. Who can do what</a></li><li><a href="#cloud">2. The shared cloud copy (Director setup)</a></li><li><a href="#songs">3. Songs tab</a></li><li><a href="#att">4. Attendance tab</a></li><li><a href="#plan">5. Home tab, Future Sundays and rehearsals</a></li><li><a href="#rep">6. Reports tab</a></li><li><a href="#more">7. More tab</a></li><li><a href="#tasks">8. Step by step: common jobs</a></li><li><a href="#help">9. When something goes wrong</a></li></ol></div></nav>
 <main>
 <h2 class="sec" id="quick" style="margin-top:28px">First day checklist</h2>
 <div class="card">
@@ -55,9 +56,9 @@ footer{text-align:center;color:#777;font-size:14px;padding:0 16px 40px}
 <li><b>Connect the shared copy.</b> More, then Shared cloud copy. Paste the Bin ID and key, then tap Sync now. Do this from your github.io address (section 2).</li>
 <li><b>Add the choir.</b> More, then Members. Use Import CSV file or Add members. Set each person's groups and voice part.</li>
 <li><b>Turn on sign-in.</b> More, then Sign-in and roles. Set the Director, Assistant and Member PINs.</li>
-<li><b>Plan the next Sundays.</b> Planning tab, then Plan beside a Sunday. Pick the group, the hymn and the selections.</li>
+<li><b>Plan the next Sundays.</b> Home tab, then Future Sundays, then Plan beside a Sunday. Pick the group, the hymn and the selections.</li>
 <li><b>Send the invitation.</b> Shared cloud copy, then Copy invitation link, and text it to the choir.</li>
-<li><b>Each week:</b> mark attendance on the Attendance tab, tap the boxes on the Songs tab for what was sung, and plan the next Sundays on the Planning tab.</li>
+<li><b>Each week:</b> mark attendance on the Attendance tab, tap the boxes on the Songs tab for what was sung, and plan the next Sundays on the Home tab.</li>
 </ol>
 </div>
 <h2 class="sec" id="roles">1. Who can do what</h2>
@@ -137,13 +138,21 @@ footer{text-align:center;color:#777;font-size:14px;padding:0 16px 40px}
 </ol>
 <p>A bar at the top of the list shows how many are present, absent, excused and not yet marked. The app also flags members who have missed several weeks in a row (you choose how many under Messages), and shows birthdays and anniversaries for the week.</p>
 
-<h2 class="sec" id="plan">5. Planning tab, songs for each Sunday and rehearsals</h2>
+<h2 class="sec" id="plan">5. Home tab, Future Sundays and rehearsals</h2>
 <p>This is the window the whole choir looks at to see what we are singing.</p>
-<h3>Coming up</h3>
+<h3>The Home screen</h3>
+<p>The app opens on <b>Home</b>. It shows this Sunday, the next rehearsal with each group's time, an optional note from you, four shortcut boxes, and the <b>Director only</b> box. Members see everything except the Director only box and the edit buttons.</p>
+<ul>
+<li><b>Edit this Sunday:</b> a button under the songs, for you and the Assistant.</li>
+<li><b>Note for the choir:</b> tap <b>Add a note for the choir</b>, type it and tap Save. Everyone sees it on Home. To remove it, tap <b>Edit note</b>, then <b>Clear note</b>. With no note, members see nothing.</li>
+<li><b>Director only box:</b> last rehearsal's attendance, Sundays with no songs chosen, a rehearsal with no songs, and how many current songs have no lyrics. Only the Director and Assistant see it.</li>
+<li><b>Rehearsal times from the calendar:</b> if the Google Calendar link is set up (below), each rehearsal night and time appears on Home with no typing. A time you set in the app wins over the calendar.</li>
+</ul>
+<h3>Future Sundays</h3>
 <p>Shows the next Sundays, each with the group that sings, the hymn, and the selections. Tap <b>Show more Sundays</b> to look further ahead. Anyone can look. <b>Copy the list</b> and <b>Text the list</b> send the whole schedule to the choir.</p>
 <h3>Planning a Sunday (Director and Assistant)</h3>
 <ol>
-<li>On <b>Coming up</b>, tap <b>Plan</b> beside the Sunday. It can be next week or three months away.</li>
+<li>On <b>Future Sundays</b>, tap <b>Plan</b> beside the Sunday. It can be next week or three months away.</li>
 <li>Choose <b>Which group sings</b>. Different groups sing on different Sundays.</li>
 <li>Optional: set the <b>Service time</b> (tap the time box and pick it) and type a <b>Theme or occasion</b>.</li>
 <li>Tap <b>Add hymn</b> and pick the hymn. The hymn list opens with all hymns shown.</li>
@@ -152,10 +161,21 @@ footer{text-align:center;color:#777;font-size:14px;padding:0 16px 40px}
 <li>Tap <b>Back to coming up</b> when you are done.</li>
 </ol>
 <p>You can also <b>Print</b>, <b>Share as text</b>, <b>Copy song list</b> or <b>Text to media team</b> for that Sunday.</p>
+<h3>Google Calendar link (optional, for rehearsal dates and times)</h3>
+<p>This lets the app read your church calendar so rehearsal nights and times show on Home by themselves. It only reads. It never changes the calendar. Only events that have the word "rehearsal" and a choir name (Adult, Ensemble, Women, Men or Choir) are used, so a Christmas Play Dress Rehearsal is ignored. Set it up once:</p>
+<ol>
+<li>Go to script.google.com, signed in to the Google account that can see the church calendar. Tap <b>New project</b>.</li>
+<li>Delete the sample code. Open the file <b>choir-calendar-reader.gs</b> and paste all of it in.</li>
+<li>Tap the disk icon to save. Choose <b>testIt</b> in the function box, then tap <b>Run</b>. Approve the permissions. The log should list your rehearsals.</li>
+<li>Tap <b>Deploy</b>, then <b>New deployment</b>. For type pick <b>Web app</b>. Set <b>Execute as: Me</b> and <b>Who has access: Anyone</b>. Tap Deploy and copy the web app address (it ends in /exec).</li>
+<li>In Choir Book, go to <b>More</b>, then <b>Google Calendar link</b>. Paste the address and tap <b>Save and test</b>. You should see "Connected. Found a number of events."</li>
+</ol>
+<p>Because the address is open to anyone who has it, treat it like a private link and do not post it. It only gives out choir rehearsal dates and times. To turn it off, open Google Calendar link and clear the box.</p>
+<p>To see a change you made in Google Calendar, tap <b>Refresh</b> in the app.</p>
 <h3>Rehearsal (songs for the next rehearsal)</h3>
-<p>Tap <b>Rehearsal</b> at the top of the Planning tab. It lists every coming rehearsal with the songs for each group. Each group has its own list, so the Adult Choir and the Men's Choir can rehearse the same night with different songs. Rehearsals can be on any date: Thursday, Sunday or another night.</p>
+<p>Tap <b>Rehearsal</b> at the top of the Home tab. It lists every coming rehearsal with the songs for each group. Each group has its own list, so the Adult Choir and the Men's Choir can rehearse the same night with different songs. Rehearsals can be on any date: Thursday, Sunday or another night.</p>
 <p><b>To plan one (Director and Assistant):</b></p>
-<ol><li>Planning tab, then <b>Rehearsal</b>.</li><li>Tap <b>Next Thursday</b> or <b>Next Sunday</b>, or choose a date under <b>Another night</b>.</li><li>Choose the group in the box, then tap songs to add them. Use <b>Add song</b> to add more.</li><li>Set the <b>Rehearsal time</b> for that group. Each group can have its own time.</li><li>For another group the same night, use <b>Add another group</b>.</li><li>Use the arrows for the order, the X to remove, and the note box for a short instruction such as Sopranos first.</li><li>Tap <b>Copy this rehearsal</b> or <b>Text this rehearsal</b> to send it to the choir.</li></ol>
+<ol><li>Home tab, then <b>Rehearsal</b>.</li><li>Tap <b>Next Thursday</b> or <b>Next Sunday</b>, or choose a date under <b>Another night</b>.</li><li>Choose the group in the box, then tap songs to add them. Use <b>Add song</b> to add more.</li><li>Set the <b>Rehearsal time</b> for that group. Each group can have its own time.</li><li>For another group the same night, use <b>Add another group</b>.</li><li>Use the arrows for the order, the X to remove, and the note box for a short instruction such as Sopranos first.</li><li>Tap <b>Copy this rehearsal</b> or <b>Text this rehearsal</b> to send it to the choir.</li></ol>
 <p><b>To cancel a rehearsal:</b> open it with <b>Edit</b>, scroll to the bottom and tap <b>Delete this rehearsal</b>, then confirm. To drop only one group, tap <b>Remove group</b> in that group's box.</p>
 <p>Rehearsal songs do not count as songs sung on Sunday, and past rehearsals drop off the list by themselves.</p>
 <h3>Past Sundays (the archive)</h3>
@@ -207,11 +227,11 @@ footer{text-align:center;color:#777;font-size:14px;padding:0 16px 40px}
 <h2 class="sec" id="tasks">8. Step by step: common jobs</h2>
 <div class="card">
 <h3>Plan the hymn and selections for a future Sunday</h3>
-<ol><li>Planning tab, then <b>Coming up</b>.</li><li>Find the Sunday and tap <b>Plan</b>. Use Show more Sundays if it is far off.</li><li>Choose the group, then Add hymn and Add selection.</li><li>Back to coming up. Tap <b>Text the list</b> to send it to the choir.</li></ol>
+<ol><li>Home tab, then <b>Future Sundays</b>.</li><li>Find the Sunday and tap <b>Plan</b>. Use Show more Sundays if it is far off.</li><li>Choose the group, then Add hymn and Add selection.</li><li>Back to coming up. Tap <b>Text the list</b> to send it to the choir.</li></ol>
 </div>
 <div class="card">
 <h3>Choose songs for the next rehearsal</h3>
-<ol><li>Planning tab, then <b>Rehearsal</b>.</li><li>Tap <b>Next Thursday</b>, <b>Next Sunday</b>, or pick another date.</li><li>Choose the group, then add its songs. Add another group if two groups rehearse that night.</li><li>Tap <b>Copy this rehearsal</b> or <b>Text this rehearsal</b>.</li></ol>
+<ol><li>Home tab, then <b>Rehearsal</b>.</li><li>Tap <b>Next Thursday</b>, <b>Next Sunday</b>, or pick another date.</li><li>Choose the group, then add its songs. Add another group if two groups rehearse that night.</li><li>Tap <b>Copy this rehearsal</b> or <b>Text this rehearsal</b>.</li></ol>
 <h3>Take attendance at rehearsal</h3>
 <ol><li>Attendance tab, tap the Thursday.</li><li>Choose the group that rehearsed.</li><li>Tap <b>Mark all unmarked Present</b>, then mark the absent and excused.</li></ol>
 </div>
