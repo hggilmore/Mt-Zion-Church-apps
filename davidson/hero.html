@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Restoring Davidson School</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;font-family:Montserrat,sans-serif;background:#1b1210}
+.hero{position:relative;height:100%;min-height:420px;color:#fff;display:flex;align-items:center}
+.ph{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.6s;animation:zoom 16s ease-in-out infinite alternate}
+.ph.on{opacity:1}
+@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.12)}}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,8,8,.82),rgba(20,8,8,.5) 55%,rgba(20,8,8,.15))}
+.copy{position:relative;padding:24px 7vw;max-width:820px}
+.copy>*{animation:up .9s ease both}
+h1{font-family:Oswald,Impact,sans-serif;text-transform:uppercase;font-size:clamp(40px,7.2vw,96px);line-height:1.04}
+p{font-size:clamp(16px,1.8vw,22px);line-height:1.5;margin:18px 0 28px;max-width:560px;animation-delay:.2s}
+.btns{display:flex;gap:14px;flex-wrap:wrap;animation-delay:.4s}
+a{text-decoration:none;font-weight:700;padding:16px 34px;border-radius:4px;font-size:17px;color:#fff;border:2px solid #fff;transition:transform .2s}
+a.give{background:#9d1c33;border-color:#9d1c33}
+a:hover{transform:translateY(-2px)}
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@media(max-width:600px){.shade{background:rgba(20,8,8,.62)}}
+@media(prefers-reduced-motion:reduce){.ph,.copy>*{animation:none}}
+</style></head><body>
+<section class="hero">
+<div class="ph on" style="background-image:url('https://images.builderservices.io/s/cdn/v1.0/i/m?url=https%3A%2F%2Fstorage.googleapis.com%2Fproduction-websitebuilder-v1-0-6%2F926%2F1439926%2FDlmibjFs%2F80f0c4e18491406492376a470548543f&amp;methods=resize%2C2000%2C2000')"></div>
+<div class="ph" style="background-image:url('https://images.builderservices.io/s/cdn/v1.0/i/m?url=https%3A%2F%2Fstorage.googleapis.com%2Fproduction-websitebuilder-v1-0-6%2F926%2F1439926%2FDlmibjFs%2F32679e7b47204f83b01024c8b6ac5394&amp;methods=resize%2C2000%2C2000')"></div>
+<div class="shade"></div>
+<div class="copy">
+<h1>Restoring<br>Davidson School</h1>
+<p>Help us turn a historic school into a home for hope in Kings Mountain.</p>
+<div class="btns"><a class="give" href="https://ko-fi.com/historicdavidson" target="_blank" rel="noopener">Donate</a><a href="https://historicdavidson.org/history" target="_top">Our History</a></div>
+</div>
+</section>
+<script>
+const s=document.querySelectorAll('.ph');let i=0;
+setInterval(()=>{s[i].classList.remove('on');i=(i+1)%s.length;s[i].classList.add('on')},6000);
+</script>
+</body></html>
