@@ -1,4 +1,5 @@
 <!-- CHANGELOG
+v3.9.2 - Fixed the "Another night" date box in Planning: its calendar no longer closes by itself. Background updates (calendar link, shared lyrics, cloud sync) now wait until you finish picking a date or typing.
 v3.9.1 - Songs tab: new All Songs button at the top shows every choir song in one list (Current Repertoire, On the Docket and Back Catalog together), with a small tag on each song showing which list it is in.
 v3.9.0 - New Home screen (the Planning tab is now Home). Shows this Sunday with its songs, the next rehearsal by group with times, an optional note from the Director, shortcuts (Song Library, Future Sundays, Rehearsals, Past Sundays), and a Director only box with reminders. Rehearsal dates and times can be read from the church Google Calendar through a small Apps Script link (More, Google Calendar link). Coming up is now called Future Sundays.
 v3.8.1 - The app now opens on the Planning tab (Coming up) instead of Songs.
@@ -776,7 +777,7 @@ async function loadShared(){
   try{if(!/^https?:$/.test(location.protocol))return;
     const r=await fetch('choir-lyrics.json?v='+Date.now(),{cache:'no-store'});if(!r.ok)return;
     const j=await r.json(),o={};Object.keys((j&&j.lyrics)||{}).forEach(k=>{const e=j.lyrics[k];if(e&&typeof e.x==='string')o[k]=e;});
-    LYS=o;render();}catch(e){}
+    LYS=o;safeRender();}catch(e){}
 }
 function lyricsFileText(){
   const out={};
@@ -841,7 +842,7 @@ async function calFetch(manual){
   try{const r=await fetch(u,{cache:'no-store'});const j=await r.json();if(!j||!j.ok||!Array.isArray(j.events))throw new Error('bad');
     CAL={ts:Date.now(),ev:j.events.filter(e=>e&&typeof e.s==='number'&&typeof e.t==='string'&&!e.a).map(e=>({t:e.t.slice(0,80),s:e.s,l:String(e.l||'').slice(0,60)}))};
     try{localStorage.setItem(CALK,JSON.stringify(CAL));}catch(x){}
-    render();return CAL.ev.length;}
+    safeRender();return CAL.ev.length;}
   catch(err){if(manual)toast('Could not read the calendar link. Check it and try again.');return -2;}
 }
 function calGroups(t){const L=String(t||'').toLowerCase(),gs=[],ad=/adult/.test(L),en=/ensemble/.test(L);
@@ -1630,7 +1631,7 @@ function vInstall(){
   '<div class="card"><h4>Works without signal</h4><p class="muted">'+sw+' Marks you make without signal are kept on the phone and shared the next time you are online.</p></div>';
 }
 function vAbout(){
-  return BACK+'<div class="card"><h3>About Choir Book</h3><p class="muted">Choir Book is a tool for the Adult Choir and Ensemble at Mt. Zion Baptist Church. It keeps attendance, the song list, and each Sunday\'s order of service.</p><p class="fine">Conceived and created by Henry Gilmore III<br>Version 3.9.1</p></div>'+
+  return BACK+'<div class="card"><h3>About Choir Book</h3><p class="muted">Choir Book is a tool for the Adult Choir and Ensemble at Mt. Zion Baptist Church. It keeps attendance, the song list, and each Sunday\'s order of service.</p><p class="fine">Conceived and created by Henry Gilmore III<br>Version 3.9.2</p></div>'+
   '<div class="card report"><h3>Privacy</h3><h4>What it keeps</h4><p class="muted">Member names, optional phone numbers and email addresses, attendance marks, the song list and Sunday plans, and the sign-in settings (PINs are kept scrambled, never as plain numbers).</p>'+
   '<h4>Where it is kept</h4><p class="muted">On the phone or computer you are using. If the church turns on the shared cloud copy, the same information is also stored in the church\'s own JSONBin account so the others can see it. There is no other server, no advertising, no tracking and no outside analytics.</p>'+
   '<h4>Who can see it</h4><p class="muted">People who have the page and a PIN. Phone numbers and email addresses are shown only to the Director and Assistants. Please get each member\'s permission before adding a phone number or email.</p>'+
@@ -1737,11 +1738,12 @@ async function decodeRec(rec){
   if(Array.isArray(rec.members)&&Array.isArray(rec.songs))return upgrade(rec);
   return null;
 }
-let syncing=false,syncAgain=false,needRender=false;
+let syncing=false,syncAgain=false,needRender=false,dpHold=0;
+function busyUI(){const ae=document.activeElement;return modal.classList.contains('show')||Date.now()<dpHold||!!(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName));}
+function safeRender(){if(busyUI()){needRender=true;return;}render();}
 function afterApply(){
   if(!ensureAuth())return;
-  const ae=document.activeElement,typing=ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName);
-  if(modal.classList.contains('show')||typing){needRender=true;return;}
+  if(busyUI()){needRender=true;return;}
   render();
 }
 async function cloudSync(mode){
@@ -2002,6 +2004,7 @@ document.addEventListener('click',e=>{
   }
 });
 document.addEventListener('change',e=>{
+  dpHold=0;
   const t=e.target.closest('[data-chg]');if(!t)return;
   const need=NEEDCHG[t.dataset.chg];if(need&&!can(need))return;
   switch(t.dataset.chg){
@@ -2033,7 +2036,8 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Enter'&&e.target.id==='lockpin'){e.preventDefault();document.querySelector('[data-act=unlock]').click();return;}
   if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[data-act=togcat],[data-act=pickadd]')){e.preventDefault();e.target.click();}
 });
-document.addEventListener('focusout',()=>{if(needRender){setTimeout(()=>{const ae=document.activeElement;if(needRender&&!modal.classList.contains('show')&&!(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))){needRender=false;render();}},80);}});
+['focusin','click','touchstart'].forEach(ev=>document.addEventListener(ev,e=>{const t=e.target;if(t&&t.matches&&t.matches('input[type=date],input[type=time]'))dpHold=Date.now()+90000;},true));
+document.addEventListener('focusout',()=>{if(needRender){setTimeout(()=>{if(needRender&&!busyUI()){needRender=false;render();}},80);}});
 let tipEl=null;
 function showTip(el){
   if(!tipEl){tipEl=document.createElement('div');tipEl.className='tip';document.body.appendChild(tipEl);}
